@@ -1,71 +1,78 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuration du module 3DR</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
         h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
-        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
-        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
-        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .step-item { margin-bottom: 12px; }
-        .step-item strong { color: #0277BD; }
-        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
-<h1>Configuration du module de télémétrie 3DR</h1>
+<h1>Configuration du module 3DR</h1>
 
-<p>Afin d'assurer une télémétrie longue distance au-delà de la portée du Bluetooth, vous devez remplacer l'adaptateur Bluetooth par une paire d'émetteurs-récepteurs radio 3DR.</p>
-
-<p><img src="file:///android_asset/help/images/3DR_module-small.png" alt="Module 3DR"/></p>
-
-<div class="info-box">
-    <strong>Alimentation électrique :</strong> Assurez-vous que le port USB-OTG de votre appareil Android fournit un courant suffisant pour alimenter le module au sol. Avec des modules radio puissants (500&nbsp;mW ou 1&nbsp;W), il est conseillé d'utiliser un concentrateur USB alimenté ou une batterie externe pour éviter toute déconnexion intempestive.
-</div>
-
-<h2>Matériel requis pour la configuration</h2>
+<p>Les modules radio 3DR offrent une portée bien supérieure au Bluetooth. Ils fonctionnent par paire : un module dans la fusée, un module relié au téléphone en USB. Les deux doivent avoir les mêmes réglages radio, et leur vitesse série doit correspondre à celle de la carte (<code>38400</code> bauds par défaut, alors que les modules 3DR sont généralement livrés à <code>57600</code>).</p>
+<p><img src="images/3DR_module-small.png" alt="Module 3DR"></p>
+<h2>Matériel nécessaire</h2>
 <ul>
-    <li>Un câble adaptateur USB vers série TTL.<br/>
-        <img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="Câble TTL"/>
-    </li>
-    <li>Un adaptateur USB-OTG adapté à votre smartphone ou tablette (USB-C ou Micro-USB).<br/>
-        <img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="Adaptateur USB"/>
-    </li>
-    <li>Un adaptateur JST et des cordons de liaison JST.</li>
+<li>Un câble USB-TTL<br><img src="images/ttl_cable-small.jpg" alt="Câble TTL"></li>
+<li>Un adaptateur OTG pour le téléphone<br><img src="images/usb_adpter-small.jpg" alt="Adaptateur OTG"></li>
+<li>Un adaptateur et un câble JST.</li>
 </ul>
-
-<h2>Compatibilité de vitesse (Baud Rate)</h2>
-<p>La plupart des modules radio 3DR sont livrés configurés en usine à <code>57600</code> bauds. Toutefois, la carte contrôleur du Gimbal fonctionne par défaut à <code>38400</code> bauds. Vous devez donc reconfigurer la vitesse série de vos modules pour qu'elle corresponde à celle de l'ordinateur de vol du Gimbal.</p>
-
-<div class="warning-box">
-    <div class="warning-title">&#9888; AVERTISSEMENT IMPORTANT</div>
-    <div>Ne débranchez jamais le module pendant la lecture ou l'écriture des paramètres afin de ne pas corrompre la mémoire EEPROM.</div>
-</div>
-
-<h2>Étapes de configuration</h2>
+<h2>Procédure</h2>
 <ol>
-    <li class="step-item">
-        <strong>Raccordement :</strong> Connectez le module 3DR à votre appareil Android au moyen du câble USB-TTL et de l'adaptateur OTG.
-    </li>
-    <li class="step-item">
-        <strong>Lecture des paramètres :</strong> Touchez le bouton <strong>[Charger cfg]</strong>. L'application va tester successivement différentes vitesses de transmission jusqu'à établir la liaison, puis affichera la configuration courante du module.
-    </li>
-    <li class="step-item">
-        <strong>Modification des réglages :</strong> Ajustez les paramètres voulus (canaux de fréquence, identifiant réseau Net ID et la vitesse en bauds correspondant à votre carte Gimbal).
-    </li>
-    <li class="step-item">
-        <strong>Sauvegarde :</strong> Touchez <strong>[Sauver cfg]</strong> pour enregistrer la configuration dans la mémoire du module. Si une erreur de transmission survient lors de l'écriture, la procédure d'enregistrement est immédiatement annulée.
-    </li>
+<li>Déconnectez l'application de la carte, puis ouvrez le menu <span class="btn">Config module 3DR…</span>.</li>
+<li>Branchez le module au téléphone.</li>
+<li>Touchez <span class="btn">Charger cfg</span> : l'application essaie plusieurs vitesses jusqu'à ce que le module réponde, puis affiche ses réglages.</li>
+<li>Réglez les valeurs puis touchez <span class="btn">Sauver Cfg</span>. En cas d'erreur, rien n'est enregistré.</li>
+<li>Recommencez avec le second module.</li>
 </ol>
+<h2>Réglages</h2>
+<dl>
+<dt>Version, RSSI</dt><dd>Firmware du module et niveau du signal (information).</dd>
+<dt>Baud</dt><dd>Vitesse série : 38400 pour correspondre à la carte.</dd>
+<dt>Air speed</dt><dd>Débit radio. Plus bas = plus de portée.</dd>
+<dt>Net ID</dt><dd>Numéro de réseau : identique sur les deux modules.</dd>
+<dt>TX Power</dt><dd>Puissance d'émission (respectez la réglementation de votre pays).</dd>
+<dt>Min Freq / Max Freq / Nbre de canaux</dt><dd>Bande de fréquences utilisée et nombre de canaux.</dd>
+<dt>ECC, Op Resend, Mavlink, RTS CTS, LBT RSSI, Duty Cycle, Max Win (ms), Format</dt><dd>Réglages avancés, identiques sur les deux modules. Gardez les valeurs par défaut si vous ne les connaissez pas.</dd>
+</dl>
+<div class="info">Un module de forte puissance peut consommer plus de courant que le téléphone n'en fournit en USB ; utilisez un hub USB alimenté si le module se déconnecte.</div>
+<div class="warn"><b class="t">&#9888; Attention</b>Ne débranchez jamais le module pendant la lecture ou l'écriture de la configuration.</div>
 
-<div class="info-box">
-    <strong>Modules par paire :</strong> Les modules radio 3DR fonctionnent toujours par deux (un module embarqué à bord de la fusée et un module de réception au sol). Vous devez répéter cette procédure pour <em>chacun</em> des deux modules en vous assurant que l'identifiant réseau (Net ID), les fréquences et les vitesses série soient rigoureusement identiques.
+<div class="nav">
+<b>Rubriques d'aide</b>
+<ul>
+    <li><a href="help_fr.html">Motor Gimbal Console – Aide</a></li>
+    <li><a href="help_gimbal_config_fr.html">Configuration du gimbal</a></li>
+    <li><a href="help_gimbal_status_fr.html">Statut du gimbal</a></li>
+    <li><a href="help_telemetry_fr.html">Télémétrie</a></li>
+    <li><a href="help_flight_fr.html">Vols</a></li>
+    <li><a href="help_reset_fr.html">Réinitialisation</a></li>
+    <li><a href="help_app_config_fr.html">Paramètres de l'application</a></li>
+    <li><a href="help_bluetooth_fr.html">Choix du module Bluetooth</a></li>
+    <li><a href="help_configBT_fr.html">Configuration du module Bluetooth</a></li>
+    <li><a href="help_configLora_fr.html">Configuration des modules LoRa (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_fr.html">Flasher le firmware</a></li>
+    <li><a href="help_test_connection_fr.html">Tester la connexion</a></li>
+</ul>
 </div>
 
 </body>

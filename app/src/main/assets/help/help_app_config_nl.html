@@ -1,54 +1,71 @@
 <!DOCTYPE html>
-<html>
+<html lang="nl">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App-instellingen</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
         h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
-        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .setting-item { margin-bottom: 12px; }
-        .setting-item strong { color: #0277BD; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
-<h1>Configuratie Motor Gimbal Console Applicatie</h1>
+<h1>App-instellingen</h1>
 
-<p>Deze handleiding beschrijft het configureren van de algemene instellingen en het gedrag van de Bear Altimeter Motor Gimbal Android-console.</p>
+<p>Deze instellingen gelden voor de app op de telefoon, niet voor het bord. Veeg tussen de twee tabbladen en tik op <img class="ic" src="images/icon_save.png" alt="save"> om ze op te slaan. <img class="ic" src="images/icon_default.png" alt="default"> herstelt de standaardwaarden en <img class="ic" src="images/icon_ok.png" alt="ok"> sluit zonder op te slaan.</p>
 
-<div class="info-box">
-    <strong>Opmerking:</strong> Wijzigingen die hier worden gemaakt, zijn van toepassing op de mobiele app en communicatiekanalen, niet op de interne vluchtparameters van de gimbal.
-</div>
+<h2>Tabblad 1 – App</h2>
+<dl>
+<dt>Programma taal instellingen</dt><dd><i>Telefoontaal</i> volgt de taal van de telefoon; u kunt ook English, Français, Español, Italiano, Nederlands, Русский, Português, Polski, Deutsch of Magyar forceren. Het hoofdscherm schakelt over naar de nieuwe taal zodra u ernaar terugkeert.</dd>
+<dt>Grafiek kleur instellingen / Grafiek terug kleur config</dt><dd>Kleur van de curves en van de achtergrond van de grafieken.</dd>
+<dt>Configuratie van applicatie-eenheden</dt><dd>Meters of voet voor de hoogtes die de app toont.</dd>
+<dt>Lettertypegrootte</dt><dd>Tekstgrootte van de grafieken.</dd>
+<dt>Baudrate</dt><dd>Snelheid van de USB-verbinding (moet overeenkomen met het bord of de radiomodule, standaard 38400).</dd>
+<dt>Connectie type</dt><dd><i>bluetooth</i> of <i>usb</i> (OTG-kabel, bijvoorbeeld met een 3DR- of LoRa-grondmodule).</dd>
+<dt>Grafische bibliotheek</dt><dd>Grafiekbibliotheek: MPAndroidChart, of AFreeChart (alleen gebruikt op Android 7 en ouder).</dd>
+<dt>Volledige USB-ondersteuning</dt><dd>Staat configuratie, status, vluchten en resetten via USB toe. Vink het uit als USB alleen voor telemetrie via een radiomodule dient.</dd>
+<dt>Allow manual Recording</dt><dd>Gereserveerd voor borden die handmatige opname ondersteunen; geen effect met de huidige gimbalfirmware.</dd>
+</dl>
 
-<h2>Communicatie en verbindingstype</h2>
-<div class="setting-item">
-    <p><strong>Standaard verbindingsinterface:</strong> Selecteer het primaire communicatiekanaal: Bluetooth (RFCOMM) of bekabelde USB-OTG seriële verbinding.</p>
-</div>
-<div class="setting-item">
-    <p><strong>Baudrate:</strong> Configureer de communicatiesnelheid voor grondtelemetrie (meestal <code>38400</code> of <code>57600</code> baud afhankelijk van uw zendontvanger).</p>
-</div>
-<div class="setting-item">
-    <p><strong>Telemetriemodules:</strong> Configureer externe draadloze modules zoals 3DR-radio, LoRa E32 of LoRa E220 transceivers voor een groter bereik.</p>
-</div>
+<h2>Tabblad 2 – Telemetrieconfiguratie</h2>
+<dl>
+<dt>Selectievakjes van gebeurtenissen</dt><dd>Kies wat de stem tijdens de telemetrie meldt: <i>Lift-off evenement</i>, <i>Hoogte evenement</i> (hoogte om de 5 s), <i>Apogee hoogte</i>, <i>landingsgebeurtenis</i>. De gebeurtenissen <i>Drogue-evenement</i>, <i>Burn-out evenement</i> en <i>Waarschuwingsgebeurtenis</i> worden door de huidige gimbalfirmware niet verzonden.</dd>
+<dt>Telemetrische stem</dt><dd>Stem van de spraaksynthese uit de stemmen die voor de taal van de app beschikbaar zijn.</dd>
+<dt>Stem testen</dt><dd>Spreekt een testzin uit met de gekozen stem.</dd>
+</dl>
 
-<h2>Weergave en eenheden</h2>
-<div class="setting-item">
-    <p><strong>Eenhedenstelsel:</strong> Schakel tussen metrische eenheden (meters, m/s, °C) en imperiale eenheden (voet, ft/s, °F) voor hoogtegrafieken en dashboardmeters.</p>
-</div>
-<div class="setting-item">
-    <p><strong>Thema en uiterlijk:</strong> Pas kleuren aan, selecteer een contrastrijke modus voor gebruik in fel zonlicht en stel vloeiende curves in voor grafieken.</p>
-</div>
-
-<h2>Spraaktelemetrie en audio-alarmen</h2>
-<div class="setting-item">
-    <p><strong>Spraaksynthese (TTS):</strong> Schakel gesproken meldingen in tijdens de vlucht (hoogte-updates, apogeumdetectie en waarschuwingen bij lage accuspanning).</p>
-</div>
-<div class="setting-item">
-    <p><strong>Aankondigingsinterval:</strong> Stel de frequentie van spraakmeldingen in (bijvoorbeeld elke 50 meter stijging of elke seconde).</p>
+<div class="nav">
+<b>Help-onderwerpen</b>
+<ul>
+    <li><a href="help_nl.html">Motor Gimbal Console – Help</a></li>
+    <li><a href="help_gimbal_config_nl.html">Gimbalconfiguratie</a></li>
+    <li><a href="help_gimbal_status_nl.html">Gimbalstatus</a></li>
+    <li><a href="help_telemetry_nl.html">Telemetrie</a></li>
+    <li><a href="help_flight_nl.html">Vluchten</a></li>
+    <li><a href="help_reset_nl.html">Resetten</a></li>
+    <li><a href="help_bluetooth_nl.html">Bluetooth-module kiezen</a></li>
+    <li><a href="help_configBT_nl.html">Configuratie van de Bluetooth-module</a></li>
+    <li><a href="help_config3DR_nl.html">Configuratie van de 3DR-module</a></li>
+    <li><a href="help_configLora_nl.html">Configuratie van LoRa-modules (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_nl.html">Firmware flashen</a></li>
+    <li><a href="help_test_connection_nl.html">Verbinding testen</a></li>
+</ul>
 </div>
 
 </body>

@@ -164,6 +164,10 @@ public class AppConfigTab2Fragment extends Fragment {
         btnTestVoice.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                // Read on the UI thread, while the fragment is attached: onInit() is called later
+                final String testSentence = getString(R.string.test_voice_sentence);
+                final Locale speechLocale = ConsoleApplication.resolveSpeechLocale(
+                        ConsoleApplication.readLanguageSetting(requireContext()));
                 //init text to speech
                 mTTS = new TextToSpeech(getContext(), new TextToSpeech.OnInitListener() {
                     @Override
@@ -171,19 +175,9 @@ public class AppConfigTab2Fragment extends Fragment {
                         if (status == TextToSpeech.SUCCESS) {
                             int result = 0;
 
-                            if (Locale.getDefault().getLanguage().equals("en"))
-                                result = mTTS.setLanguage(Locale.ENGLISH);
-                            else if (Locale.getDefault().getLanguage().equals("fr"))
-                                result = mTTS.setLanguage(Locale.FRENCH);
-
-                            else if (Locale.getDefault().getLanguage().equals("nl"))
-                                result = mTTS.setLanguage(new Locale("nl_NL"));
-                            else if (Locale.getDefault().getLanguage().equals("it"))
-                                result = mTTS.setLanguage(getResources().getConfiguration().locale);
-                            else if (Locale.getDefault().getLanguage().equals("ru"))
-                                result = mTTS.setLanguage(getResources().getConfiguration().locale);
-                            else
-                                result = mTTS.setLanguage(Locale.ENGLISH);
+                            // Voice in the application language (forced in the settings or phone language),
+                            // English if that language is not translated
+                            result = mTTS.setLanguage(speechLocale);
 
                             if (BT.getAppConf().getTelemetryVoice() !=-1 ) {
                                 Log.d("Voice", BT.getAppConf().getTelemetryVoice()+"");
@@ -202,20 +196,8 @@ public class AppConfigTab2Fragment extends Fragment {
                             }
                             mTTS.setPitch(1.0f);
                             mTTS.setSpeechRate(1.0f);
-                            if (Locale.getDefault().getLanguage().equals("en"))
-                                mTTS.speak("Bearaltimeter altimeters are the best", TextToSpeech.QUEUE_FLUSH, null);
-
-                            if (Locale.getDefault().getLanguage().equals("fr"))
-                                mTTS.speak("Les altimètres Bearaltimeter sont les meilleurs", TextToSpeech.QUEUE_FLUSH, null);
-                            if (Locale.getDefault().getLanguage().equals("es"))
-                                mTTS.speak("Los altimietros Bearaltimeter son los mejores", TextToSpeech.QUEUE_FLUSH, null);
-
-                            if (Locale.getDefault().getLanguage().equals("nl"))
-                                mTTS.speak("De Bearaltimeter-hoogtemeters zijn de beste", TextToSpeech.QUEUE_FLUSH, null);
-                            if (Locale.getDefault().getLanguage().equals("it"))
-                                mTTS.speak("Gli altimetri Bearaltimeter sono i migliori", TextToSpeech.QUEUE_FLUSH, null);
-                            if (Locale.getDefault().getLanguage().equals("ru"))
-                                mTTS.speak("Медвежатник - это лучшее", TextToSpeech.QUEUE_FLUSH, null);
+                            // Test sentence in the application language (string resource)
+                            mTTS.speak(testSentence, TextToSpeech.QUEUE_FLUSH, null, "testVoice");
                             if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
                                 Log.e("TTS", "Language not supported");
                             } else {

@@ -3,104 +3,102 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motor Gimbal Console – Help</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
         h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
-        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
-        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
-        .btn-entry { margin-bottom: 14px; }
-        .btn-entry strong { color: #0277BD; }
-        img { vertical-align: middle; margin: 4px 6px 4px 0; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
-<h1>Help voor de Bear Altimeter Motor Gimbal-console</h1>
+<h1>Motor Gimbal Console – Help</h1>
 
-<p>Deze handleiding legt uit hoe je de Android Bear Altimeter Motor Gimbal-console gebruikt. De Android-console is een handig veldhulpmiddel om PID-stabilisatie te configureren, vluchtcurves te bekijken en realtime telemetrie direct op het lanceerplatform te volgen.</p>
+<p>Met Motor Gimbal Console configureert en bewaakt u de Bear Altimeter motorgimbalborden (stuwkrachtvectorbesturing). U kunt de PID-stabilisatie en de servolimieten instellen, de sensoren live volgen, een vlucht in realtime volgen met gesproken meldingen, de opgenomen vluchten downloaden en analyseren, en de firmware van het bord bijwerken.</p>
 
-<h2>Eerste installatie en Bluetooth-koppeling</h2>
+<h2>Eerste stappen</h2>
 <ol>
-    <li><strong>Firmwarecontrole:</strong> Zorg ervoor dat er een compatibele firmwareversie op de vluchtcomputer van de gimbal is geïnstalleerd.</li>
-    <li><strong>Moduleaansluiting:</strong> Controleer of de draadloze Bluetooth-module (HC-05, HC-06 of HC-07) stevig op de gimbalcontroller is aangesloten.</li>
-    <li><strong>Apparaat koppelen:</strong> Open op je Android-apparaat <em>Instellingen &gt; Bluetooth</em> en zoek naar beschikbare apparaten. Koppel de module (de standaard pincode is meestal <code>1234</code> of <code>0000</code>).</li>
+<li><b>Firmware:</b> het bord moet een firmware hebben die compatibel is met deze versie van de app. Meldt de app een niet-ondersteunde firmware, gebruik dan <span class="btn">Flash firmware</span>.</li>
+<li><b>Bluetooth koppelen:</b> koppel in <i>Instellingen &gt; Bluetooth</i> van de telefoon de module van het bord (HC-05, HC-06…). De pincode is meestal <code>1234</code> of <code>0000</code>.</li>
+<li><b>Module kiezen:</b> menu <span class="btn">Bluetooth-apparaat</span>, tik daarna op uw module in de lijst.</li>
+<li><b>Zet</b> het bord aan en houd de raket stil en verticaal terwijl de sensoren initialiseren.</li>
+<li>Tik op <span class="btn">Aansluiten</span>. Als er al een module gekozen is, stelt de app voor daarmee te verbinden: <i>Ja</i> verbindt, <i>Nee</i> opent de modulelijst.</li>
 </ol>
+<div class="warn"><b class="t">&#9888; Let op</b>Geef elke Bluetooth-module een duidelijke naam (bijvoorbeeld <i>Raket-Gimbal-1</i>) zodat u op het lanceerplatform altijd met de juiste raket verbindt.</div>
+<div class="info"><b>USB-verbinding:</b> kies het verbindingstype <i>usb</i> in de app-instellingen, sluit het bord (of een grondradiomodule) aan met een OTG-kabel en accepteer het USB-toestemmingsverzoek.</div>
 
-<div class="warning-box">
-    <div class="warning-title">&#9888; LET OP</div>
-    <div>We raden sterk aan elke gekoppelde Bluetooth-module een nieuwe naam te geven in de Bluetooth-instellingen van Android (bijv. <em>„Rocket-Gimbal-1”</em>), zodat je zeker verbinding maakt met de juiste raket op de lanceerrail.</div>
+<h2>Hoofdscherm</h2>
+<p>De knoppen zijn actief afhankelijk van de verbindingsstatus: zonder verbinding zijn alleen <span class="btn">Flash firmware</span>, <span class="btn">About</span> en <span class="btn">Aansluiten</span> beschikbaar.</p>
+<dl>
+<dt><img src="images/Gimbal%20config75x91.png" alt=""> Gimbal configuratie</dt>
+<dd>Leest de configuratie van het bord en opent het configuratiescherm: offsets, PID-versterkingen, algemene instellingen en servolimieten.</dd>
+<dt><img src="images/Gimbal%20Flights75x91.png" alt=""> Vluchten</dt>
+<dd>Downloadt de lijst met opgenomen vluchten. Tik op een vlucht om de curves en de samenvatting te zien, haar te exporteren of in 3D af te spelen.</dd>
+<dt><img src="images/Gimbal%20Telemetry75x90.png" alt=""> Telemetrie</dt>
+<dd>Volgt de vlucht in realtime (vluchtfasen, hoogtecurve, sensoren, 3D-weergave) met optionele gesproken meldingen. Werkt ook via een grondradiomodule op USB.</dd>
+<dt><img src="images/Gimbal%20Reset75x90.png" alt=""> Resetten</dt>
+<dd>Wist alle vluchten of alleen de laatste, of herstelt de fabrieksconfiguratie van het bord.</dd>
+<dt><img src="images/Gimbal%20Status75x90.png" alt=""> Gimbal status</dt>
+<dd>Toont de live sensorwaarden: gyroscopen, versnellingsmeters, oriëntatie, temperatuur, druk, hoogte, batterijspanning, geheugengebruik en een 3D-weergave van de raket.</dd>
+<dt><img src="images/Gimbal%20Flash%20firmware75x91.png" alt=""> Flash firmware</dt>
+<dd>Schrijft een nieuwe firmware in het bord via een USB-TTL-kabel (alleen zonder verbinding).</dd>
+<dt><img src="images/Gimbal%20about75x91.png" alt=""> About</dt>
+<dd>Versie van de app en dankwoord.</dd>
+<dt><img src="images/Gimbal%20Connect75x91.png" alt=""> <img src="images/Gimbal%20disconnect75x90.png" alt=""> Aansluiten / verbinding verbreken</dt>
+<dd>Opent of sluit de Bluetooth- of USB-verbinding met het bord.</dd>
+</dl>
+<div class="info">Via USB zijn <span class="btn">Gimbal configuratie</span>, <span class="btn">Gimbal status</span>, <span class="btn">Vluchten</span> en <span class="btn">Resetten</span> alleen actief als <i>Volledige USB-ondersteuning</i> is aangevinkt in de app-instellingen. Anders dient USB alleen voor telemetrie.</div>
+
+<h2>Menu van het hoofdscherm</h2>
+<dl>
+<dt>Programma instellingen</dt><dd>Taal, eenheden, kleuren, verbindingstype, snelheid, gesproken meldingen…</dd>
+<dt>3DR settings... / BT settings... / Lora E220 settings... / Lora E32 settings...</dt><dd>Configureren een radio- of Bluetooth-module die met een USB-TTL-kabel op de telefoon is aangesloten (alleen zonder verbinding).</dd>
+<dt>Help</dt><dd>Deze help.</dd>
+<dt>Bluetooth-apparaat</dt><dd>Keuze van de Bluetooth-module waarmee verbonden wordt.</dd>
+<dt>Test connection</dt><dd>Meet de kwaliteit van de verbinding (alleen met verbinding).</dd>
+<dt>Over</dt><dd>Versie en dankwoord.</dd>
+</dl>
+<p>Op de andere schermen biedt het menu <span class="btn">Delen</span> (stuurt een schermafbeelding), <span class="btn">Help</span> (help van dat scherm) en <span class="btn">Over</span>.</p>
+
+<h2>Taal van de app</h2>
+<p>Standaard gebruikt de app de taal van de telefoon. In <i>Programma instellingen &gt; Programma taal instellingen</i> kunt u elke beschikbare taal forceren: English, Français, Español, Italiano, Nederlands, Русский, Português, Polski, Deutsch of Magyar. De schermen, deze help en de gesproken meldingen gebruiken dan die taal.</p>
+
+<h2>Ondersteunde borden</h2>
+<p><b>Gimbal met MPU6050 (6-assige IMU)</b><br><img src="images/altiGimbal-small.jpg" alt="Gimbal MPU6050"></p>
+<p><b>Gimbal met BNO055 (absolute oriëntatiesensor)</b><br><img src="images/altiGimbal-bno055-small.jpg" alt="Gimbal BNO055"></p>
+<p>Beide bestaan met of zonder BMP280-druksensor.</p>
+
+<div class="nav">
+<b>Help-onderwerpen</b>
+<ul>
+    <li><a href="help_gimbal_config_nl.html">Gimbalconfiguratie</a></li>
+    <li><a href="help_gimbal_status_nl.html">Gimbalstatus</a></li>
+    <li><a href="help_telemetry_nl.html">Telemetrie</a></li>
+    <li><a href="help_flight_nl.html">Vluchten</a></li>
+    <li><a href="help_reset_nl.html">Resetten</a></li>
+    <li><a href="help_app_config_nl.html">App-instellingen</a></li>
+    <li><a href="help_bluetooth_nl.html">Bluetooth-module kiezen</a></li>
+    <li><a href="help_configBT_nl.html">Configuratie van de Bluetooth-module</a></li>
+    <li><a href="help_config3DR_nl.html">Configuratie van de 3DR-module</a></li>
+    <li><a href="help_configLora_nl.html">Configuratie van LoRa-modules (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_nl.html">Firmware flashen</a></li>
+    <li><a href="help_test_connection_nl.html">Verbinding testen</a></li>
+</ul>
 </div>
-
-<ol start="4">
-    <li><strong>Inschakelen:</strong> Schakel de gimbalprint in en houd de raket verticaal en stil totdat de IMU-kalibratie en de initialisatie van de gyroscoop zijn voltooid.</li>
-    <li><strong>Verbinden:</strong> Open de app, tik op <em>Verbinden/Verbreken</em> en selecteer je gekoppelde module. De verbindingsstatusindicator bevestigt een geslaagde verbinding.</li>
-</ol>
-
-<h2>De Gimbal-console gebruiken</h2>
-
-<h3>Acties op het hoofdscherm</h3>
-
-<div class="btn-entry">
-    <p><strong>[Gimbalconfiguratie]</strong></p>
-    <p><img src="file:///android_asset/help/images/Gimbal config75x91.png" alt="Config"/>
-        Leest de interne configuratie van de vluchtcomputer en laat je servolimieten, PID-parameters en sensororiëntaties afstellen.</p>
-</div>
-
-<div class="btn-entry">
-    <p><strong>[Vluchten]</strong></p>
-    <p><img src="file:///android_asset/help/images/Gimbal Flights75x91.png" alt="Flights"/>
-        Downloadt vluchtlogboeken uit het flashgeheugen. Hiermee kun je hoogtecurves en versnellingsprofielen weergeven en de servo-aansturing tijdens de motorverbranding opnieuw afspelen.</p>
-</div>
-
-<div class="btn-entry">
-    <p><strong>[Telemetrie]</strong></p>
-    <p><img src="file:///android_asset/help/images/Gimbal Telemetry75x90.png" alt="Telemetry"/>
-        Live monitor voor vluchttelemetrie met optionele geluids-/spraakmeldingen voor apogeum, hoogte en trajectstatus.</p>
-</div>
-
-<div class="btn-entry">
-    <p><strong>[Reset]</strong></p>
-    <p><img src="file:///android_asset/help/images/Gimbal Reset75x90.png" alt="Reset"/>
-        Zet de gimbalconfiguratie terug naar de fabrieksinstellingen en laat je vluchtlogboeken wissen of alleen de meest recente vlucht verwijderen.</p>
-</div>
-
-<div class="btn-entry">
-    <p><strong>[Status]</strong></p>
-    <p><img src="file:///android_asset/help/images/Gimbal Status75x90.png" alt="Status"/>
-        Toont realtime diagnostische telemetrie, accuspanning, middenposities van de servo's en controles van de sensorstatus.</p>
-</div>
-
-<div class="btn-entry">
-    <p><strong>[Firmware flashen]</strong></p>
-    <p><img src="file:///android_asset/help/images/Gimbal Flash firmware75x91.png" alt="Flash"/>
-        Flasht bijgewerkte firmware naar de gimbalcontroller via USB of een seriële bootloader.</p>
-</div>
-
-<div class="btn-entry">
-    <p><strong>[Over]</strong></p>
-    <p><img src="file:///android_asset/help/images/Gimbal about75x91.png" alt="About"/>
-        Toont de appversie, buildinformatie en de namen van de ontwikkelaars.</p>
-</div>
-
-<div class="btn-entry">
-    <p><strong>[Verbinden / Verbreken]</strong></p>
-    <p><img src="file:///android_asset/help/images/Gimbal Connect75x91.png" alt="Connect"/>
-        <img src="file:///android_asset/help/images/Gimbal disconnect75x90.png" alt="Disconnect"/>
-        Maakt of verbreekt de Bluetooth- / USB-seriële verbinding met de gimbal.</p>
-</div>
-
-<h3>Optiemenu van de app</h3>
-<p>Via het menu in de actiebalk kun je deze help openen, het venster Over bekijken, de parameters van de verbindingsmodule instellen (Bluetooth, 3DR, LoRa) of de interfacevoorkeuren aanpassen.</p>
-
-<h3>Ondersteunde gimbalhardware</h3>
-<p>Er zijn verschillende printplaten met uiteenlopende IMU- of barometrische sensoren beschikbaar die compatibel zijn met de app.</p>
-<p>&bull; <strong>Gimbal (MPU6050 6-assige IMU)</strong></p>
-<p><img src="file:///android_asset/help/images/altiGimbal-small.jpg" alt="MPU6050 Gimbal"/></p>
-<p>&bull; <strong>Gimbal (BNO055 absolute oriëntatiesensor)</strong></p>
-<p><img src="file:///android_asset/help/images/altiGimbal-bno055-small.jpg" alt="BNO055 Gimbal"/></p>
 
 </body>
 </html>

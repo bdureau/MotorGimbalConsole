@@ -232,5 +232,5 @@
         android:layout_height="wrap_content"
         android:layout_alignParentLeft="true"
         android:layout_below="@+id/butExportToCsv"
-        android:text="Share files" />
-</RelativeLayout>
+        android:text="@string/share_files" />
+</RelativeLayout>

@@ -420,4 +420,17 @@
     <string name="cfg_err_beep">Fréquence du bip %1$s Hz : doit être comprise entre 20 et 20000 Hz.</string>
     <string name="cfg_err_end_record">Altitude de fin d\'enregistrement %1$s : doit être comprise entre 0 et 10000.</string>
     <string name="cfg_err_timeout">Durée maximale d\'enregistrement %1$s : doit être comprise entre 0 et 32767.</string>
+    <!-- Telemetry voice test (application settings) -->
+    <string name="test_voice_sentence">Les altimètres Bearaltimeter sont les meilleurs</string>
+    <!-- Labels formerly hard-coded in the layouts / code -->
+    <string name="menu_share">Partager</string>
+    <string name="share_files">Partager les fichiers</string>
+    <string name="firmware_info">Infos firmware</string>
+    <string name="telemetry_type">Type de télémétrie</string>
+    <string name="firmware_label">Firmware :</string>
+    <string name="flash_speed_baud">Vitesse de flashage (baud) :</string>
+    <string name="play_button">LECTURE</string>
+    <string name="pause_button">PAUSE</string>
+    <string name="firmware_list_title">Les firmwares suivants sont disponibles :</string>
+    <string name="lora_e32_configure_title">Configurer le module Lora E32</string>
 </resources>

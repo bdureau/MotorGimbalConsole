@@ -1,5 +1,6 @@
 package com.motorgimbalconsole.config.ModulesConfig;
 
+import android.content.Context;
 import androidx.appcompat.app.AppCompatActivity;
 
 
@@ -61,6 +62,12 @@ public class ConfigBT extends AppCompatActivity {
     private AlertDialog alert;
 
     private UartConfig uartConfig;
+
+    @Override
+    protected void attachBaseContext(Context base) {
+        // Display this screen in the language selected in the application settings
+        super.attachBaseContext(ConsoleApplication.localizedContext(base));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

@@ -12,8 +12,6 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
-import android.content.SharedPreferences;
-import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
@@ -39,6 +37,7 @@ import com.motorgimbalconsole.R;
 
 import com.motorgimbalconsole.help.AboutActivity;
 import com.motorgimbalconsole.help.HelpActivity;
+import com.motorgimbalconsole.utils.BackgroundTask;
 import com.physicaloid.lib.Boards;
 import com.physicaloid.lib.Physicaloid;
 
@@ -75,11 +74,16 @@ public class FlashFirmware extends AppCompatActivity {
     private static final String ASSET_FILE_NAME_MOTORGIMBALE_BNO55_BMP280  = "firmwares/2023-03-25-RocketMotorPIDGimbal_bno055_bmp280V1.3.ino.bin";
 
 
-    private static final String ASSET_FILE_RESET_ALTISTM32 = "recover_firmwares/ResetAltiConfigAltimultiSTM32.ino.bin";
+    private static final String ASSET_FILE_RESET_ALTISTM32 = "recover_firmwares/ResetGimbale.ino.bin";
 
     private String[] itemsBaudRate;
     private String[] itemsFirmwares;
     private Spinner dropdownBaudRate;
+
+    // Values read from the spinners on the UI thread (onPreExecute) and used by the
+    // background tasks: views must never be read from a worker thread.
+    private volatile String selectedFirmware = "Gimbal";
+    private volatile int selectedBaudRate = 115200;
 
     // fast way to call Toast
     private void msg(String s) {
@@ -87,11 +91,8 @@ public class FlashFirmware extends AppCompatActivity {
     }
     @Override
     protected void attachBaseContext(Context base) {
-        // Read language configuration directly from SharedPreferences to ensure
-        // context localization is configured before Activity inflation
-        SharedPreferences prefs = base.getSharedPreferences("GimbalConsoleCfg", MODE_PRIVATE);
-        int lang = prefs.getInt("AppLanguage", 0);
-        super.attachBaseContext(ConsoleApplication.updateBaseContextLocale(base, lang));
+        // Display this screen in the language selected in the application settings
+        super.attachBaseContext(ConsoleApplication.localizedContext(base));
     }
 
     @Override
@@ -324,7 +325,7 @@ public class FlashFirmware extends AppCompatActivity {
     }
 
     public void onClickFirmwareInfo(View v) {
-        tvRead.setText("The following firmwares are available:");
+        tvRead.setText(R.string.firmware_list_title);
         tvRead.append("\n");
         tvRead.append(ASSET_FILE_NAME_MOTORGIMBALE);
         tvRead.append("\n");
@@ -334,7 +335,7 @@ public class FlashFirmware extends AppCompatActivity {
         tvRead.append("\n");
         tvRead.append(ASSET_FILE_NAME_MOTORGIMBALE_BNO55_BMP280);
     }
-    private class DetectAsyc extends AsyncTask<Void, Void, Void>  // UI thread
+    private class DetectAsyc extends BackgroundTask  // replaces the deprecated AsyncTask (same callbacks)
     {
         @Override
         protected void onPreExecute() {
@@ -363,11 +364,17 @@ public class FlashFirmware extends AppCompatActivity {
 
             tvAppend(tvRead, "Firmware version detected: " + version + "\n");
 
+            // The spinner is a view: its selection must be changed on the UI thread
+            final int detectedPosition;
             if (version.equals("RocketMotorGimbal")) {
-                spinnerFirmware.setSelection(0);
+                detectedPosition = 0;
+            } else if (version.equals("RocketMotorGimbal_bno055")) {
+                detectedPosition = 1;
+            } else {
+                detectedPosition = -1;
             }
-            if (version.equals("RocketMotorGimbal_bno055")) {
-                spinnerFirmware.setSelection(0);
+            if (detectedPosition >= 0) {
+                mHandler.post(() -> spinnerFirmware.setSelection(detectedPosition));
             }
 
             return null;
@@ -379,11 +386,13 @@ public class FlashFirmware extends AppCompatActivity {
         }
     }
 
-    private class UploadSTM32Asyc  extends AsyncTask<Void, Void, Void>  // UI thread
+    private class UploadSTM32Asyc  extends BackgroundTask  // replaces the deprecated AsyncTask (same callbacks)
     {
 
         @Override
         protected void onPreExecute() {
+            // Read the spinners here, on the UI thread, for doInBackground()
+            readSelection();
             builder = new AlertDialog.Builder(FlashFirmware.this);
             //Flashing firmware...
             builder.setMessage(getResources().getString(R.string.msg10))
@@ -399,17 +408,19 @@ public class FlashFirmware extends AppCompatActivity {
         }
         @Override
         protected Void doInBackground(Void... voids) {
+            final String firmware = selectedFirmware;
+            final int baudRate = selectedBaudRate;
             if (!recorverFirmware) {
-                if (itemsFirmwares[(int) spinnerFirmware.getSelectedItemId()].equals("Gimbal"))
-                    uploadSTM32(ASSET_FILE_NAME_MOTORGIMBALE, mUploadSTM32Callback);
-                if (itemsFirmwares[(int) spinnerFirmware.getSelectedItemId()].equals("Gimbal_bno055"))
-                    uploadSTM32(ASSET_FILE_NAME_MOTORGIMBALE_BNO55, mUploadSTM32Callback);
-                if (itemsFirmwares[(int) spinnerFirmware.getSelectedItemId()].equals("Gimbal_BMP280"))
-                    uploadSTM32(ASSET_FILE_NAME_MOTORGIMBALE, mUploadSTM32Callback);
-                if (itemsFirmwares[(int) spinnerFirmware.getSelectedItemId()].equals("Gimbal_bno055_BMP280"))
-                    uploadSTM32(ASSET_FILE_NAME_MOTORGIMBALE_BNO55, mUploadSTM32Callback);
+                if (firmware.equals("Gimbal"))
+                    uploadSTM32(ASSET_FILE_NAME_MOTORGIMBALE, mUploadSTM32Callback, baudRate);
+                if (firmware.equals("Gimbal_bno055"))
+                    uploadSTM32(ASSET_FILE_NAME_MOTORGIMBALE_BNO55, mUploadSTM32Callback, baudRate);
+                if (firmware.equals("Gimbal_BMP280"))
+                    uploadSTM32(ASSET_FILE_NAME_MOTORGIMBALE, mUploadSTM32Callback, baudRate);
+                if (firmware.equals("Gimbal_bno055_BMP280"))
+                    uploadSTM32(ASSET_FILE_NAME_MOTORGIMBALE_BNO55, mUploadSTM32Callback, baudRate);
             } else {
-                uploadSTM32(ASSET_FILE_RESET_ALTISTM32, mUploadSTM32Callback);
+                uploadSTM32(ASSET_FILE_RESET_ALTISTM32, mUploadSTM32Callback, baudRate);
             }
             return null;
         }
@@ -419,7 +430,23 @@ public class FlashFirmware extends AppCompatActivity {
             alert.dismiss();
         }
     }
-    public void uploadSTM32 ( String fileName, UploadSTM32CallBack UpCallback){
+    /**
+     * Reads the firmware and baud rate spinners. Must be called on the UI thread.
+     */
+    private void readSelection() {
+        selectedFirmware = itemsFirmwares[(int) spinnerFirmware.getSelectedItemId()];
+        selectedBaudRate = Integer.parseInt(itemsBaudRate[(int) dropdownBaudRate.getSelectedItemId()]);
+    }
+
+    /**
+     * Flashes an STM32 board. Blocking: runs on a background thread, so it only uses the
+     * baud rate passed as parameter and never reads the views directly.
+     *
+     * @param fileName   firmware file in the assets
+     * @param UpCallback upload progress callback
+     * @param baudRate   serial speed selected by the user
+     */
+    public void uploadSTM32 ( String fileName, UploadSTM32CallBack UpCallback, int baudRate){
         boolean failed =false;
         InputStream is=null;
 
@@ -428,10 +455,10 @@ public class FlashFirmware extends AppCompatActivity {
 
         } catch (IOException e) {
             //e.printStackTrace();
-            tvAppend(tvRead, "file not found: " + ASSET_FILE_NAME_MOTORGIMBALE+ "\n");
+            tvAppend(tvRead, "file not found: " + fileName + "\n");
         } catch (Exception e) {
             e.printStackTrace();
-            tvAppend(tvRead, "gethexfile : " + ASSET_FILE_NAME_MOTORGIMBALE+ "\n");
+            tvAppend(tvRead, "gethexfile : " + fileName + "\n");
         }
 
         dialogAppend("Starting ...");
@@ -439,7 +466,7 @@ public class FlashFirmware extends AppCompatActivity {
 
         cmd = new CommandInterface(UpCallback, mPhysicaloid);
 
-        cmd.open(Integer.parseInt(itemsBaudRate[(int) this.dropdownBaudRate.getSelectedItemId()]));
+        cmd.open(baudRate);
         int ret = cmd.initChip();
         if (ret == 1)
             dialogAppend("Chip has been initiated:" + ret);
@@ -515,7 +542,7 @@ public class FlashFirmware extends AppCompatActivity {
                 //Upload fail
                 tvAppend(tvRead, getResources().getString(R.string.msg15));
             }
-            alert.dismiss();
+            dismissAlert();
         }
 
         @Override
@@ -565,7 +592,7 @@ public class FlashFirmware extends AppCompatActivity {
                 tvAppend(tvRead, getResources().getString(R.string.msg15));
             }
 
-            alert.dismiss();
+            dismissAlert();
         }
 
         @Override
@@ -599,6 +626,15 @@ public class FlashFirmware extends AppCompatActivity {
             @Override
             public void run() {
                 alert.setMessage(ftext);
+            }
+        });
+    }
+
+    /** Closes the progress dialog on the UI thread (upload callbacks run on a worker thread). */
+    private void dismissAlert() {
+        mHandler.post(() -> {
+            if (alert != null) {
+                alert.dismiss();
             }
         });
     }
@@ -639,4 +675,4 @@ public class FlashFirmware extends AppCompatActivity {
         }
         return super.onOptionsItemSelected(item);
     }
-}
+}

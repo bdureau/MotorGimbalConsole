@@ -1,71 +1,78 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройка модуля 3DR</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
         h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
-        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
-        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
-        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .step-item { margin-bottom: 12px; }
-        .step-item strong { color: #0277BD; }
-        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
-<h1>Настройка телеметрии через радиомодули 3DR</h1>
+<h1>Настройка модуля 3DR</h1>
 
-<p>Для передачи телеметрических данных на большие расстояния Bluetooth-модуль заменяется приемопередатчиками 3DR Radio.</p>
-
-<p><img src="file:///android_asset/help/images/3DR_module-small.png" alt="Модуль 3DR"/></p>
-
-<div class="info-box">
-    <strong>Питание:</strong> Убедитесь, что порт USB-OTG вашего устройства выдает достаточную мощность для работы наземного модуля. При использовании мощных радиомодулей (500 мВт или 1 Вт) рекомендуется применять внешний источник питания или активный USB-концентратор.
-</div>
-
-<h2>Необходимое оборудование для настройки</h2>
+<p>Радиомодули 3DR обеспечивают гораздо большую дальность, чем Bluetooth. Они работают парой: один модуль в ракете, другой подключён к телефону по USB. Оба должны иметь одинаковые радионастройки, а их скорость последовательного порта должна совпадать со скоростью платы (по умолчанию <code>38400</code> бод, тогда как модули 3DR обычно поставляются с <code>57600</code>).</p>
+<p><img src="images/3DR_module-small.png" alt="Модуль 3DR"></p>
+<h2>Необходимое оборудование</h2>
 <ul>
-    <li>Кабель-переходник USB-TTL.<br/>
-        <img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="Кабель TTL"/>
-    </li>
-    <li>Переходник USB-OTG под разъем вашего устройства (USB-C или Micro-USB).<br/>
-        <img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="Адаптер USB"/>
-    </li>
-    <li>Переходник и комплект соединительных проводов JST.</li>
+<li>Кабель USB-TTL<br><img src="images/ttl_cable-small.jpg" alt="Кабель TTL"></li>
+<li>Переходник OTG для телефона<br><img src="images/usb_adpter-small.jpg" alt="Переходник OTG"></li>
+<li>Переходник и кабель JST.</li>
 </ul>
-
-<h2>Согласование скорости передачи (Baud Rate)</h2>
-<p>Заводская скорость большинства радиомодемов 3DR составляет <code>57600</code> бод. Однако контроллер подвеса Gimbal по умолчанию работает на скорости <code>38400</code> бод. Необходимо согласовать скорость порта обоих радиомодулей с платой подвеса.</p>
-
-<div class="warning-box">
-    <div class="warning-title">&#9888; ВНИМАНИЕ</div>
-    <div>Категорически запрещается отключать модуль во время считывания или записи конфигурации во избежание сбоя памяти EEPROM.</div>
-</div>
-
-<h2>Порядок настройки</h2>
+<h2>Порядок действий</h2>
 <ol>
-    <li class="step-item">
-        <strong>Подключение:</strong> Подключите модуль 3DR к Android-устройству через кабель USB-TTL и OTG-адаптер.
-    </li>
-    <li class="step-item">
-        <strong>Считывание параметров:</strong> Нажмите <strong>[Retrieve cfg]</strong>. Приложение переберет типовые скорости передачи, подключится к модему и отобразит текущие настройки.
-    </li>
-    <li class="step-item">
-        <strong>Коррекция параметров:</strong> Задайте нужную скорость порта (соответствующую плате Gimbal), частотный диапазон и сетевой идентификатор (Net ID).
-    </li>
-    <li class="step-item">
-        <strong>Запись конфигурации:</strong> Нажмите <strong>[Save cfg]</strong> для сохранения параметров. В случае ошибки процесс записи будет автоматически отменен.
-    </li>
+<li>Отключите приложение от платы и откройте меню <span class="btn">3DR settings...</span>.</li>
+<li>Подключите модуль к телефону.</li>
+<li>Нажмите <span class="btn">Retrieve config</span>: приложение перебирает несколько скоростей, пока модуль не ответит, и показывает его настройки.</li>
+<li>Задайте значения и нажмите <span class="btn">Save Config</span>. При ошибке ничего не сохраняется.</li>
+<li>Повторите для второго модуля.</li>
 </ol>
+<h2>Параметры</h2>
+<dl>
+<dt>Version, RSSI</dt><dd>Прошивка модуля и уровень сигнала (информация).</dd>
+<dt>Baud</dt><dd>Скорость последовательного порта: 38400, как у платы.</dd>
+<dt>Air speed</dt><dd>Скорость передачи по радио. Чем ниже, тем больше дальность.</dd>
+<dt>Net ID</dt><dd>Номер сети: одинаковый на обоих модулях.</dd>
+<dt>TX Power</dt><dd>Мощность передатчика (соблюдайте правила вашей страны).</dd>
+<dt>Min Freq / Max Freq / # of channels</dt><dd>Используемый диапазон частот и число каналов.</dd>
+<dt>ECC, Op Resend, Mavlink, RTS CTS, LBT RSSI, Duty Cycle, Max Win (ms), Format</dt><dd>Дополнительные параметры, одинаковые на обоих модулях. Если не знаете их, оставьте значения по умолчанию.</dd>
+</dl>
+<div class="info">Мощный модуль может потреблять больше тока, чем телефон способен дать по USB; если модуль отключается, используйте USB-концентратор с питанием.</div>
+<div class="warn"><b class="t">&#9888; Внимание</b>Никогда не отключайте модуль во время чтения или записи конфигурации.</div>
 
-<div class="info-box">
-    <strong>Работа в паре:</strong> Радиомодули 3DR функционируют строго парами (бортовой передатчик на ракете и наземный приемник). Повторите процедуру настройки для <em>каждого</em> из модулей, обеспечив совпадение Net ID, каналов частот и скорости интерфейса.
+<div class="nav">
+<b>Разделы справки</b>
+<ul>
+    <li><a href="help_ru.html">Motor Gimbal Console – Справка</a></li>
+    <li><a href="help_gimbal_config_ru.html">Настройка подвеса</a></li>
+    <li><a href="help_gimbal_status_ru.html">Состояние подвеса</a></li>
+    <li><a href="help_telemetry_ru.html">Телеметрия</a></li>
+    <li><a href="help_flight_ru.html">Полёты</a></li>
+    <li><a href="help_reset_ru.html">Сброс</a></li>
+    <li><a href="help_app_config_ru.html">Настройки приложения</a></li>
+    <li><a href="help_bluetooth_ru.html">Выбор модуля Bluetooth</a></li>
+    <li><a href="help_configBT_ru.html">Настройка модуля Bluetooth</a></li>
+    <li><a href="help_configLora_ru.html">Настройка модулей LoRa (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_ru.html">Прошивка платы</a></li>
+    <li><a href="help_test_connection_ru.html">Проверка связи</a></li>
+</ul>
 </div>
 
 </body>

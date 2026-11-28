@@ -5,13 +5,13 @@ import android.content.Context;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.motorgimbalconsole.ConsoleApplication;
 import com.motorgimbalconsole.R;
 
 import org.afree.data.xy.XYSeries;
 import org.afree.data.xy.XYSeriesCollection;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -45,7 +45,11 @@ public class FlightData {
      * @param context Current Android Context
      */
     public FlightData(@NonNull Context context) {
-        this.appContext = context.getApplicationContext();
+        // Curve names are shown to the user: use the language currently selected in the
+        // settings, which may have changed since the application was started
+        Context app = context.getApplicationContext();
+        this.appContext = (app instanceof ConsoleApplication)
+                ? ((ConsoleApplication) app).getLocalizedContext() : app;
         this.flightMap = new ConcurrentHashMap<>();
     }
 
@@ -177,4 +181,4 @@ public class FlightData {
 
         return dataset;
     }
-}
+}

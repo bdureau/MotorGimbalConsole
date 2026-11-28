@@ -4,7 +4,6 @@ package com.motorgimbalconsole.help;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -27,11 +26,8 @@ public class AboutActivity extends AppCompatActivity {
 
     @Override
     protected void attachBaseContext(Context base) {
-        // Read language configuration directly from SharedPreferences to ensure
-        // context localization is configured before Activity inflation
-        SharedPreferences prefs = base.getSharedPreferences("GimbalConsoleCfg", MODE_PRIVATE);
-        int lang = prefs.getInt("AppLanguage", 0);
-        super.attachBaseContext(ConsoleApplication.updateBaseContextLocale(base, lang));
+        // Display this screen in the language selected in the application settings
+        super.attachBaseContext(ConsoleApplication.localizedContext(base));
     }
     @Override
     protected void onCreate(Bundle savedInstanceState) {

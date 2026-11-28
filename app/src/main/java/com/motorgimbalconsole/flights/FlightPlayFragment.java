@@ -109,7 +109,7 @@ public class FlightPlayFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 togglePlayPause();
-                btnPlay.setText(isPaused ? "PLAY" : "PAUSE");
+                btnPlay.setText(isPaused ? R.string.play_button : R.string.pause_button);
             }
         });
 
@@ -273,4 +273,4 @@ public class FlightPlayFragment extends Fragment {
             rocketRenderer = null;
         }
     }
-}
+}

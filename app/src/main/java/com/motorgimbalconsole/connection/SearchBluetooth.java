@@ -6,6 +6,7 @@ package com.motorgimbalconsole.connection;
  *
  **/
 
+import android.content.Context;
 import android.annotation.SuppressLint;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
@@ -75,6 +76,12 @@ public class SearchBluetooth extends AppCompatActivity {
                                     getResources().getString(R.string.BT_msg4), Toast.LENGTH_LONG).show();
                         }
                     });
+
+    @Override
+    protected void attachBaseContext(Context base) {
+        // Display this screen in the language selected in the application settings
+        super.attachBaseContext(ConsoleApplication.localizedContext(base));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState)

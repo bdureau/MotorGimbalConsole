@@ -1,88 +1,82 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración de los módulos LoRa (E220 / E32)</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
         h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
-        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
-        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
-        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .step-item { margin-bottom: 12px; }
-        .step-item strong { color: #0277BD; }
-        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
-<h1>Configuración del módulo eByte LoRa E220</h1>
+<h1>Configuración de los módulos LoRa (E220 / E32)</h1>
 
-<p>Para establecer telemetría de largo alcance fuera del rango de Bluetooth, sustituya el transceptor por un conjunto de módulos eByte LoRa E220.</p>
-
-<h3>Módulos probados y compatibles</h3>
+<p>Los módulos LoRa de eByte ofrecen un enlace de largo alcance para la telemetría. Los menús <span class="btn">Configuraciones de Lora E220...</span> y <span class="btn">Configuraciones de Lora E32...</span> configuran respectivamente las series E220 y E32. Los módulos funcionan por parejas y deben tener los mismos ajustes de radio.</p>
+<h3>Módulos probados</h3>
 <ul>
-    <li>E220-400T30D / E220-400T30S</li>
-    <li>E220-900T30D / E220-900T30S</li>
-    <li>E220-400T22D / E220-900T22S</li>
+<li>E220-400T30D / E220-400T30S, E220-900T30D / E220-900T30S, E220-400T22D / E220-900T22S</li>
+<li>Módulos E32 (433 / 868 / 915 MHz)</li>
 </ul>
-<p>
-    <img src="file:///android_asset/help/images/E220-900T22S.jpg" alt="Módulo LoRa E220 SMD"/>
-    <img src="file:///android_asset/help/images/E220-900T30D.jpg" alt="Módulo LoRa E220 DIP"/>
-</p>
-
-<div class="info-box">
-    <strong>Alimentación eléctrica:</strong> Asegúrese de que el puerto USB-OTG de su dispositivo Android entregue suficiente corriente. Los módulos potentes de 30&nbsp;dBm (1&nbsp;W) requieren una batería externa o un concentrador USB alimentado para evitar caídas de tensión.
-</div>
-
-<h2>Material necesario para la programación</h2>
+<p><img src="images/E220-900T22S.jpg" alt="Módulo E220"> <img src="images/E220-900T30D.jpg" alt="Módulo E220"></p>
+<h2>Material necesario</h2>
 <ul>
-    <li>Un cable adaptador USB a TTL serie.<br/>
-        <img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="Cable TTL"/>
-    </li>
-    <li>Un adaptador USB-OTG compatible (USB-C o Micro-USB).<br/>
-        <img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="Adaptador USB"/>
-    </li>
-    <li>Un adaptador JST y cables de interconexión JST.</li>
+<li>Un cable USB-TTL<br><img src="images/ttl_cable-small.jpg" alt="Cable TTL"></li>
+<li>Un adaptador OTG para el teléfono<br><img src="images/usb_adpter-small.jpg" alt="Adaptador OTG"></li>
+<li>Un adaptador y un cable JST.</li>
 </ul>
-
-<div class="warning-box">
-    <div class="warning-title">&#9888; CRÍTICO: PUENTES DE CONFIGURACIÓN (M0 / M1)</div>
-    <div>Para entrar en modo de configuración, <strong>coloque ambos puentes</strong> (jumpers M0 y M1 en nivel alto). Una vez finalizada la grabación, <strong>debe retirar ambos puentes obligatoriamente</strong> para regresar al modo de transmisión estándar.</div>
-</div>
-
-<h2>Ajuste de la velocidad en baudios (Baud Rate)</h2>
-<p>La lectura de los parámetros se efectúa a <code>9600</code> baudios, pero de fábrica la interfaz serie de estos módulos suele venir a <code>57600</code> baudios. El ordenador de vuelo del Gimbal funciona a <code>38400</code> baudios por defecto. Debe configurar la velocidad serie en <code>38400</code> baudios.</p>
-
-<div class="warning-box">
-    <div class="warning-title">&#9888; ATENCIÓN</div>
-    <div>No desconecte nunca el módulo durante la lectura o escritura de datos.</div>
-</div>
-
-<h2>Procedimiento de configuración</h2>
+<div class="warn"><b class="t">&#9888; Puentes M0 / M1</b>Para configurar el módulo, ponga <b>los dos puentes</b> (M0 y M1 en alto). Después de guardar, <b>quite los dos puentes</b> para volver al modo de transmisión normal.</div>
+<h2>Procedimiento</h2>
 <ol>
-    <li class="step-item">
-        <strong>Preparación:</strong> Instale ambos puentes en el módulo. Conéctelo al dispositivo Android mediante el cable USB-TTL y el adaptador OTG.
-    </li>
-    <li class="step-item">
-        <strong>Leer parámetros:</strong> Pulse en <strong>[Retrieve cfg]</strong>. La aplicación se conectará a <code>9600</code> baudios y mostrará la configuración actual.
-    </li>
-    <li class="step-item">
-        <strong>Modificar parámetros:</strong> Fije la velocidad serie en <code>38400</code> baudios. Compruebe que el canal de frecuencia, la velocidad en el aire y la clave de cifrado sean exactamente iguales en ambos módulos.
-    </li>
-    <li class="step-item">
-        <strong>Guardar configuración:</strong> Pulse en <strong>[Save cfg]</strong> para grabar los datos. Ante cualquier error, el guardado se cancelará automáticamente.
-    </li>
-    <li class="step-item">
-        <strong>Salir del modo configuración:</strong> Desconecte el módulo y <strong>retire ambos puentes</strong> antes de conectarlo al cohete o la base.
-    </li>
+<li>Desconecte la aplicación de la placa y abra el menú correspondiente a su módulo.</li>
+<li>Ponga los dos puentes y conecte el módulo al teléfono.</li>
+<li>Toque <span class="btn">Recuperar configuración</span>: la aplicación se conecta al módulo (9600 baudios en modo configuración) y muestra sus ajustes.</li>
+<li>Ajuste los valores y toque <span class="btn">Guardar Configuración</span>. Si ocurre un error, la grabación se detiene.</li>
+<li>Desconecte el módulo, quite los puentes y repita con el segundo módulo.</li>
 </ol>
+<h2>Ajustes</h2>
+<dl>
+<dt>Dirección</dt><dd>Dirección del módulo, de 0 a 65535.</dd>
+<dt>Canal</dt><dd>Canal de radio, de 0 a 83; idéntico en los dos módulos.</dd>
+<dt>Baud, Paridad</dt><dd>Velocidad serie (38400 para coincidir con la placa) y paridad.</dd>
+<dt>Air Rate</dt><dd>Velocidad de datos por radio. Más baja = más alcance.</dd>
+<dt>Potencia</dt><dd>Potencia de emisión.</dd>
+<dt>Tamaño del paquete, RSSI del canal, RSSI del paquete, Modo de transmisión, LBT, Ciclo WOR, Clave</dt><dd>Ajustes avanzados (algunos solo existen en el E220). La clave de cifrado debe ser idéntica en los dos módulos.</dd>
+</dl>
+<div class="info">Los módulos de 30 dBm (1 W) consumen mucho: use un hub USB alimentado o una batería externa para el módulo de tierra.</div>
 
-<div class="info-box">
-    <strong>Operación por parejas:</strong> Los módulos LoRa funcionan en parejas (emisor y receptor). Repita este proceso con ambos módulos. Nota: los módulos de telemetría LoRa no son compatibles actualmente con placas ESP32.
+<div class="nav">
+<b>Temas de ayuda</b>
+<ul>
+    <li><a href="help_es.html">Motor Gimbal Console – Ayuda</a></li>
+    <li><a href="help_gimbal_config_es.html">Configuración del gimbal</a></li>
+    <li><a href="help_gimbal_status_es.html">Estado del gimbal</a></li>
+    <li><a href="help_telemetry_es.html">Telemetría</a></li>
+    <li><a href="help_flight_es.html">Vuelos</a></li>
+    <li><a href="help_reset_es.html">Restablecer</a></li>
+    <li><a href="help_app_config_es.html">Ajustes de la aplicación</a></li>
+    <li><a href="help_bluetooth_es.html">Elegir el módulo Bluetooth</a></li>
+    <li><a href="help_configBT_es.html">Configuración del módulo Bluetooth</a></li>
+    <li><a href="help_config3DR_es.html">Configuración del módulo 3DR</a></li>
+    <li><a href="help_flash_firmware_es.html">Grabar el firmware</a></li>
+    <li><a href="help_test_connection_es.html">Probar la conexión</a></li>
+</ul>
 </div>
 
 </body>

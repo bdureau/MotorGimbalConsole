@@ -1,89 +1,80 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flasher le firmware</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
         h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
-        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
-        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
-        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .step-item { margin-bottom: 12px; }
-        .step-item strong { color: #0277BD; }
-        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
-<h1>Guide de flashage du micrologiciel (Firmware)</h1>
+<h1>Flasher le firmware</h1>
 
-<p>Ce guide explique comment mettre à jour ou restaurer le micrologiciel de votre contrôleur de Gimbal ou de votre altimètre STM32 depuis votre appareil Android.</p>
-
-<div class="info-box">
-    <strong>Compatibilité :</strong> La version du firmware de la carte doit correspondre au protocole de communication de l'application console pour permettre le réglage et la réception de la télémétrie.
-</div>
-
-<h2>Matériel requis</h2>
+<p>Cet écran écrit le firmware dans la carte gimbal (STM32) depuis le téléphone, pour que la carte soit compatible avec cette version de l'application. Il n'est disponible que lorsque l'application est déconnectée.</p>
+<h2>Matériel nécessaire</h2>
 <ul>
-    <li>Un câble adaptateur USB vers série TTL.<br/>
-        <img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="Câble TTL"/>
-    </li>
-    <li>Un adaptateur USB-OTG adapté à votre smartphone ou tablette (USB-C ou Micro-USB).<br/>
-        <img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="Adaptateur USB"/>
-    </li>
-    <li>Un faisceau de câbles JST pour relier les broches RX/TX/GND.</li>
+<li>Un câble USB-TTL<br><img src="images/ttl_cable-small.jpg" alt="Câble TTL"></li>
+<li>Un adaptateur OTG pour le téléphone<br><img src="images/usb_adpter-small.jpg" alt="Adaptateur OTG"></li>
+<li>Un câble pour RX / TX / GND.</li>
 </ul>
-
-<h2>Cartes et matériels pris en charge</h2>
-<p>Identifiez attentivement le modèle de votre carte avant de sélectionner le fichier binaire :</p>
-
-<p><strong>Contrôleur Gimbal (Centrale inertielle MPU6050 6-DOF)</strong></p>
-<p><img src="file:///android_asset/help/images/altiGimbal-small.jpg" alt="Gimbal MPU6050"/></p>
-
-<p><strong>Contrôleur Gimbal (Capteur d'orientation absolue BNO055)</strong></p>
-<p><img src="file:///android_asset/help/images/altiGimbal-bno055-small.jpg" alt="Gimbal BNO055"/></p>
-
-<div class="warning-box">
-    <div class="warning-title">&#9888; ATTENTION</div>
-    <div>Flasher un firmware inadapté rendra la carte inopérante ou provoquera des erreurs de lecture de capteurs. Ne débranchez jamais le câble USB pendant une opération de flashage en cours.</div>
-</div>
-
-<h2>Firmware standard vs firmware de récupération</h2>
-<ul>
-    <li><strong>Firmware standard :</strong> Utilisé lors des mises à jour régulières pour bénéficier des améliorations logicielles.</li>
-    <li><strong>Firmware de récupération :</strong> Utilisé si la mémoire EEPROM est corrompue et bloque le démarrage ou la connexion. Une fois la mémoire réinitialisée via le binaire de récupération, reflashez immédiatement le firmware standard.</li>
-</ul>
-
-<h2>Procédure de flashage (Altimètres et cartes STM32)</h2>
+<h2>Écran</h2>
+<dl>
+<dt>Firmware</dt><dd>Choisissez votre carte : <i>Gimbal</i> (MPU6050), <i>Gimbal_bno055</i>, <i>Gimbal_BMP280</i> ou <i>Gimbal_bno055_BMP280</i>. Une photo de la carte s'affiche.</dd>
+<dt>Vitesse de flashage (baud)</dt><dd>Vitesse utilisée pour écrire le firmware (115200 par défaut ; essayez une vitesse plus basse si le flashage échoue).</dd>
+<dt>Flasher Firmware</dt><dd>Écrit le firmware choisi.</dd>
+<dt>Infos firmware</dt><dd>Liste les fichiers de firmware inclus dans l'application.</dd>
+<dt>Détection firmware</dt><dd>Lit le firmware présent dans la carte et sélectionne la carte correspondante.</dd>
+<dt>Firmware de récupération</dt><dd>Écrit un firmware de secours qui efface une configuration corrompue. Flashez ensuite à nouveau le firmware normal.</dd>
+</dl>
+<p><b>Gimbal (MPU6050)</b><br><img src="images/altiGimbal-small.jpg" alt="Gimbal MPU6050"></p>
+<p><b>Gimbal (BNO055)</b><br><img src="images/altiGimbal-bno055-small.jpg" alt="Gimbal BNO055"></p>
+<h2>Procédure</h2>
 <ol>
-    <li class="step-item">
-        <strong>Raccordement :</strong> Connectez l'adaptateur USB-TTL à la carte et branchez l'adaptateur OTG sur votre appareil Android.
-    </li>
-    <li class="step-item">
-        <strong>Sélection du binaire :</strong> Choisissez le firmware correspondant à votre carte ou utilisez la détection automatique.
-    </li>
-    <li class="step-item">
-        <strong>Passage en mode bootloader :</strong> Déplacez le cavalier <strong>BOOT0</strong> vers la droite (position programmation).<br/>
-        <img src="file:///android_asset/help/images/stm32-prog2-small.jpg" alt="BOOT0 à droite"/>
-    </li>
-    <li class="step-item">
-        <strong>Réinitialisation matérielle :</strong> Appuyez brièvement sur le bouton <strong>Reset</strong> de la carte.
-    </li>
-    <li class="step-item">
-        <strong>Lancement de l'écriture :</strong> Touchez le bouton <strong>[Flasher Firmware]</strong>. Patientez jusqu'à l'atteinte des 100%.
-    </li>
-    <li class="step-item">
-        <strong>Mode exécution normale :</strong> Replacez le cavalier <strong>BOOT0</strong> vers la gauche (position de fonctionnement normal).<br/>
-        <img src="file:///android_asset/help/images/stm32-prog1-small.jpg" alt="BOOT0 à gauche"/>
-    </li>
-    <li class="step-item">
-        <strong>Redémarrage :</strong> Appuyez à nouveau sur le bouton <strong>Reset</strong> pour exécuter le nouveau firmware.
-    </li>
+<li>Branchez le câble USB-TTL à la carte et l'adaptateur OTG au téléphone.</li>
+<li>Choisissez le firmware de votre carte.</li>
+<li>Placez le cavalier <b>BOOT0</b> à droite (position programmation).<br><img src="images/stm32-prog2-small.jpg" alt="BOOT0 à droite"></li>
+<li>Appuyez sur le bouton <b>Reset</b> de la carte.</li>
+<li>Touchez <span class="btn">Flasher Firmware</span> et attendez la fin (<i>Upload : réussi</i>).</li>
+<li>Remettez le cavalier <b>BOOT0</b> à gauche (position normale).<br><img src="images/stm32-prog1-small.jpg" alt="BOOT0 à gauche"></li>
+<li>Appuyez de nouveau sur <b>Reset</b> : la carte démarre avec le nouveau firmware.</li>
 </ol>
+<div class="warn"><b class="t">&#9888; Attention</b>Choisissez le firmware correspondant à votre carte et ne débranchez jamais le câble pendant le flashage.</div>
+
+<div class="nav">
+<b>Rubriques d'aide</b>
+<ul>
+    <li><a href="help_fr.html">Motor Gimbal Console – Aide</a></li>
+    <li><a href="help_gimbal_config_fr.html">Configuration du gimbal</a></li>
+    <li><a href="help_gimbal_status_fr.html">Statut du gimbal</a></li>
+    <li><a href="help_telemetry_fr.html">Télémétrie</a></li>
+    <li><a href="help_flight_fr.html">Vols</a></li>
+    <li><a href="help_reset_fr.html">Réinitialisation</a></li>
+    <li><a href="help_app_config_fr.html">Paramètres de l'application</a></li>
+    <li><a href="help_bluetooth_fr.html">Choix du module Bluetooth</a></li>
+    <li><a href="help_configBT_fr.html">Configuration du module Bluetooth</a></li>
+    <li><a href="help_config3DR_fr.html">Configuration du module 3DR</a></li>
+    <li><a href="help_configLora_fr.html">Configuration des modules LoRa (E220 / E32)</a></li>
+    <li><a href="help_test_connection_fr.html">Tester la connexion</a></li>
+</ul>
+</div>
 
 </body>
 </html>

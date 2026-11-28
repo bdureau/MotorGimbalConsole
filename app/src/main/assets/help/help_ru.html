@@ -3,104 +3,102 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motor Gimbal Console – Справка</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
         h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
-        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
-        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
-        .btn-entry { margin-bottom: 14px; }
-        .btn-entry strong { color: #0277BD; }
-        img { vertical-align: middle; margin: 4px 6px 4px 0; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
-<h1>Справка по консоли Bear Altimeter Motor Gimbal</h1>
+<h1>Motor Gimbal Console – Справка</h1>
 
-<p>В этом руководстве описано, как пользоваться консолью Bear Altimeter Motor Gimbal для Android. Консоль для Android — удобный полевой инструмент для настройки PID-стабилизации, просмотра полётных графиков и контроля телеметрии в реальном времени прямо на стартовой площадке.</p>
+<p>Motor Gimbal Console позволяет настраивать и контролировать платы карданного подвеса двигателя Bear Altimeter (управление вектором тяги). Вы можете настроить PID-стабилизацию и пределы сервоприводов, следить за датчиками в реальном времени, сопровождать полёт с голосовыми сообщениями, загружать и анализировать записанные полёты, а также обновлять прошивку платы.</p>
 
-<h2>Начальная настройка и сопряжение по Bluetooth</h2>
+<h2>Начало работы</h2>
 <ol>
-    <li><strong>Проверка прошивки:</strong> Убедитесь, что на бортовом компьютере подвеса установлена совместимая версия прошивки.</li>
-    <li><strong>Подключение модуля:</strong> Проверьте, что беспроводной модуль Bluetooth (HC-05, HC-06 или HC-07) надёжно подключён к контроллеру подвеса.</li>
-    <li><strong>Сопряжение устройства:</strong> Откройте на Android-устройстве <em>Настройки &gt; Bluetooth</em> и выполните поиск доступных устройств. Выполните сопряжение с модулем (PIN-код по умолчанию обычно <code>1234</code> или <code>0000</code>).</li>
+<li><b>Прошивка:</b> на плате должна быть прошивка, совместимая с этой версией приложения. Если приложение сообщает о неподдерживаемой прошивке, используйте <span class="btn">Flash firmware</span>.</li>
+<li><b>Сопряжение Bluetooth:</b> в <i>Настройки &gt; Bluetooth</i> телефона выполните сопряжение с модулем платы (HC-05, HC-06…). PIN-код обычно <code>1234</code> или <code>0000</code>.</li>
+<li><b>Выбор модуля:</b> меню <span class="btn">Устройство Bluetooth</span>, затем нажмите на свой модуль в списке.</li>
+<li><b>Включите</b> плату и держите ракету неподвижно и вертикально, пока инициализируются датчики.</li>
+<li>Нажмите <span class="btn">Соединение</span>. Если модуль уже выбран, приложение предложит подключиться к нему: <i>Да</i> — подключение, <i>Нет</i> — открыть список модулей.</li>
 </ol>
+<div class="warn"><b class="t">&#9888; Внимание</b>Дайте каждому модулю Bluetooth понятное имя (например, <i>Rocket-Gimbal-1</i>), чтобы на стартовой площадке всегда подключаться к нужной ракете.</div>
+<div class="info"><b>Подключение по USB:</b> выберите тип подключения <i>usb</i> в настройках приложения, подключите плату (или наземный радиомодуль) кабелем OTG и разрешите доступ к USB.</div>
 
-<div class="warning-box">
-    <div class="warning-title">&#9888; ВНИМАНИЕ</div>
-    <div>Настоятельно рекомендуем переименовать каждый сопряжённый модуль Bluetooth в настройках Bluetooth Android (например, <em>«Rocket-Gimbal-1»</em>), чтобы гарантированно подключаться к нужной ракете на пусковой направляющей.</div>
+<h2>Главный экран</h2>
+<p>Кнопки доступны в зависимости от состояния подключения: без подключения доступны только <span class="btn">Flash firmware</span>, <span class="btn">About</span> и <span class="btn">Соединение</span>.</p>
+<dl>
+<dt><img src="images/Gimbal%20config75x91.png" alt=""> Конфигурацияподвески</dt>
+<dd>Считывает конфигурацию платы и открывает экран настройки: смещения, коэффициенты PID, общие параметры и пределы сервоприводов.</dd>
+<dt><img src="images/Gimbal%20Flights75x91.png" alt=""> Полёты</dt>
+<dd>Загружает список записанных полётов. Нажмите на полёт, чтобы увидеть графики и сводку, экспортировать его или воспроизвести в 3D.</dd>
+<dt><img src="images/Gimbal%20Telemetry75x90.png" alt=""> Телеметрия</dt>
+<dd>Сопровождает полёт в реальном времени (фазы полёта, график высоты, датчики, 3D-вид) с голосовыми сообщениями по желанию. Работает и через наземный радиомодуль по USB.</dd>
+<dt><img src="images/Gimbal%20Reset75x90.png" alt=""> Сброситьнастройки</dt>
+<dd>Удаляет все полёты или только последний либо восстанавливает заводскую конфигурацию платы.</dd>
+<dt><img src="images/Gimbal%20Status75x90.png" alt=""> Статусподвески</dt>
+<dd>Показывает показания датчиков в реальном времени: гироскопы, акселерометры, ориентация, температура, давление, высота, напряжение батареи, заполнение памяти и 3D-вид ракеты.</dd>
+<dt><img src="images/Gimbal%20Flash%20firmware75x91.png" alt=""> Flash firmware</dt>
+<dd>Записывает новую прошивку в плату через кабель USB-TTL (только без подключения).</dd>
+<dt><img src="images/Gimbal%20about75x91.png" alt=""> About</dt>
+<dd>Версия приложения и благодарности.</dd>
+<dt><img src="images/Gimbal%20Connect75x91.png" alt=""> <img src="images/Gimbal%20disconnect75x90.png" alt=""> Соединение / отключитьсоединение</dt>
+<dd>Открывает или закрывает соединение Bluetooth или USB с платой.</dd>
+</dl>
+<div class="info">При подключении по USB кнопки <span class="btn">Конфигурацияподвески</span>, <span class="btn">Статусподвески</span>, <span class="btn">Полёты</span> и <span class="btn">Сброситьнастройки</span> доступны, только если в настройках приложения отмечен пункт <i>Полная поддержка USB</i>. Иначе USB используется только для телеметрии.</div>
+
+<h2>Меню главного экрана</h2>
+<dl>
+<dt>Настройкиприложения</dt><dd>Язык, единицы, цвета, тип подключения, скорость, голосовые сообщения…</dd>
+<dt>3DR settings... / BT settings... / Lora E220 settings... / Lora E32 settings...</dt><dd>Настройка радио- или Bluetooth-модуля, подключённого к телефону кабелем USB-TTL (только без подключения).</dd>
+<dt>Помощь</dt><dd>Эта справка.</dd>
+<dt>Устройство Bluetooth</dt><dd>Выбор модуля Bluetooth для подключения.</dd>
+<dt>Test connection</dt><dd>Измеряет качество связи (только при подключении).</dd>
+<dt>Оприложении</dt><dd>Версия и благодарности.</dd>
+</dl>
+<p>На остальных экранах меню содержит <span class="btn">Поделиться</span> (отправить снимок экрана), <span class="btn">Помощь</span> (справка по экрану) и <span class="btn">Оприложении</span>.</p>
+
+<h2>Язык приложения</h2>
+<p>По умолчанию приложение использует язык телефона. В <i>Настройкиприложения &gt; Язык приложения</i> можно принудительно выбрать любой доступный язык: English, Français, Español, Italiano, Nederlands, Русский, Português, Polski, Deutsch или Magyar. Экраны, эта справка и голосовые сообщения будут на выбранном языке.</p>
+
+<h2>Поддерживаемые платы</h2>
+<p><b>Подвес с MPU6050 (6-осевой инерциальный датчик)</b><br><img src="images/altiGimbal-small.jpg" alt="Gimbal MPU6050"></p>
+<p><b>Подвес с BNO055 (датчик абсолютной ориентации)</b><br><img src="images/altiGimbal-bno055-small.jpg" alt="Gimbal BNO055"></p>
+<p>Обе платы выпускаются с барометрическим датчиком BMP280 или без него.</p>
+
+<div class="nav">
+<b>Разделы справки</b>
+<ul>
+    <li><a href="help_gimbal_config_ru.html">Настройка подвеса</a></li>
+    <li><a href="help_gimbal_status_ru.html">Состояние подвеса</a></li>
+    <li><a href="help_telemetry_ru.html">Телеметрия</a></li>
+    <li><a href="help_flight_ru.html">Полёты</a></li>
+    <li><a href="help_reset_ru.html">Сброс</a></li>
+    <li><a href="help_app_config_ru.html">Настройки приложения</a></li>
+    <li><a href="help_bluetooth_ru.html">Выбор модуля Bluetooth</a></li>
+    <li><a href="help_configBT_ru.html">Настройка модуля Bluetooth</a></li>
+    <li><a href="help_config3DR_ru.html">Настройка модуля 3DR</a></li>
+    <li><a href="help_configLora_ru.html">Настройка модулей LoRa (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_ru.html">Прошивка платы</a></li>
+    <li><a href="help_test_connection_ru.html">Проверка связи</a></li>
+</ul>
 </div>
-
-<ol start="4">
-    <li><strong>Включение:</strong> Включите плату подвеса и держите ракету вертикально и неподвижно, пока не завершатся калибровка IMU и инициализация гироскопа.</li>
-    <li><strong>Подключение:</strong> Откройте приложение, нажмите <em>Подключить/Отключить</em> и выберите сопряжённый модуль. Индикатор состояния подключения подтвердит установленную связь.</li>
-</ol>
-
-<h2>Работа с консолью Gimbal</h2>
-
-<h3>Действия главной панели</h3>
-
-<div class="btn-entry">
-    <p><strong>[Настройка подвеса]</strong></p>
-    <p><img src="file:///android_asset/help/images/Gimbal config75x91.png" alt="Config"/>
-        Считывает бортовую конфигурацию с полётного компьютера и позволяет настроить пределы сервоприводов, параметры PID и ориентацию датчиков.</p>
-</div>
-
-<div class="btn-entry">
-    <p><strong>[Полёты]</strong></p>
-    <p><img src="file:///android_asset/help/images/Gimbal Flights75x91.png" alt="Flights"/>
-        Загружает журналы полётов из флеш-памяти. Позволяет строить графики высоты и профили ускорения, а также воспроизводить работу сервоприводов во время работы двигателя.</p>
-</div>
-
-<div class="btn-entry">
-    <p><strong>[Телеметрия]</strong></p>
-    <p><img src="file:///android_asset/help/images/Gimbal Telemetry75x90.png" alt="Telemetry"/>
-        Мониторинг телеметрии полёта в реальном времени с дополнительными звуковыми/голосовыми оповещениями об апогее, высоте и состоянии траектории.</p>
-</div>
-
-<div class="btn-entry">
-    <p><strong>[Сброс]</strong></p>
-    <p><img src="file:///android_asset/help/images/Gimbal Reset75x90.png" alt="Reset"/>
-        Восстанавливает заводские настройки подвеса и позволяет стереть журналы полётов или удалить только последний полёт.</p>
-</div>
-
-<div class="btn-entry">
-    <p><strong>[Состояние]</strong></p>
-    <p><img src="file:///android_asset/help/images/Gimbal Status75x90.png" alt="Status"/>
-        Отображает диагностическую телеметрию в реальном времени, напряжение батареи, центральные положения сервоприводов и проверку исправности датчиков.</p>
-</div>
-
-<div class="btn-entry">
-    <p><strong>[Прошивка]</strong></p>
-    <p><img src="file:///android_asset/help/images/Gimbal Flash firmware75x91.png" alt="Flash"/>
-        Записывает обновлённую прошивку в контроллер подвеса через USB или последовательный загрузчик.</p>
-</div>
-
-<div class="btn-entry">
-    <p><strong>[О программе]</strong></p>
-    <p><img src="file:///android_asset/help/images/Gimbal about75x91.png" alt="About"/>
-        Показывает версию приложения, сведения о сборке и разработчиках.</p>
-</div>
-
-<div class="btn-entry">
-    <p><strong>[Подключить / Отключить]</strong></p>
-    <p><img src="file:///android_asset/help/images/Gimbal Connect75x91.png" alt="Connect"/>
-        <img src="file:///android_asset/help/images/Gimbal disconnect75x90.png" alt="Disconnect"/>
-        Устанавливает или разрывает соединение Bluetooth / USB-serial с подвесом.</p>
-</div>
-
-<h3>Меню параметров приложения</h3>
-<p>Из меню панели действий можно открыть эту справку, окно «О программе», настроить параметры модуля связи (Bluetooth, 3DR, LoRa) или изменить настройки интерфейса.</p>
-
-<h3>Поддерживаемое оборудование подвеса</h3>
-<p>Доступно несколько плат с разными IMU или барометрическими датчиками, совместимых с приложением.</p>
-<p>&bull; <strong>Подвес (6-осевой IMU MPU6050)</strong></p>
-<p><img src="file:///android_asset/help/images/altiGimbal-small.jpg" alt="MPU6050 Gimbal"/></p>
-<p>&bull; <strong>Подвес (датчик абсолютной ориентации BNO055)</strong></p>
-<p><img src="file:///android_asset/help/images/altiGimbal-bno055-small.jpg" alt="BNO055 Gimbal"/></p>
 
 </body>
 </html>

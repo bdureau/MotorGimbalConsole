@@ -1,5 +1,7 @@
 package com.motorgimbalconsole.config.ModulesConfig;
 
+import android.content.Context;
+import com.motorgimbalconsole.ConsoleApplication;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.app.AlertDialog;
@@ -60,6 +62,12 @@ public class ConfigLoraE220 extends AppCompatActivity {
     private AlertDialog.Builder builder = null;
     private AlertDialog alert;
     ConfigLoraE220.ModuleInfo mInfo;
+
+    @Override
+    protected void attachBaseContext(Context base) {
+        // Display this screen in the language selected in the application settings
+        super.attachBaseContext(ConsoleApplication.localizedContext(base));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

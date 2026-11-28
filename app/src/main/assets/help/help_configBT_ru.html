@@ -1,71 +1,68 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройка модуля Bluetooth</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
         h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
-        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
-        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
-        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .step-item { margin-bottom: 12px; }
-        .step-item strong { color: #0277BD; }
-        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
 <h1>Настройка модуля Bluetooth</h1>
 
-<p>Для надежного обмена данными между бортовым высотомером/подвесом и приложением на смартфоне скорость последовательного интерфейса модуля Bluetooth должна строго совпадать со скоростью полетного контроллера.</p>
-
-<p>Данный инструмент предназначен для прошивки и конфигурирования модулей HC-05, HC-06 и совместимых с ними адаптеров.</p>
-<p><img src="file:///android_asset/help/images/bluetooth_module.jpg" alt="Модуль Bluetooth"/></p>
-
-<h2>Оборудование для программирования</h2>
+<p>Этот инструмент настраивает модуль Bluetooth HC-05, HC-06 или совместимый, подключённый к телефону кабелем USB-TTL. Модуль должен работать на той же скорости, что и плата: по умолчанию <code>38400</code> бод, тогда как новые модули обычно настроены на <code>9600</code>.</p>
+<p><img src="images/bluetooth_module.jpg" alt="Модуль Bluetooth"></p>
+<h2>Необходимое оборудование</h2>
 <ul>
-    <li>Кабель-переходник USB-TTL.<br/>
-        <img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="Кабель TTL"/>
-    </li>
-    <li>Переходник USB-OTG под разъем вашего мобильного устройства (USB-C или Micro-USB).<br/>
-        <img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="Адаптер USB"/>
-    </li>
-    <li>Переходная колодка JST и соединительные провода.</li>
+<li>Кабель USB-TTL<br><img src="images/ttl_cable-small.jpg" alt="Кабель TTL"></li>
+<li>Переходник OTG для телефона (USB-C или Micro-USB)<br><img src="images/usb_adpter-small.jpg" alt="Переходник OTG"></li>
+<li>Провода или переходник JST для подключения модуля (VCC, GND, TX, RX).</li>
 </ul>
-
-<h2>Согласование скорости обмена (Baud Rate)</h2>
-<p>Заводская скорость UART большинства модулей Bluetooth составляет <code>9600</code> бод. Контроллер высотомера и подвеса Gimbal по умолчанию работает на скорости <code>38400</code> бод. Необходимо перенастроить модуль на скорость <code>38400</code> бод.</p>
-
-<div class="warning-box">
-    <div class="warning-title">&#9888; ВНИМАНИЕ</div>
-    <div>Категорически запрещается отключать модуль от кабеля во время считывания или записи данных, чтобы не повредить регистры AT-команд.</div>
-</div>
-
 <h2>Порядок действий</h2>
 <ol>
-    <li class="step-item">
-        <strong>Подключение:</strong> Подключите модуль Bluetooth к Android-устройству через USB-TTL адаптер и кабель OTG.
-    </li>
-    <li class="step-item">
-        <strong>Выбор модели:</strong> Укажите тип используемого модуля в списке (HC-05, HC-06). Если точная модель неизвестна, оставьте вариант по умолчанию.
-    </li>
-    <li class="step-item">
-        <strong>Считывание параметров:</strong> Нажмите <strong>[Retrieve cfg]</strong>. Приложение выполнит опрос на скорости <code>38400</code> бод, а при необходимости переберет остальные скорости до установления связи с адаптером.
-    </li>
-    <li class="step-item">
-        <strong>Изменение настроек:</strong> Задайте понятное имя модуля (например, <em>«Rocket-Gimbal-1»</em>), установите скорость <code>38400</code> бод и при необходимости измените PIN-код (по умолчанию: <code>1234</code>).
-    </li>
-    <li class="step-item">
-        <strong>Запись конфигурации:</strong> Нажмите <strong>[Save cfg]</strong> для сохранения параметров в энергонезависимой памяти. При возникновении ошибки запись будет отменена.
-    </li>
+<li>Отключите приложение от платы и откройте меню <span class="btn">BT settings...</span>.</li>
+<li>Подключите модуль к телефону. HC-05 нужно запустить в режиме AT-команд (удерживайте кнопку модуля при включении питания: светодиод мигает медленно).</li>
+<li>Выберите тип модуля (<i>HC-05</i>, <i>HC-06</i>, <i>JDY-30</i>…; если не знаете, оставьте значение по умолчанию).</li>
+<li>Нажмите <span class="btn">Retrieve config</span>: приложение перебирает обычные скорости, пока модуль не ответит, и показывает его имя, скорость, PIN-код и версию.</li>
+<li>Измените <b>Module name</b> (например, <i>Rocket-Gimbal-1</i>), <b>Baud rate</b> (38400) и при желании <b>Pin</b>.</li>
+<li>Нажмите <span class="btn">Save Config</span>. При ошибке сохранение прекращается автоматически.</li>
 </ol>
+<div class="warn"><b class="t">&#9888; Внимание</b>Никогда не отключайте модуль во время чтения или записи конфигурации.</div>
 
-<div class="info-box">
-    <strong>Примечание:</strong> Повторите эту процедуру для каждого Bluetooth-модуля, используемого в ракетах.
+<div class="nav">
+<b>Разделы справки</b>
+<ul>
+    <li><a href="help_ru.html">Motor Gimbal Console – Справка</a></li>
+    <li><a href="help_gimbal_config_ru.html">Настройка подвеса</a></li>
+    <li><a href="help_gimbal_status_ru.html">Состояние подвеса</a></li>
+    <li><a href="help_telemetry_ru.html">Телеметрия</a></li>
+    <li><a href="help_flight_ru.html">Полёты</a></li>
+    <li><a href="help_reset_ru.html">Сброс</a></li>
+    <li><a href="help_app_config_ru.html">Настройки приложения</a></li>
+    <li><a href="help_bluetooth_ru.html">Выбор модуля Bluetooth</a></li>
+    <li><a href="help_config3DR_ru.html">Настройка модуля 3DR</a></li>
+    <li><a href="help_configLora_ru.html">Настройка модулей LoRa (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_ru.html">Прошивка платы</a></li>
+    <li><a href="help_test_connection_ru.html">Проверка связи</a></li>
+</ul>
 </div>
 
 </body>

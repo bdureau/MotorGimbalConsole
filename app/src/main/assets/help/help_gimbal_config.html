@@ -1,68 +1,98 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gimbal configuration</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
         h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
-        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
-        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
-        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .param-item { margin-bottom: 12px; }
-        .param-item strong { color: #0277BD; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
-<h1>Motor Gimbal Configuration Guide</h1>
+<h1>Gimbal configuration</h1>
 
-<p>This guide explains how to calibrate and tune the thrust vector control (TVC) motorized gimbal parameters on your Bear Altimeter flight computer.</p>
+<p>This screen shows the configuration read from the board. Swipe left or right to move between the tabs (the dots at the bottom show the current tab), change the values, then tap <img class="ic" src="images/icon_save.png" alt="save"> (save) to send them to the board. <img class="ic" src="images/icon_ok.png" alt="ok"> closes the screen without sending anything.</p>
+<div class="info">The board must be powered and connected. The <img class="ic" src="images/icon_save.png" alt="save"> button becomes available once the configuration has been read completely.</div>
 
-<div class="info-box">
-    <strong>Connection Requirement:</strong> Ensure your mobile device is connected via Bluetooth or USB-OTG and that the flight computer is powered on before modifying parameters.
-</div>
+<h2>Accelerometer offsets (MPU6050 board only)</h2>
+<dl>
+<dt>AxOffset, AyOffset, AzOffset, GxOffset, GyOffset, GzOffset</dt>
+<dd>Corrections of the accelerometer (A) and gyroscope (G) of each axis. Allowed values: −32768 to 32767.</dd>
+<dt>Calibrate</dt>
+<dd>Asks the board to measure the offsets itself, then reads them back. Put the board or the rocket perfectly still, vertical, before tapping it, and do not move it until the end.</dd>
+</dl>
+<p>This tab does not exist for the BNO055 board, which calibrates itself.</p>
 
-<h2>Servo Calibration &amp; Limits</h2>
-<div class="param-item">
-    <p><strong>Servo Neutral / Center Trim (X / Y):</strong> Adjusts the mechanical center of the motor mount so the motor thrust axis is perfectly aligned with the rocket's longitudinal centerline.</p>
-</div>
-<div class="param-item">
-    <p><strong>Servo Travel Limits (Min / Max):</strong> Sets the maximum physical deflection angle in degrees for both pitch and yaw axes. Restrict these limits to prevent mechanical binding or linkage collisions.</p>
-</div>
+<h2>PID values</h2>
+<dl>
+<dt>KpX, KiX, KdX – KpY, KiY, KdY</dt>
+<dd>Gains of the stabilisation loop of the X and Y axes (values from 0 to 100).<br>
+<b>Kp</b> (proportional): correction proportional to the angle error. Too high, the motor oscillates.<br>
+<b>Ki</b> (integral): removes a permanent error (asymmetry, wind).<br>
+<b>Kd</b> (derivative): damps fast movements and reduces overshoot.</dd>
+</dl>
+<div class="tip">Change one gain at a time, in small steps, and check the reaction of the gimbal on the ground.</div>
 
-<h2>PID Stabilization Loop</h2>
-<div class="param-item">
-    <p><strong>Proportional Gain (Kp):</strong> Dictates the corrective torque proportional to the measured attitude error. Higher values stiffen stabilization, but excessive Kp causes rapid oscillation.</p>
-</div>
-<div class="param-item">
-    <p><strong>Integral Gain (Ki):</strong> Compensates for steady-state offset, aerodynamic weathercocking, or structural asymmetry over time.</p>
-</div>
-<div class="param-item">
-    <p><strong>Derivative Gain (Kd):</strong> Dampens the angular velocity and resists sudden rotational motion to eliminate overshoot.</p>
-</div>
+<h2>General</h2>
+<dl>
+<dt>Alti name</dt><dd>Name of the firmware (read only).</dd>
+<dt>Units</dt><dd>Meters or feet for the altitudes recorded by the board.</dd>
+<dt>Beep freq</dt><dd>Frequency of the buzzer, from 20 to 20000 Hz.</dd>
+<dt>Baud Rate</dt><dd>Serial speed of the board (default 38400). The Bluetooth or radio module must use the same speed, otherwise the connection will no longer work; the application asks for a confirmation if you change it.</dd>
+<dt>Altimeter Resolution</dt><dd>Oversampling of the barometric sensor: from ULTRALOWPOWER (fast, more noise) to ULTRAHIGHRES (slow, more precise).</dd>
+<dt>eeprom Size</dt><dd>Size of the memory chip of the board (32 to 1024 kbit).</dd>
+<dt>End Record Altitude</dt><dd>Altitude under which the recording stops during the descent (0 to 10000).</dd>
+<dt>Launch detect</dt><dd>Lift-off detected by the barometer (Baro) or by the accelerometer (Accel).</dd>
+<dt>Gyro Range / Accelero Range</dt><dd>Measuring range of the gyroscope (±250 to ±2000 °/s) and of the accelerometer (±2 to ±16 g). Choose one of the proposed values.</dd>
+<dt>Battery Type</dt><dd>Battery used (unknown, 2S 7.4 V, 9 V, 3S 11.1 V), used for the low battery warning.</dd>
+<dt>Recording timeout (sec)</dt><dd>Maximum duration of a recording, 0 to 32767 seconds.</dd>
+<dt>Telemetry type</dt><dd>Rate of the telemetry frames: Fast, Medium, Slow or Very slow. Use a slower rate with long range radio modules.</dd>
+</dl>
 
-<h2>Sensor Orientation &amp; Flight Timing</h2>
-<div class="param-item">
-    <p><strong>IMU Mounting Orientation:</strong> Defines board rotation relative to the rocket airframe (Yaw, Pitch, Roll axis orientation).</p>
-</div>
-<div class="param-item">
-    <p><strong>Gimbal Active Duration:</strong> Specifies the active stabilization window following motor ignition. Stabilization typically deactivates automatically upon motor burnout.</p>
-</div>
+<h2>Servo</h2>
+<dl>
+<dt>Servo X Min / Max, Servo Y Min / Max</dt>
+<dd>Travel limits of each servo in degrees (0 to 180, minimum lower than maximum). Reduce them so that the motor mount never touches the airframe.</dd>
+</dl>
 
-<div class="warning-box">
-    <div class="warning-title">&#9888; CRITICAL SAFETY STEP</div>
-    <div>Always verify servo response on the launch pad by tilting the airframe manually. The gimbal must deflect in the direction that counters the tilt angle.</div>
-</div>
+<h2>Checks before sending</h2>
+<p>Before sending, the application checks every field. If a value is empty or out of range, nothing is sent and a <i>Configuration not sent</i> window lists the fields to correct.</p>
+<div class="warn"><b class="t">&#9888; Safety</b>After each change, check on the launch pad that the gimbal moves in the right direction: when you tilt the rocket, the motor must deflect to counter the tilt.</div>
 
-<h2>Reading &amp; Writing Parameters</h2>
+<div class="nav">
+<b>Help topics</b>
 <ul>
-    <li>Tap <strong>[Read Config]</strong> to query the active settings from the flight board EEPROM.</li>
-    <li>Tap <strong>[Write Config]</strong> to save adjustments. Wait for confirmation before power cycling.</li>
+    <li><a href="help.html">Motor Gimbal Console – Help</a></li>
+    <li><a href="help_gimbal_status.html">Gimbal status</a></li>
+    <li><a href="help_telemetry.html">Telemetry</a></li>
+    <li><a href="help_flight.html">Flights</a></li>
+    <li><a href="help_reset.html">Reset</a></li>
+    <li><a href="help_app_config.html">Application settings</a></li>
+    <li><a href="help_bluetooth.html">Choose the Bluetooth module</a></li>
+    <li><a href="help_configBT.html">Bluetooth module configuration</a></li>
+    <li><a href="help_config3DR.html">3DR module configuration</a></li>
+    <li><a href="help_configLora.html">LoRa module configuration (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware.html">Flash the firmware</a></li>
+    <li><a href="help_test_connection.html">Test connection</a></li>
 </ul>
+</div>
 
 </body>
 </html>

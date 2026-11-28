@@ -253,7 +253,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="18dp"
         android:layout_below="@+id/txtViewRecordingTimeOut"
-        android:text="Telemetry type"
+        android:text="@string/telemetry_type"
         />
 
     <Spinner
@@ -263,4 +263,4 @@
         android:layout_alignBaseline="@+id/txtViewTelemetryType"
         android:layout_alignParentRight="true"
         android:spinnerMode="dropdown" />
-</RelativeLayout>
+</RelativeLayout>

@@ -11,6 +11,8 @@ Application can do the following
 - Talking telemetry
 - Record the following agaisnt time: Altitude, temperature, presure,/pitch/roll, gravity on all 3 axis
 - Can configure PIDs to gimbal a motor
+- Available in English, French, Spanish, Italian, Dutch, Russian, Portuguese, Polish, German and Hungarian; the language can be forced in the application settings
+- Complete on-line help for every screen, in all these languages
 
 
 This is compatible with the following boards:

@@ -1,88 +1,82 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoRa module configuration (E220 / E32)</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
         h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
-        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
-        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
-        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .step-item { margin-bottom: 12px; }
-        .step-item strong { color: #0277BD; }
-        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
-<h1>eByte LoRa E220 Module Configuration</h1>
+<h1>LoRa module configuration (E220 / E32)</h1>
 
-<p>To establish long-range downlink rocket telemetry beyond Bluetooth reach, replace the wireless Bluetooth module with an eByte LoRa E220 transceiver pair.</p>
-
-<h3>Tested &amp; Supported Modules</h3>
+<p>eByte LoRa modules give a long range link for the telemetry. The <span class="btn">LoRa E220 settings…</span> and <span class="btn">LoRa E32 settings…</span> menus configure the E220 and E32 series respectively. The modules work in pairs and must have the same radio settings.</p>
+<h3>Tested modules</h3>
 <ul>
-    <li>E220-400T30D / E220-400T30S</li>
-    <li>E220-900T30D / E220-900T30S</li>
-    <li>E220-400T22D / E220-900T22S</li>
+<li>E220-400T30D / E220-400T30S, E220-900T30D / E220-900T30S, E220-400T22D / E220-900T22S</li>
+<li>E32 modules (433 / 868 / 915 MHz)</li>
 </ul>
-<p>
-    <img src="file:///android_asset/help/images/E220-900T22S.jpg" alt="LoRa E220 SMD Module"/>
-    <img src="file:///android_asset/help/images/E220-900T30D.jpg" alt="LoRa E220 DIP Module"/>
-</p>
-
-<div class="info-box">
-    <strong>Power Requirement:</strong> Ensure your Android mobile device provides adequate power via USB-OTG. High-power 30dBm (1 Watt) LoRa transmitters draw significant current and require an external battery or powered USB hub to prevent brownouts.
-</div>
-
-<h2>Required Programming Hardware</h2>
+<p><img src="images/E220-900T22S.jpg" alt="E220 module"> <img src="images/E220-900T30D.jpg" alt="E220 module"></p>
+<h2>Hardware needed</h2>
 <ul>
-    <li>A USB-to-TTL serial adapter cable.<br/>
-        <img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="TTL Cable"/>
-    </li>
-    <li>A USB-OTG adapter suitable for your phone or tablet (USB-C or Micro-USB).<br/>
-        <img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="USB Adapter"/>
-    </li>
-    <li>A JST adapter and matching JST wiring harness.</li>
+<li>A USB-TTL cable<br><img src="images/ttl_cable-small.jpg" alt="TTL cable"></li>
+<li>An OTG adapter for the phone<br><img src="images/usb_adpter-small.jpg" alt="OTG adapter"></li>
+<li>A JST adapter and cable.</li>
 </ul>
-
-<div class="warning-box">
-    <div class="warning-title">&#9888; CRITICAL: HARDWARE JUMPERS (M0 / M1)</div>
-    <div>To enter configuration mode, install <strong>both jumpers</strong> (M0 and M1 set to HIGH). After saving the parameters, you <strong>must remove both jumpers</strong> to return the module to standard transmission mode.</div>
-</div>
-
-<h2>Baud Rate Alignment</h2>
-<p>While the internal AT configuration interface communicates at <code>9600</code> baud, factory module serial ports often default to <code>57600</code> baud. The rocket flight computer communicates by default at <code>38400</code> baud. You must configure the module's operating UART speed to <code>38400</code> baud.</p>
-
-<div class="warning-box">
-    <div class="warning-title">&#9888; CAUTION</div>
-    <div>Do not disconnect or power off the module during read or write operations.</div>
-</div>
-
-<h2>Configuration Steps</h2>
+<div class="warn"><b class="t">&#9888; M0 / M1 jumpers</b>To configure the module, put <b>both jumpers</b> (M0 and M1 high). After saving, <b>remove both jumpers</b> to go back to the normal transmission mode.</div>
+<h2>Procedure</h2>
 <ol>
-    <li class="step-item">
-        <strong>Hardware Setup:</strong> Place both jumpers on the module. Connect it to your Android device using the USB-TTL cable and OTG adapter.
-    </li>
-    <li class="step-item">
-        <strong>Read Parameters:</strong> Tap <strong>[Retrieve cfg]</strong>. The app connects at <code>9600</code> baud and displays current module registers.
-    </li>
-    <li class="step-item">
-        <strong>Configure Settings:</strong> Set the serial UART baud rate to <code>38400</code> baud. Match the RF frequency channel, Air Data Rate, Net ID, and encryption key across both units.
-    </li>
-    <li class="step-item">
-        <strong>Save Settings:</strong> Tap <strong>[Save cfg]</strong> to write parameters into non-volatile memory. If an error occurs, writing aborts automatically.
-    </li>
-    <li class="step-item">
-        <strong>Exit Configuration Mode:</strong> Unplug the module and <strong>remove both jumpers</strong> before connecting to the rocket or ground station.
-    </li>
+<li>Disconnect the application from the board and open the menu matching your module.</li>
+<li>Put both jumpers and connect the module to the phone.</li>
+<li>Tap <span class="btn">Retrieve config</span>: the application connects to the module (9600 baud in configuration mode) and shows its settings.</li>
+<li>Set the values, then tap <span class="btn">Save Config</span>. If an error occurs, the saving stops.</li>
+<li>Unplug the module, remove the jumpers and do the same with the second module.</li>
 </ol>
+<h2>Settings</h2>
+<dl>
+<dt>Address</dt><dd>Module address, 0 to 65535.</dd>
+<dt>Channel</dt><dd>Radio channel, 0 to 83; identical on both modules.</dd>
+<dt>Baud, Parity</dt><dd>Serial speed (38400 to match the board) and parity.</dd>
+<dt>Air Rate</dt><dd>Radio data rate. Lower = longer range.</dd>
+<dt>Power</dt><dd>Transmission power.</dd>
+<dt>Packet Size, Channel RSSI, Packet RSSI, Trans mode, LBT, Wor Cycle, Key</dt><dd>Advanced settings (some exist only on the E220). The encryption key must be identical on both modules.</dd>
+</dl>
+<div class="info">30 dBm (1 W) modules draw a lot of current: use a powered USB hub or an external battery for the ground module.</div>
 
-<div class="info-box">
-    <strong>Paired Setup:</strong> LoRa radios operate as transmitter and receiver pairs. Repeat the configuration for both modules. Note: LoRa telemetry modules currently do not support ESP32 boards.
+<div class="nav">
+<b>Help topics</b>
+<ul>
+    <li><a href="help.html">Motor Gimbal Console – Help</a></li>
+    <li><a href="help_gimbal_config.html">Gimbal configuration</a></li>
+    <li><a href="help_gimbal_status.html">Gimbal status</a></li>
+    <li><a href="help_telemetry.html">Telemetry</a></li>
+    <li><a href="help_flight.html">Flights</a></li>
+    <li><a href="help_reset.html">Reset</a></li>
+    <li><a href="help_app_config.html">Application settings</a></li>
+    <li><a href="help_bluetooth.html">Choose the Bluetooth module</a></li>
+    <li><a href="help_configBT.html">Bluetooth module configuration</a></li>
+    <li><a href="help_config3DR.html">3DR module configuration</a></li>
+    <li><a href="help_flash_firmware.html">Flash the firmware</a></li>
+    <li><a href="help_test_connection.html">Test connection</a></li>
+</ul>
 </div>
 
 </body>

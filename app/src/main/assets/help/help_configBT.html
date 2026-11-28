@@ -1,71 +1,68 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bluetooth module configuration</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
         h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
-        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
-        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
-        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .step-item { margin-bottom: 12px; }
-        .step-item strong { color: #0277BD; }
-        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
-<h1>Bluetooth Module Configuration</h1>
+<h1>Bluetooth module configuration</h1>
 
-<p>To connect your rocket altimeter or motor gimbal controller to your Android phone, the Bluetooth transceiver must be configured to operate at the exact same serial baud rate as the flight computer board.</p>
-
-<p>This utility programs commercial Bluetooth modules such as the HC-05, HC-06, or compatible transceivers.</p>
-<p><img src="file:///android_asset/help/images/bluetooth_module.jpg" alt="Bluetooth Module"/></p>
-
-<h2>Required Programming Hardware</h2>
+<p>This tool configures an HC-05, HC-06 or compatible Bluetooth module connected to the phone with a USB-TTL cable. The module must use the same serial speed as the board: <code>38400</code> baud by default, while new modules are usually set to <code>9600</code>.</p>
+<p><img src="images/bluetooth_module.jpg" alt="Bluetooth module"></p>
+<h2>Hardware needed</h2>
 <ul>
-    <li>A USB-to-TTL serial adapter cable.<br/>
-        <img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="TTL Cable"/>
-    </li>
-    <li>A USB-OTG adapter suitable for your Android phone or tablet (USB-C or Micro-USB).<br/>
-        <img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="USB Adapter"/>
-    </li>
-    <li>A JST connector adapter and wiring harness.</li>
+<li>A USB-TTL cable<br><img src="images/ttl_cable-small.jpg" alt="TTL cable"></li>
+<li>An OTG adapter for the phone (USB-C or Micro-USB)<br><img src="images/usb_adpter-small.jpg" alt="OTG adapter"></li>
+<li>Wires or a JST adapter to connect the module (VCC, GND, TX, RX).</li>
 </ul>
-
-<h2>Baud Rate Alignment</h2>
-<p>Most commercial Bluetooth modules arrive from the factory preset to <code>9600</code> baud. However, your altimeter and gimbal board communicates by default at <code>38400</code> baud. You must reconfigure the module's internal UART speed to <code>38400</code> baud so that flight data packets can be transmitted successfully.</p>
-
-<div class="warning-box">
-    <div class="warning-title">&#9888; CRITICAL PRECAUTION</div>
-    <div>Do not disconnect or unplug the module during the read or write process, as doing so may corrupt its internal firmware or AT register settings.</div>
-</div>
-
-<h2>Configuration Procedure</h2>
+<h2>Procedure</h2>
 <ol>
-    <li class="step-item">
-        <strong>Hardware Connection:</strong> Connect your Bluetooth module to your Android device using the USB-to-TTL adapter cable and OTG connector.
-    </li>
-    <li class="step-item">
-        <strong>Module Type:</strong> Select your specific module model from the dropdown list (e.g., HC-05 or HC-06). If you are uncertain, keep the default option.
-    </li>
-    <li class="step-item">
-        <strong>Retrieve Settings:</strong> Tap <strong>[Retrieve cfg]</strong>. The app will attempt to contact the module at the target speed (<code>38400</code> baud) and will automatically scan other standard speeds (<code>9600</code>, <code>19200</code>, <code>57600</code>, <code>115200</code>) until a valid AT response is received.
-    </li>
-    <li class="step-item">
-        <strong>Modify Parameters:</strong> Rename the device (e.g., <em>"Rocket-Gimbal-1"</em>) and ensure the new baud rate is set to <code>38400</code> baud. You may also set a custom PIN code (default: <code>1234</code>).
-    </li>
-    <li class="step-item">
-        <strong>Save Settings:</strong> Tap <strong>[Save cfg]</strong> to write the new configuration into the module's memory. If an error occurs, the process will abort safely.
-    </li>
+<li>Disconnect the application from the board, then open the <span class="btn">BT settings…</span> menu.</li>
+<li>Connect the module to the phone. For an HC-05, start it in AT command mode (keep its button pressed while powering it: the LED blinks slowly).</li>
+<li>Choose the type of module (<i>HC-05</i>, <i>HC-06</i>, <i>JDY-30</i>…; keep the default value if you do not know).</li>
+<li>Tap <span class="btn">Retrieve config</span>: the application tries the usual speeds until the module answers, then shows its name, baud rate, PIN code and version.</li>
+<li>Change the <b>Module name</b> (for instance <i>Rocket-Gimbal-1</i>), the <b>Baud rate</b> (38400) and, if you wish, the <b>PIN</b>.</li>
+<li>Tap <span class="btn">Save Config</span>. The saving stops by itself if an error occurs.</li>
 </ol>
+<div class="warn"><b class="t">&#9888; Caution</b>Never unplug the module while the configuration is being read or written.</div>
 
-<div class="info-box">
-    <strong>Note:</strong> Repeat this configuration procedure for each Bluetooth transceiver you intend to use with your rocket avionics.
+<div class="nav">
+<b>Help topics</b>
+<ul>
+    <li><a href="help.html">Motor Gimbal Console – Help</a></li>
+    <li><a href="help_gimbal_config.html">Gimbal configuration</a></li>
+    <li><a href="help_gimbal_status.html">Gimbal status</a></li>
+    <li><a href="help_telemetry.html">Telemetry</a></li>
+    <li><a href="help_flight.html">Flights</a></li>
+    <li><a href="help_reset.html">Reset</a></li>
+    <li><a href="help_app_config.html">Application settings</a></li>
+    <li><a href="help_bluetooth.html">Choose the Bluetooth module</a></li>
+    <li><a href="help_config3DR.html">3DR module configuration</a></li>
+    <li><a href="help_configLora.html">LoRa module configuration (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware.html">Flash the firmware</a></li>
+    <li><a href="help_test_connection.html">Test connection</a></li>
+</ul>
 </div>
 
 </body>

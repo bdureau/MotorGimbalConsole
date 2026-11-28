@@ -1,88 +1,82 @@
 <!DOCTYPE html>
-<html>
+<html lang="nl">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuratie van LoRa-modules (E220 / E32)</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
         h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
-        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
-        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
-        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .step-item { margin-bottom: 12px; }
-        .step-item strong { color: #0277BD; }
-        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
-<h1>Configuratie van de eByte LoRa E220-module</h1>
+<h1>Configuratie van LoRa-modules (E220 / E32)</h1>
 
-<p>Voor telemetrie over lange afstanden kunt u de Bluetooth-module vervangen door een set eByte LoRa E220-transceivers.</p>
-
-<h3>Geteste en ondersteunde modules</h3>
+<p>eByte LoRa-modules bieden een verbinding over lange afstand voor de telemetrie. De menu's <span class="btn">Lora E220 settings...</span> en <span class="btn">Lora E32 settings...</span> configureren respectievelijk de E220- en E32-reeks. De modules werken in paren en moeten dezelfde radio-instellingen hebben.</p>
+<h3>Geteste modules</h3>
 <ul>
-    <li>E220-400T30D / E220-400T30S</li>
-    <li>E220-900T30D / E220-900T30S</li>
-    <li>E220-400T22D / E220-900T22S</li>
+<li>E220-400T30D / E220-400T30S, E220-900T30D / E220-900T30S, E220-400T22D / E220-900T22S</li>
+<li>E32-modules (433 / 868 / 915 MHz)</li>
 </ul>
-<p>
-    <img src="file:///android_asset/help/images/E220-900T22S.jpg" alt="LoRa E220 SMD-module"/>
-    <img src="file:///android_asset/help/images/E220-900T30D.jpg" alt="LoRa E220 DIP-module"/>
-</p>
-
-<div class="info-box">
-    <strong>Voedingsopmerking:</strong> Zorg ervoor dat uw Android-apparaat via USB-OTG voldoende stroom kan leveren. Krachtige 30dBm (1 Watt) modules vereisen een externe accu of een actieve USB-hub om stroomuitval te voorkomen.
-</div>
-
-<h2>Benodigde hardware voor programmering</h2>
+<p><img src="images/E220-900T22S.jpg" alt="E220-module"> <img src="images/E220-900T30D.jpg" alt="E220-module"></p>
+<h2>Benodigdheden</h2>
 <ul>
-    <li>Een USB-naar-TTL seriële adapterkabel.<br/>
-        <img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="TTL-kabel"/>
-    </li>
-    <li>Een USB-OTG-adapter (USB-C of Micro-USB).<br/>
-        <img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="USB-adapter"/>
-    </li>
-    <li>Een JST-adapter en bijbehorende JST-bekabeling.</li>
+<li>Een USB-TTL-kabel<br><img src="images/ttl_cable-small.jpg" alt="TTL-kabel"></li>
+<li>Een OTG-adapter voor de telefoon<br><img src="images/usb_adpter-small.jpg" alt="OTG-adapter"></li>
+<li>Een JST-adapter en -kabel.</li>
 </ul>
-
-<div class="warning-box">
-    <div class="warning-title">&#9888; BELANGRIJK: CONFIGURATIEJUMPERS (M0 / M1)</div>
-    <div>Om de configuratiemodus te activeren, moet u <strong>beide jumpers</strong> plaatsen (M0 en M1 op HIGH). Na het opslaan <strong>moet u beide jumpers weer verwijderen</strong> om terug te keren naar de normale zendmodus.</div>
-</div>
-
-<h2>Baudrate-compatibiliteit</h2>
-<p>Het ophalen van configuratieparameters gebeurt op <code>9600</code> baud, maar de standaardpoort van deze modules staat vaak op <code>57600</code> baud. De Gimbal-vluchtcomputer werkt standaard op <code>38400</code> baud. U moet de UART-snelheid aanpassen naar <code>38400</code> baud.</p>
-
-<div class="warning-box">
-    <div class="warning-title">&#9888; WAARSCHUWING</div>
-    <div>Koppel de module nooit los tijdens het lezen of wegschrijven van configuratiegegevens.</div>
-</div>
-
-<h2>Configuratiestappen</h2>
+<div class="warn"><b class="t">&#9888; Jumpers M0 / M1</b>Plaats <b>beide jumpers</b> (M0 en M1 hoog) om de module te configureren. Verwijder na het opslaan <b>beide jumpers</b> om terug te gaan naar de normale zendmodus.</div>
+<h2>Werkwijze</h2>
 <ol>
-    <li class="step-item">
-        <strong>Hardware voorbereiden:</strong> Plaats beide jumpers op de module. Sluit deze aan op uw Android-apparaat via de USB-TTL-kabel en de OTG-adapter.
-    </li>
-    <li class="step-item">
-        <strong>Configuratie inlezen:</strong> Tik op <strong>[Retrieve cfg]</strong>. De app maakt verbinding op <code>9600</code> baud en leest de huidige parameters uit.
-    </li>
-    <li class="step-item">
-        <strong>Instellingen aanpassen:</strong> Kies <code>38400</code> baud voor compatibiliteit met de vluchtcomputer. Zorg dat het frequentiekanaal, de overdrachtssnelheid en de eventuele versleutelingssleutel op beide modules identiek zijn.
-    </li>
-    <li class="step-item">
-        <strong>Configuratie opslaan:</strong> Tik op <strong>[Save cfg]</strong> om de data naar het geheugen te schrijven. Bij transmissiefouten wordt het opslaan direct gestopt.
-    </li>
-    <li class="step-item">
-        <strong>Configuratiemodus verlaten:</strong> Koppel de module los en <strong>verwijder beide jumpers</strong> voordat u de module inzet.
-    </li>
+<li>Verbreek de verbinding van de app met het bord en open het menu van uw module.</li>
+<li>Plaats beide jumpers en sluit de module aan op de telefoon.</li>
+<li>Tik op <span class="btn">Retrieve config</span>: de app maakt verbinding met de module (9600 baud in configuratiemodus) en toont de instellingen.</li>
+<li>Stel de waarden in en tik op <span class="btn">Save Config</span>. Bij een fout stopt het opslaan.</li>
+<li>Koppel de module los, verwijder de jumpers en herhaal met de tweede module.</li>
 </ol>
+<h2>Instellingen</h2>
+<dl>
+<dt>Address</dt><dd>Adres van de module, 0 tot 65535.</dd>
+<dt>Channel</dt><dd>Radiokanaal, 0 tot 83; gelijk op beide modules.</dd>
+<dt>Baud, Parity</dt><dd>Seriële snelheid (38400 om overeen te komen met het bord) en pariteit.</dd>
+<dt>Air Rate</dt><dd>Radiodatasnelheid. Lager = groter bereik.</dd>
+<dt>Power</dt><dd>Zendvermogen.</dd>
+<dt>Packet Size, Channel RSSI, Packet RSSI, Trans mode, LBT, Wor Cycle, Key</dt><dd>Geavanceerde instellingen (sommige bestaan alleen op de E220). De encryptiesleutel moet op beide modules gelijk zijn.</dd>
+</dl>
+<div class="info">Modules van 30 dBm (1 W) verbruiken veel stroom: gebruik een gevoede USB-hub of een externe batterij voor de grondmodule.</div>
 
-<div class="info-box">
-    <strong>Werking in paren:</strong> LoRa-modules werken altijd in zender/ontvanger-paren. Herhaal deze procedure voor beide modules. Let op: LoRa-modules functioneren momenteel niet met ESP32-printplaten.
+<div class="nav">
+<b>Help-onderwerpen</b>
+<ul>
+    <li><a href="help_nl.html">Motor Gimbal Console – Help</a></li>
+    <li><a href="help_gimbal_config_nl.html">Gimbalconfiguratie</a></li>
+    <li><a href="help_gimbal_status_nl.html">Gimbalstatus</a></li>
+    <li><a href="help_telemetry_nl.html">Telemetrie</a></li>
+    <li><a href="help_flight_nl.html">Vluchten</a></li>
+    <li><a href="help_reset_nl.html">Resetten</a></li>
+    <li><a href="help_app_config_nl.html">App-instellingen</a></li>
+    <li><a href="help_bluetooth_nl.html">Bluetooth-module kiezen</a></li>
+    <li><a href="help_configBT_nl.html">Configuratie van de Bluetooth-module</a></li>
+    <li><a href="help_config3DR_nl.html">Configuratie van de 3DR-module</a></li>
+    <li><a href="help_flash_firmware_nl.html">Firmware flashen</a></li>
+    <li><a href="help_test_connection_nl.html">Verbinding testen</a></li>
+</ul>
 </div>
 
 </body>

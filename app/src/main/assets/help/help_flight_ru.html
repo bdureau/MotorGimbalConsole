@@ -1,34 +1,72 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Полёты</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
-        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .screen-item { margin-bottom: 12px; }
-        .screen-item strong { color: #0277BD; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
-<h1>Справка по экрану полетов</h1>
+<h1>Полёты</h1>
 
-<p>Раздел полетов разделен на 2 основных экрана:</p>
+<h2>Список полётов</h2>
+<p>При открытии <span class="btn">Полёты</span> приложение загружает полёты, сохранённые в плате (окно показывает считываемый полёт; <i>Отмена</i> прерывает загрузку). Нажмите на полёт в списке, чтобы открыть его. Если ни один полёт не записан, появится сообщение.</p>
 
-<div class="screen-item">
-    <p><strong>Графики полета:</strong> Построение графиков параметров полета (высота, ускорение, скорость). На этом экране вы можете выбрать, какие именно графики отображать или скрыть.</p>
-</div>
+<h2>Просмотр полёта</h2>
+<p>Просмотр содержит три вкладки; проводите влево или вправо для смены вкладки.</p>
+<h3>Графики</h3>
+<p>Отображает записанные значения в зависимости от времени. Нажмите <img class="ic" src="images/icon_curve.png" alt="curve"> (видна только на этой вкладке), чтобы выбрать графики:</p>
+<ul>
+<li>высота, температура, давление,</li>
+<li>Gravity X / Y / Z, Euler X / Y / Z, Yaw, Pitch, Roll (ориентация),</li>
+<li>outputX / outputY (команды PID для сервоприводов),</li>
+<li>accelX / accelY / accelZ, скорость и ускорение.</li>
+</ul>
+<p>Сведите пальцы, чтобы масштабировать график. Показывайте одновременно лишь несколько графиков, чтобы рисунок оставался читаемым.</p>
+<h3>Flight Info</h3>
+<p>Сводка полёта: номер полёта, число отсчётов, высота апогея, длительность полёта, время работы двигателя, максимальная скорость, максимальное ускорение, время до апогея, высота основного парашюта, максимальная скорость снижения и скорость приземления.</p>
+<dl>
+<dt>Export to CSV</dt><dd>Сохраняет данные полёта в CSV-файлы в папке <i>Download/MotorGimbalConsoleFlights</i> телефона для открытия в электронной таблице.</dd>
+<dt>Поделиться файлами</dt><dd>Создаёт ZIP-архив файлов полёта и открывает окно «Поделиться» Android (почта, мессенджеры, облако…).</dd>
+</dl>
+<h3>Воспроизвести данные полёта</h3>
+<p>Воспроизводит полёт в 3D: ракета принимает записанную ориентацию во времени. Кнопка <span class="btn">ВОСПР. / ПАУЗА</span> запускает или приостанавливает воспроизведение.</p>
 
-<div class="screen-item">
-    <p><strong>Информация о полете:</strong> Отображает подробную сводку о полете (апогей, максимальная скорость, время работы двигателя, скорость спуска). Вы также можете экспортировать все записанные данные полета в формат CSV.</p>
-</div>
-
-<div class="info-box">
-    <strong>Совет по экспорту:</strong> Созданный CSV-файл можно открыть в электронных таблицах или специальных программах для детального анализа параметров полета.
+<div class="nav">
+<b>Разделы справки</b>
+<ul>
+    <li><a href="help_ru.html">Motor Gimbal Console – Справка</a></li>
+    <li><a href="help_gimbal_config_ru.html">Настройка подвеса</a></li>
+    <li><a href="help_gimbal_status_ru.html">Состояние подвеса</a></li>
+    <li><a href="help_telemetry_ru.html">Телеметрия</a></li>
+    <li><a href="help_reset_ru.html">Сброс</a></li>
+    <li><a href="help_app_config_ru.html">Настройки приложения</a></li>
+    <li><a href="help_bluetooth_ru.html">Выбор модуля Bluetooth</a></li>
+    <li><a href="help_configBT_ru.html">Настройка модуля Bluetooth</a></li>
+    <li><a href="help_config3DR_ru.html">Настройка модуля 3DR</a></li>
+    <li><a href="help_configLora_ru.html">Настройка модулей LoRa (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_ru.html">Прошивка платы</a></li>
+    <li><a href="help_test_connection_ru.html">Проверка связи</a></li>
+</ul>
 </div>
 
 </body>

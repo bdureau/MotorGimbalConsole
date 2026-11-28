@@ -1,5 +1,6 @@
 package com.motorgimbalconsole.connection;
 
+import android.content.Context;
 import androidx.appcompat.app.AppCompatActivity;
 
 
@@ -52,6 +53,12 @@ public class TestConnection extends AppCompatActivity {
     private long packetsReceivedOK = 0;
     private long packetsReceivedNotOK = 0;
     private long packetsReceivedPercentageError = 0;
+
+    @Override
+    protected void attachBaseContext(Context base) {
+        // Display this screen in the language selected in the application settings
+        super.attachBaseContext(ConsoleApplication.localizedContext(base));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

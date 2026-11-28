@@ -3,104 +3,102 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motor Gimbal Console – Ajuda</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
         h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
-        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
-        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
-        .btn-entry { margin-bottom: 14px; }
-        .btn-entry strong { color: #0277BD; }
-        img { vertical-align: middle; margin: 4px 6px 4px 0; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
-<h1>Ajuda da consola Bear Altimeter Motor Gimbal</h1>
+<h1>Motor Gimbal Console – Ajuda</h1>
 
-<p>Este guia explica como utilizar a consola Android Bear Altimeter Motor Gimbal. A consola Android é uma ferramenta de campo prática para configurar a estabilização PID, analisar as curvas de voo e monitorizar a telemetria em tempo real diretamente na plataforma de lançamento.</p>
+<p>O Motor Gimbal Console permite configurar e monitorizar as placas de gimbal de motor Bear Altimeter (controlo vetorial do impulso). Pode ajustar a estabilização PID e os limites dos servos, acompanhar os sensores em direto, seguir um voo em tempo real com anúncios de voz, descarregar e analisar os voos gravados e atualizar o firmware da placa.</p>
 
-<h2>Configuração inicial e emparelhamento Bluetooth</h2>
+<h2>Primeiros passos</h2>
 <ol>
-    <li><strong>Verificação do firmware:</strong> Certifique-se de que o computador de voo do gimbal tem instalada uma versão de firmware compatível.</li>
-    <li><strong>Ligação do módulo:</strong> Verifique se o módulo Bluetooth sem fios (HC-05, HC-06 ou HC-07) está bem ligado ao controlador do gimbal.</li>
-    <li><strong>Emparelhamento do dispositivo:</strong> Abra <em>Definições &gt; Bluetooth</em> no seu dispositivo Android e procure os dispositivos disponíveis. Emparelhe o módulo (o PIN predefinido é normalmente <code>1234</code> ou <code>0000</code>).</li>
+<li><b>Firmware:</b> a placa deve ter um firmware compatível com esta versão da aplicação. Se a aplicação indicar um firmware não suportado, utilize <span class="btn">Gravar firmware</span>.</li>
+<li><b>Emparelhamento Bluetooth:</b> em <i>Definições &gt; Bluetooth</i> do telefone, emparelhe o módulo da placa (HC-05, HC-06…). O código PIN é normalmente <code>1234</code> ou <code>0000</code>.</li>
+<li><b>Escolher o módulo:</b> menu <span class="btn">Dispositivo Bluetooth</span> e toque no seu módulo na lista.</li>
+<li><b>Ligue</b> a placa e mantenha o foguete imóvel e na vertical enquanto os sensores são inicializados.</li>
+<li>Toque em <span class="btn">Ligar</span>. Se já tiver sido escolhido um módulo, a aplicação propõe ligar-se a ele: <i>Sim</i> liga, <i>Não</i> abre a lista de módulos.</li>
 </ol>
+<div class="warn"><b class="t">&#9888; Atenção</b>Dê a cada módulo Bluetooth um nome claro (por exemplo <i>Foguete-Gimbal-1</i>) para se ligar sempre ao foguete certo na rampa de lançamento.</div>
+<div class="info"><b>Ligação USB:</b> escolha o tipo de ligação <i>usb</i> nas definições da aplicação, ligue a placa (ou um módulo de rádio de solo) com um cabo OTG e aceite o pedido de autorização USB.</div>
 
-<div class="warning-box">
-    <div class="warning-title">&#9888; ATENÇÃO</div>
-    <div>Recomendamos vivamente que mude o nome de cada módulo Bluetooth emparelhado nas definições Bluetooth do Android (por ex., <em>«Rocket-Gimbal-1»</em>) para garantir que se liga ao foguete certo no trilho de lançamento.</div>
+<h2>Ecrã principal</h2>
+<p>Os botões ficam ativos consoante o estado da ligação: sem ligação, apenas <span class="btn">Gravar firmware</span>, <span class="btn">Acerca de</span> e <span class="btn">Ligar</span> estão disponíveis.</p>
+<dl>
+<dt><img src="images/Gimbal%20config75x91.png" alt=""> Config. Gimbal</dt>
+<dd>Lê a configuração da placa e abre o ecrã de configuração: offsets, ganhos PID, definições gerais e limites dos servos.</dd>
+<dt><img src="images/Gimbal%20Flights75x91.png" alt=""> Voos</dt>
+<dd>Descarrega a lista dos voos gravados. Toque num voo para ver as curvas e o resumo, exportá-lo ou reproduzi-lo em 3D.</dd>
+<dt><img src="images/Gimbal%20Telemetry75x90.png" alt=""> Telemetria</dt>
+<dd>Segue o voo em tempo real (fases do voo, curva de altitude, sensores, vista 3D) com anúncios de voz opcionais. Funciona também com um módulo de rádio de solo em USB.</dd>
+<dt><img src="images/Gimbal%20Reset75x90.png" alt=""> Repor</dt>
+<dd>Apaga todos os voos ou apenas o último, ou repõe a configuração de fábrica da placa.</dd>
+<dt><img src="images/Gimbal%20Status75x90.png" alt=""> Estado Gimbal</dt>
+<dd>Mostra os valores dos sensores em direto: giroscópios, acelerómetros, orientação, temperatura, pressão, altitude, tensão da bateria, ocupação da memória e uma vista 3D do foguete.</dd>
+<dt><img src="images/Gimbal%20Flash%20firmware75x91.png" alt=""> Gravar firmware</dt>
+<dd>Grava um novo firmware na placa com um cabo USB-TTL (apenas sem ligação).</dd>
+<dt><img src="images/Gimbal%20about75x91.png" alt=""> Acerca de</dt>
+<dd>Versão da aplicação e agradecimentos.</dd>
+<dt><img src="images/Gimbal%20Connect75x91.png" alt=""> <img src="images/Gimbal%20disconnect75x90.png" alt=""> Ligar / Desligar</dt>
+<dd>Abre ou fecha a ligação Bluetooth ou USB com a placa.</dd>
+</dl>
+<div class="info">Em USB, <span class="btn">Config. Gimbal</span>, <span class="btn">Estado Gimbal</span>, <span class="btn">Voos</span> e <span class="btn">Repor</span> só ficam ativos se <i>Suporte USB completo</i> estiver selecionado nas definições da aplicação. Caso contrário, o USB serve apenas para a telemetria.</div>
+
+<h2>Menu do ecrã principal</h2>
+<dl>
+<dt>Definições da aplicação</dt><dd>Idioma, unidades, cores, tipo de ligação, velocidade, anúncios de voz…</dd>
+<dt>Definições 3DR… / Definições BT… / Definições LoRa E220… / Definições LoRa E32…</dt><dd>Configuram um módulo de rádio ou Bluetooth ligado ao telefone com um cabo USB-TTL (apenas sem ligação).</dd>
+<dt>Ajuda</dt><dd>Esta ajuda.</dd>
+<dt>Dispositivo Bluetooth</dt><dd>Escolha do módulo Bluetooth a que se ligar.</dd>
+<dt>Testar a ligação</dt><dd>Mede a qualidade da ligação (apenas com ligação).</dd>
+<dt>Acerca de</dt><dd>Versão e agradecimentos.</dd>
+</dl>
+<p>Nos outros ecrãs, o menu oferece <span class="btn">Partilhar</span> (envia uma captura de ecrã), <span class="btn">Ajuda</span> (ajuda desse ecrã) e <span class="btn">Acerca de</span>.</p>
+
+<h2>Idioma da aplicação</h2>
+<p>Por predefinição, a aplicação usa o idioma do telefone. Em <i>Definições da aplicação &gt; Idioma da aplicação</i> pode forçar qualquer idioma disponível: English, Français, Español, Italiano, Nederlands, Русский, Português, Polski, Deutsch ou Magyar. Os ecrãs, esta ajuda e os anúncios de voz passam a usar esse idioma.</p>
+
+<h2>Placas compatíveis</h2>
+<p><b>Gimbal com MPU6050 (unidade inercial de 6 eixos)</b><br><img src="images/altiGimbal-small.jpg" alt="Gimbal MPU6050"></p>
+<p><b>Gimbal com BNO055 (sensor de orientação absoluta)</b><br><img src="images/altiGimbal-bno055-small.jpg" alt="Gimbal BNO055"></p>
+<p>Ambas existem com ou sem sensor barométrico BMP280.</p>
+
+<div class="nav">
+<b>Tópicos de ajuda</b>
+<ul>
+    <li><a href="help_gimbal_config_pt.html">Configuração do gimbal</a></li>
+    <li><a href="help_gimbal_status_pt.html">Estado do gimbal</a></li>
+    <li><a href="help_telemetry_pt.html">Telemetria</a></li>
+    <li><a href="help_flight_pt.html">Voos</a></li>
+    <li><a href="help_reset_pt.html">Repor</a></li>
+    <li><a href="help_app_config_pt.html">Definições da aplicação</a></li>
+    <li><a href="help_bluetooth_pt.html">Escolher o módulo Bluetooth</a></li>
+    <li><a href="help_configBT_pt.html">Configuração do módulo Bluetooth</a></li>
+    <li><a href="help_config3DR_pt.html">Configuração do módulo 3DR</a></li>
+    <li><a href="help_configLora_pt.html">Configuração dos módulos LoRa (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_pt.html">Gravar o firmware</a></li>
+    <li><a href="help_test_connection_pt.html">Testar a ligação</a></li>
+</ul>
 </div>
-
-<ol start="4">
-    <li><strong>Ligar:</strong> Ligue a placa do gimbal e mantenha o foguete na vertical e imóvel até que a calibração da IMU e a inicialização do giroscópio terminem.</li>
-    <li><strong>Ligação:</strong> Abra a aplicação, toque em <em>Ligar/Desligar</em> e selecione o módulo emparelhado. O indicador de estado da ligação confirmará que a ligação foi estabelecida.</li>
-</ol>
-
-<h2>Utilização da consola Gimbal</h2>
-
-<h3>Ações do painel principal</h3>
-
-<div class="btn-entry">
-    <p><strong>[Configuração do gimbal]</strong></p>
-    <p><img src="file:///android_asset/help/images/Gimbal config75x91.png" alt="Config"/>
-        Lê a configuração interna do computador de voo e permite ajustar os limites dos servos, os parâmetros PID e a orientação dos sensores.</p>
-</div>
-
-<div class="btn-entry">
-    <p><strong>[Voos]</strong></p>
-    <p><img src="file:///android_asset/help/images/Gimbal Flights75x91.png" alt="Flights"/>
-        Transfere os registos de voo da memória flash. Permite traçar curvas de altitude e perfis de aceleração, e reproduzir a atuação dos servos durante a queima do motor.</p>
-</div>
-
-<div class="btn-entry">
-    <p><strong>[Telemetria]</strong></p>
-    <p><img src="file:///android_asset/help/images/Gimbal Telemetry75x90.png" alt="Telemetry"/>
-        Monitor de telemetria de voo em direto com anúncios sonoros/de voz opcionais para o apogeu, a altitude e o estado da trajetória.</p>
-</div>
-
-<div class="btn-entry">
-    <p><strong>[Repor]</strong></p>
-    <p><img src="file:///android_asset/help/images/Gimbal Reset75x90.png" alt="Reset"/>
-        Repõe a configuração de fábrica do gimbal e permite apagar os registos de voo ou apenas o voo mais recente.</p>
-</div>
-
-<div class="btn-entry">
-    <p><strong>[Estado]</strong></p>
-    <p><img src="file:///android_asset/help/images/Gimbal Status75x90.png" alt="Status"/>
-        Mostra telemetria de diagnóstico em tempo real, tensão da bateria, posições centrais dos servos e verificações do estado dos sensores.</p>
-</div>
-
-<div class="btn-entry">
-    <p><strong>[Gravar firmware]</strong></p>
-    <p><img src="file:///android_asset/help/images/Gimbal Flash firmware75x91.png" alt="Flash"/>
-        Grava firmware atualizado no controlador do gimbal através de USB ou bootloader série.</p>
-</div>
-
-<div class="btn-entry">
-    <p><strong>[Acerca de]</strong></p>
-    <p><img src="file:///android_asset/help/images/Gimbal about75x91.png" alt="About"/>
-        Mostra a versão da aplicação, as informações de compilação e os créditos dos programadores.</p>
-</div>
-
-<div class="btn-entry">
-    <p><strong>[Ligar / Desligar]</strong></p>
-    <p><img src="file:///android_asset/help/images/Gimbal Connect75x91.png" alt="Connect"/>
-        <img src="file:///android_asset/help/images/Gimbal disconnect75x90.png" alt="Disconnect"/>
-        Estabelece ou termina a ligação Bluetooth / série USB com o gimbal.</p>
-</div>
-
-<h3>Menu de opções da aplicação</h3>
-<p>A partir do menu da barra de ações, pode aceder a esta ajuda, ver a caixa Acerca de, configurar os parâmetros do módulo de ligação (Bluetooth, 3DR, LoRa) ou personalizar as preferências da interface.</p>
-
-<h3>Hardware gimbal suportado</h3>
-<p>Estão disponíveis várias placas com diferentes sensores IMU ou barométricos, compatíveis com a aplicação.</p>
-<p>&bull; <strong>Gimbal (IMU de 6 eixos MPU6050)</strong></p>
-<p><img src="file:///android_asset/help/images/altiGimbal-small.jpg" alt="MPU6050 Gimbal"/></p>
-<p>&bull; <strong>Gimbal (sensor de orientação absoluta BNO055)</strong></p>
-<p><img src="file:///android_asset/help/images/altiGimbal-bno055-small.jpg" alt="BNO055 Gimbal"/></p>
 
 </body>
 </html>

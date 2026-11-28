@@ -1,8 +1,8 @@
 package com.motorgimbalconsole;
-/**
+/*
  * @description: This manages all the data retrieval
  * @author: boris.dureau@neuf.fr
- **/
+ */
 
 import com.motorgimbalconsole.utils.NumberParser;
 import android.annotation.SuppressLint;
@@ -11,14 +11,12 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.content.res.Resources;
-import android.graphics.Color;
 import android.hardware.usb.UsbDevice;
 import android.hardware.usb.UsbManager;
 import android.os.Handler;
 import android.util.Log;
 import android.widget.Toast;
 
-import com.motorgimbalconsole.config.AppConfigData;
 import com.motorgimbalconsole.config.GimbalConfigData;
 import com.motorgimbalconsole.connection.BluetoothConnection;
 import com.motorgimbalconsole.connection.UsbConnection;
@@ -30,10 +28,10 @@ import java.io.InputStream;
 import java.util.Locale;
 
 
-/**
+/*
  *   @description: This is quite a major class used everywhere because it can point to your connection, appconfig
  *   @author: boris.dureau@neuf.fr
- **/
+ */
 public class ConsoleApplication extends Application {
     private boolean isConnected = false;
     // Written by the reader threads and read by the UI thread: volatile so that every thread
@@ -73,26 +71,82 @@ public class ConsoleApplication extends Application {
         }
     }
 
+    /** Name of the SharedPreferences file holding the application settings. */
+    public static final String PREFS_NAME = "GimbalConsoleCfg";
+    /** Key of the language setting in the SharedPreferences. */
+    public static final String PREF_LANGUAGE = "AppLanguage";
+
     /** "AppLanguage" setting: follow the phone language (index 0 of the language spinner). */
     public static final int LANGUAGE_PHONE = 0;
     /** "AppLanguage" setting: force English (index 1 of the language spinner). */
     public static final int LANGUAGE_ENGLISH = 1;
 
     /**
+     * Languages the application is translated in, in the order of the language spinner
+     * (index = value of the "AppLanguage" setting). Index 0 is "phone language".
+     * Index 1 (English) is kept at the same place as in the previous versions, so that a
+     * saved setting keeps its meaning after an update.
+     * To add a language: add its code here, its name in LANGUAGE_NAMES, a values-xx folder
+     * and the help files help_*_xx.html.
+     */
+    public static final String[] LANGUAGE_CODES = {
+            "",   // phone language
+            "en", "fr", "es", "it", "nl", "ru", "pt", "pl", "de", "hu"
+    };
+
+    /**
+     * Name of each language written in that language, so that a user who cannot read the
+     * current language still finds his own one in the list. Index 0 is replaced by the
+     * translated "Phone language" text.
+     */
+    public static final String[] LANGUAGE_NAMES = {
+            "",
+            "English", "Français", "Español", "Italiano", "Nederlands", "Русский",
+            "Português", "Polski", "Deutsch", "Magyar"
+    };
+
+    /**
+     * Checks a saved "AppLanguage" value and replaces an unknown one (for instance written by
+     * a newer version of the application) by "phone language".
+     *
+     * @param appLanguage saved value
+     * @return a valid index of LANGUAGE_CODES
+     */
+    public static int sanitizeLanguage(int appLanguage) {
+        return (appLanguage >= 0 && appLanguage < LANGUAGE_CODES.length) ? appLanguage : LANGUAGE_PHONE;
+    }
+
+    /**
+     * Tells whether the application has a translation for a language.
+     *
+     * @param language ISO 639 language code, e.g. "de"
+     * @return true if the language is one of LANGUAGE_CODES
+     */
+    public static boolean isSupportedLanguage(String language) {
+        for (int i = 1; i < LANGUAGE_CODES.length; i++) {
+            if (LANGUAGE_CODES[i].equals(language)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * Single source of truth for the "AppLanguage" setting, shared by every activity.
-     * The values match the order of AppConfigData.itemsLanguages:
-     * 0 = phone language, 1 = English.
+     * The values match the order of LANGUAGE_CODES / AppConfigData.itemsLanguages:
+     * 0 = phone language, 1 = English, 2 = French, ... 10 = Hungarian.
      *
      * The phone language is read from the system resources and not from Locale.getDefault():
-     * once English has been forced, Locale.getDefault() stays English for the whole process,
+     * once a language has been forced, Locale.getDefault() keeps it for the whole process,
      * so switching back to "phone language" would otherwise only work after a restart.
      *
      * @param appLanguage value of the "AppLanguage" setting
      * @return the locale the user interface must use
      */
     public static Locale resolveAppLocale(int appLanguage) {
-        if (appLanguage == LANGUAGE_ENGLISH) {
-            return Locale.ENGLISH;
+        int lang = sanitizeLanguage(appLanguage);
+        if (lang != LANGUAGE_PHONE) {
+            return Locale.forLanguageTag(LANGUAGE_CODES[lang]);
         }
         return Resources.getSystem().getConfiguration().getLocales().get(0);
     }
@@ -101,7 +155,7 @@ public class ConsoleApplication extends Application {
      * Returns a context whose resources use the language selected in the application settings.
      *
      * @param context     base context to wrap
-     * @param appLanguage value of the "AppLanguage" setting (0 = phone language, 1 = English)
+     * @param appLanguage value of the "AppLanguage" setting (index of LANGUAGE_CODES)
      * @return the localized context
      */
     public static Context updateBaseContextLocale(Context context, int appLanguage) {
@@ -113,13 +167,78 @@ public class ConsoleApplication extends Application {
         return context.createConfigurationContext(config);
     }
 
+    /**
+     * Reads the language setting directly from the SharedPreferences (the configuration
+     * object may not exist yet when an activity is attached).
+     *
+     * @param context any context
+     * @return value of the "AppLanguage" setting
+     */
+    public static int readLanguageSetting(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+        return sanitizeLanguage(prefs.getInt(PREF_LANGUAGE, LANGUAGE_PHONE));
+    }
+
+    /**
+     * To be called from attachBaseContext() of every activity: wraps the base context so that
+     * the screen is displayed in the language selected in the application settings.
+     *
+     * @param base base context given to attachBaseContext()
+     * @return the localized context
+     */
+    public static Context localizedContext(Context base) {
+        return updateBaseContextLocale(base, readLanguageSetting(base));
+    }
+
+    /**
+     * Language to use for the help pages and the voice: the selected application language,
+     * or English if the phone language is not one of the translated languages.
+     *
+     * @param appLanguage value of the "AppLanguage" setting
+     * @return an ISO 639 language code from LANGUAGE_CODES (never empty)
+     */
+    public static String resolveContentLanguage(int appLanguage) {
+        String language = resolveAppLocale(appLanguage).getLanguage();
+        return isSupportedLanguage(language) ? language : "en";
+    }
+
+    /**
+     * Locale to give to the text to speech engine for the telemetry voice.
+     *
+     * @param appLanguage value of the "AppLanguage" setting
+     * @return the application locale, or English if the language is not translated
+     */
+    public static Locale resolveSpeechLocale(int appLanguage) {
+        Locale locale = resolveAppLocale(appLanguage);
+        return isSupportedLanguage(locale.getLanguage()) ? locale : Locale.ENGLISH;
+    }
+
+    // Context following the language setting, rebuilt when the setting changes (the
+    // application context itself keeps the language it was started with)
+    private Context localizedAppContext = null;
+    private int localizedAppContextLanguage = -1;
+
+    /**
+     * Application-wide context whose resources use the language currently selected in the
+     * settings. Use it instead of the application context for texts shown to the user
+     * (flight curve names...), so that a language change applies without restarting.
+     *
+     * @return the localized application context
+     */
+    public synchronized Context getLocalizedContext() {
+        int lang = readLanguageSetting(this);
+        if (localizedAppContext == null || localizedAppContextLanguage != lang) {
+            localizedAppContext = updateBaseContextLocale(this, lang);
+            localizedAppContextLanguage = lang;
+        }
+        return localizedAppContext;
+    }
+
     @Override
     protected void attachBaseContext(Context base) {
         // Read language configuration directly from SharedPreferences to ensure
         // context localization is configured before Activity inflation
-        SharedPreferences prefs = base.getSharedPreferences("GimbalConsoleCfg", MODE_PRIVATE);
-        int lang = prefs.getInt("AppLanguage", 0);
-        super.attachBaseContext(updateBaseContextLocale(base, lang));
+        super.attachBaseContext(localizedContext(base));
     }
 
     private volatile boolean exit = false;
@@ -508,10 +627,10 @@ public class ConsoleApplication extends Application {
                                     if (NumberParser.isNumber(currentSentence[1])) {
                                         currentFlightNbr = NumberParser.toInt(currentSentence[1]) + 1;
                                         if (currentFlightNbr < 10)
-                                            flightName = getResources().getString(R.string.flight_name) + " "+ "0" + currentFlightNbr;
+                                            flightName = getLocalizedContext().getString(R.string.flight_name) + " "+ "0" + currentFlightNbr;
                                         else
                                             //flight
-                                            flightName = getResources().getString(R.string.flight_name) + " " + currentFlightNbr;
+                                            flightName = getLocalizedContext().getString(R.string.flight_name) + " " + currentFlightNbr;
                                     }
                                 // value
                                 // Value 2 contain the time
@@ -989,8 +1108,7 @@ public class ConsoleApplication extends Application {
 
     /**
      * Builds a configuration holding the locale selected in the application settings.
-     * Uses the same mapping as updateBaseContextLocale (0 = phone language, 1 = English);
-     * it previously mapped 1 to French and 2 to English, which did not match the settings menu.
+     * Uses the same mapping as updateBaseContextLocale (index of LANGUAGE_CODES).
      *
      * @return a configuration carrying the application locale
      */
@@ -1031,4 +1149,4 @@ public class ConsoleApplication extends Application {
         }
     }
 
-}
+}

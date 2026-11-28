@@ -1,54 +1,71 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paramètres de l'application</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
         h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
-        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .setting-item { margin-bottom: 12px; }
-        .setting-item strong { color: #0277BD; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
-<h1>Configuration de l'application Motor Gimbal</h1>
+<h1>Paramètres de l'application</h1>
 
-<p>Ce guide décrit la configuration des préférences globales, de l'apparence et du comportement de la console Android Bear Altimeter Motor Gimbal.</p>
+<p>Ces réglages concernent l'application sur le téléphone, pas la carte. Faites glisser entre les deux onglets puis touchez <img class="ic" src="images/icon_save.png" alt="save"> pour les enregistrer. <img class="ic" src="images/icon_default.png" alt="default"> restaure les valeurs par défaut et <img class="ic" src="images/icon_ok.png" alt="ok"> quitte sans enregistrer.</p>
 
-<div class="info-box">
-    <strong>Remarque :</strong> Les réglages effectués dans cet écran concernent le fonctionnement de l'application mobile et de ses modules de liaison, et non les paramètres de vol internes du gimbal.
-</div>
+<h2>Onglet 1 – Application</h2>
+<dl>
+<dt>Langue application</dt><dd><i>langue du téléphone</i> suit la langue du téléphone ; vous pouvez aussi forcer English, Français, Español, Italiano, Nederlands, Русский, Português, Polski, Deutsch ou Magyar. L'écran principal passe dans la nouvelle langue dès que vous y revenez.</dd>
+<dt>Couleur des courbes / Couleur de fond</dt><dd>Couleur des courbes et du fond des graphiques.</dd>
+<dt>Unités de l'application</dt><dd>Mètres ou pieds pour les altitudes affichées par l'application.</dd>
+<dt>Taille de police</dt><dd>Taille du texte des graphiques.</dd>
+<dt>Vitesse (baud)</dt><dd>Vitesse de la liaison USB (doit correspondre à la carte ou au module radio, 38400 par défaut).</dd>
+<dt>Type de connexion</dt><dd><i>bluetooth</i> ou <i>usb</i> (câble OTG, par exemple avec un module sol 3DR ou LoRa).</dd>
+<dt>Bibliothèque graphique</dt><dd>Bibliothèque des graphiques : MPAndroidChart, ou AFreeChart (utilisée seulement sous Android 7 et antérieur).</dd>
+<dt>Support USB complet</dt><dd>Autorise configuration, statut, vols et réinitialisation par USB. Décochez-le si l'USB sert uniquement à la télémétrie via un module radio.</dd>
+<dt>Autoriser l'enregistrement manuel</dt><dd>Réservé aux cartes qui gèrent l'enregistrement manuel ; sans effet avec le firmware gimbal actuel.</dd>
+</dl>
 
-<h2>Communication et type de connexion</h2>
-<div class="setting-item">
-    <p><strong>Interface de connexion par défaut :</strong> Choisissez le canal de communication principal : Bluetooth (RFCOMM) ou liaison série filaire USB-OTG.</p>
-</div>
-<div class="setting-item">
-    <p><strong>Vitesse de transmission (Baud Rate) :</strong> Définissez la vitesse de communication pour la télémétrie sol (généralement <code>38400</code> ou <code>57600</code> bauds selon votre émetteur-récepteur).</p>
-</div>
-<div class="setting-item">
-    <p><strong>Modules de télémétrie longue portée :</strong> Paramétrez les modems externes tels que les modules radio 3DR, LoRa E32 ou LoRa E220 pour étendre la portée sol-fusée.</p>
-</div>
+<h2>Onglet 2 – Configuration télémetrie</h2>
+<dl>
+<dt>Cases des événements</dt><dd>Choisissez ce que la voix annonce pendant la télémétrie : <i>Décollage</i>, <i>Altitude</i> (altitude toutes les 5 s), <i>Altitude de l'apogée</i>, <i>Atterrissage</i>. Les événements <i>Drogue</i>, <i>Fin de combustion</i> et <i>Alerte</i> ne sont pas envoyés par le firmware gimbal actuel.</dd>
+<dt>Voix de la télémétrie</dt><dd>Voix du moteur de synthèse vocale parmi celles disponibles pour la langue de l'application.</dd>
+<dt>Tester Voix</dt><dd>Prononce une phrase de test avec la voix choisie.</dd>
+</dl>
 
-<h2>Affichage et unités de mesure</h2>
-<div class="setting-item">
-    <p><strong>Système d'unités :</strong> Basculez entre le système métrique (mètres, m/s, °C) et le système impérial (pieds, ft/s, °F) pour les cadrans et graphiques de vol.</p>
-</div>
-<div class="setting-item">
-    <p><strong>Thème et apparence :</strong> Personnalisez les couleurs de l'interface, le mode sombre/haute visibilité pour le plein soleil et le lissage des courbes de trajectoire.</p>
-</div>
-
-<h2>Télémétrie vocale et alertes sonores</h2>
-<div class="setting-item">
-    <p><strong>Synthèse vocale (TTS) :</strong> Activez ou désactivez les annonces audio en vol (altitude instantanée, franchissement de l'apogée, alerte de batterie faible).</p>
-</div>
-<div class="setting-item">
-    <p><strong>Fréquence des annonces :</strong> Déterminez l'intervalle des notifications vocales (par exemple tous les 50 mètres de montée ou toutes les secondes).</p>
+<div class="nav">
+<b>Rubriques d'aide</b>
+<ul>
+    <li><a href="help_fr.html">Motor Gimbal Console – Aide</a></li>
+    <li><a href="help_gimbal_config_fr.html">Configuration du gimbal</a></li>
+    <li><a href="help_gimbal_status_fr.html">Statut du gimbal</a></li>
+    <li><a href="help_telemetry_fr.html">Télémétrie</a></li>
+    <li><a href="help_flight_fr.html">Vols</a></li>
+    <li><a href="help_reset_fr.html">Réinitialisation</a></li>
+    <li><a href="help_bluetooth_fr.html">Choix du module Bluetooth</a></li>
+    <li><a href="help_configBT_fr.html">Configuration du module Bluetooth</a></li>
+    <li><a href="help_config3DR_fr.html">Configuration du module 3DR</a></li>
+    <li><a href="help_configLora_fr.html">Configuration des modules LoRa (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_fr.html">Flasher le firmware</a></li>
+    <li><a href="help_test_connection_fr.html">Tester la connexion</a></li>
+</ul>
 </div>
 
 </body>

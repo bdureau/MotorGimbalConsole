@@ -10,7 +10,6 @@ import androidx.viewpager.widget.ViewPager;
 
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.Voice;
@@ -34,7 +33,6 @@ import com.motorgimbalconsole.help.HelpActivity;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 /**
  *   @description: In this activity you should be able to choose the application languages and looks and feel.
@@ -61,11 +59,8 @@ public class AppTabConfigActivity extends AppCompatActivity {
 
     @Override
     protected void attachBaseContext(Context base) {
-        // Read language configuration directly from SharedPreferences to ensure
-        // context localization is configured before Activity inflation
-        SharedPreferences prefs = base.getSharedPreferences("GimbalConsoleCfg", MODE_PRIVATE);
-        int lang = prefs.getInt("AppLanguage", 0);
-        super.attachBaseContext(ConsoleApplication.updateBaseContextLocale(base, lang));
+        // Display this screen in the language selected in the application settings
+        super.attachBaseContext(ConsoleApplication.localizedContext(base));
     }
 
     @Override
@@ -121,19 +116,16 @@ public class AppTabConfigActivity extends AppCompatActivity {
                 if (status == TextToSpeech.SUCCESS) {
                     int result = 0;
 
-                    if (Locale.getDefault().getLanguage() == "en")
-                        result = mTTS.setLanguage(Locale.ENGLISH);
-                    else if (Locale.getDefault().getLanguage() == "fr")
-                        result = mTTS.setLanguage(Locale.FRENCH);
-                    else if (Locale.getDefault().getLanguage() == "nl")
-                        result = mTTS.setLanguage(new Locale("nl_NL"));
-                    else
-                        result = mTTS.setLanguage(Locale.ENGLISH);
+                    // Voice in the application language (forced in the settings or phone language),
+                    // English if that language is not translated
+                    result = mTTS.setLanguage(ConsoleApplication.resolveSpeechLocale(
+                            ConsoleApplication.readLanguageSetting(AppTabConfigActivity.this)));
                     try {
                         String[] itemsVoices;
                         String items = "";
                         for (Voice tmpVoice : mTTS.getVoices()) {
-                            if (tmpVoice.getName().startsWith(Locale.getDefault().getLanguage())) {
+                            if (tmpVoice.getName().startsWith(ConsoleApplication.resolveSpeechLocale(
+                                    ConsoleApplication.readLanguageSetting(AppTabConfigActivity.this)).getLanguage())) {
                                 if (items.equals(""))
                                     items = tmpVoice.getName();
                                 else

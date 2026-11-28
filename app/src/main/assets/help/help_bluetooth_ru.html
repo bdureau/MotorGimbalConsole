@@ -1,49 +1,65 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выбор модуля Bluetooth</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
-        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
-        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
-        .step-item { margin-bottom: 12px; }
-        .step-item strong { color: #0277BD; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
 <h1>Выбор модуля Bluetooth</h1>
 
-<p>Это окно предназначено для выбора нужного модуля Bluetooth при первом подключении к контроллеру Bear Altimeter Motor Gimbal или при смене ракеты на стартовой площадке.</p>
-
-<h2>Порядок сопряжения и настройки</h2>
+<p>На этом экране перечислены модули Bluetooth, сопряжённые с телефоном. Нажмите на модуль вашей ракеты: он запоминается, и кнопка <span class="btn">Соединение</span> на главном экране предложит подключиться к нему.</p>
+<h2>Порядок действий</h2>
 <ol>
-    <li class="step-item">
-        <strong>Сопряжение в Android:</strong> Перед выбором устройства в приложении необходимо выполнить сопряжение радиомодуля (HC-05, HC-06 или HC-07) в системном меню <em>Настройки &gt; Bluetooth</em> вашего смартфона или планшета. PIN-код по умолчанию: <code>1234</code> или <code>0000</code>.
-    </li>
-    <li class="step-item">
-        <strong>Выбор адаптера:</strong> В списке сопряженных устройств выберите Bluetooth-модуль, установленный на текущем подвесе.
-    </li>
-    <li class="step-item">
-        <strong>Подключение:</strong> Вернитесь на главный экран приложения и нажмите кнопку <em>Подключить</em>. Если выбран неверный адаптер или подвес обесточен, связь не будет установлена.
-    </li>
+<li>Сначала выполните сопряжение модуля в <i>Настройки &gt; Bluetooth</i> телефона (PIN-код обычно <code>1234</code> или <code>0000</code>).</li>
+<li>Откройте этот экран через меню <span class="btn">Устройство Bluetooth</span> или ответив <i>Нет</i>, когда приложение предложит подключиться к последнему модулю.</li>
+<li>Нажмите на свой модуль в списке.</li>
 </ol>
-
-<div class="warning-box">
-    <div class="warning-title">&#9888; ВАЖНАЯ РЕКОМЕНДАЦИЯ</div>
-    <div>Обязательно присвойте понятное имя каждому сопряженному модулю в настройках Bluetooth Android (например, <em>«Rocket-Gimbal-1»</em>, <em>«Rocket-Gimbal-2»</em>). Это исключит передачу полетных коэффициентов и команд на чужую ракету.</div>
-</div>
-
-<h2>Устранение неполадок связи</h2>
+<div class="warn"><b class="t">&#9888; Совет</b>Переименуйте каждый модуль (например, <i>Rocket-Gimbal-1</i>, <i>Rocket-Gimbal-2</i>), чтобы не отправить команды не той ракете.</div>
+<h2>Если список пуст или подключение не удаётся</h2>
 <ul>
-    <li>Проверьте светодиодный индикатор на плате Bluetooth: частое мигание означает ожидание подключения, постоянное свечение — установленное соединение.</li>
-    <li>Убедитесь, что бортовой аккумулятор подключен и обеспечивает достаточное напряжение питания контроллера.</li>
-    <li>Если устройство не отображается, убедитесь, что приложению предоставлены системные разрешения на доступ к Bluetooth и поиск устройств поблизости.</li>
+<li>Bluetooth должен быть включён, а приложению должно быть разрешено использовать устройства поблизости (разрешение Bluetooth).</li>
+<li>Проверьте, что плата включена: светодиод модуля мигает в ожидании подключения и горит постоянно после него.</li>
+<li>Модуль должен быть Bluetooth-модулем SPP (последовательный порт) с той же скоростью, что и плата (по умолчанию 38400).</li>
 </ul>
+
+<div class="nav">
+<b>Разделы справки</b>
+<ul>
+    <li><a href="help_ru.html">Motor Gimbal Console – Справка</a></li>
+    <li><a href="help_gimbal_config_ru.html">Настройка подвеса</a></li>
+    <li><a href="help_gimbal_status_ru.html">Состояние подвеса</a></li>
+    <li><a href="help_telemetry_ru.html">Телеметрия</a></li>
+    <li><a href="help_flight_ru.html">Полёты</a></li>
+    <li><a href="help_reset_ru.html">Сброс</a></li>
+    <li><a href="help_app_config_ru.html">Настройки приложения</a></li>
+    <li><a href="help_configBT_ru.html">Настройка модуля Bluetooth</a></li>
+    <li><a href="help_config3DR_ru.html">Настройка модуля 3DR</a></li>
+    <li><a href="help_configLora_ru.html">Настройка модулей LoRa (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_ru.html">Прошивка платы</a></li>
+    <li><a href="help_test_connection_ru.html">Проверка связи</a></li>
+</ul>
+</div>
 
 </body>
 </html>

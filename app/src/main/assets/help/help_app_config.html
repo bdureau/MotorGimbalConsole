@@ -1,54 +1,71 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application settings</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
         h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
-        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .setting-item { margin-bottom: 12px; }
-        .setting-item strong { color: #0277BD; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
-<h1>Motor Gimbal Console Application Settings</h1>
+<h1>Application settings</h1>
 
-<p>This guide describes how to configure the global settings and behavior of the Bear Altimeter Motor Gimbal Android console.</p>
+<p>These settings concern the application on the phone, not the board. Swipe between the two tabs, then tap <img class="ic" src="images/icon_save.png" alt="save"> to save them. <img class="ic" src="images/icon_default.png" alt="default"> restores the default values and <img class="ic" src="images/icon_ok.png" alt="ok"> closes without saving.</p>
 
-<div class="info-box">
-    <strong>Note:</strong> Changes made here apply to the mobile application environment and communication interfaces, not to the rocket flight computer firmware parameters.
-</div>
+<h2>Tab 1 – Application</h2>
+<dl>
+<dt>Application language</dt><dd><i>Phone language</i> follows the language of the phone; you can also force English, Français, Español, Italiano, Nederlands, Русский, Português, Polski, Deutsch or Magyar. The main screen switches to the new language as soon as you come back to it.</dd>
+<dt>Graph color / Graph back color</dt><dd>Colour of the curves and of the chart background.</dd>
+<dt>Application units</dt><dd>Meters or feet for the altitudes shown by the application.</dd>
+<dt>Font Size</dt><dd>Size of the text of the charts.</dd>
+<dt>Baud rate</dt><dd>Speed of the USB link (must match the board or the radio module, 38400 by default).</dd>
+<dt>Connection type</dt><dd><i>bluetooth</i> or <i>usb</i> (OTG cable, for instance with a 3DR or LoRa ground module).</dd>
+<dt>Graphics lib</dt><dd>Chart library: MPAndroidChart, or AFreeChart (only used on Android 7 and lower).</dd>
+<dt>Full USB Support</dt><dd>Allows configuration, status, flights and reset through USB. Untick it when USB is only used for telemetry through a radio module.</dd>
+<dt>Allow manual Recording</dt><dd>Reserved for boards supporting manual recording; it has no effect with the current gimbal firmware.</dd>
+</dl>
 
-<h2>Communication &amp; Connection Type</h2>
-<div class="setting-item">
-    <p><strong>Default Connection Interface:</strong> Select your primary physical communication channel: Bluetooth (RFCOMM) or USB-OTG Serial.</p>
-</div>
-<div class="setting-item">
-    <p><strong>Baud Rate:</strong> Configure the transmission rate for ground telemetry (default is typically <code>38400</code> or <code>57600</code> baud depending on your transceiver module).</p>
-</div>
-<div class="setting-item">
-    <p><strong>Telemetry Modules:</strong> Configure external telemetry radios such as 3DR Radio modules, LoRa E32, or LoRa E220 transceivers for extended ground-to-rocket range.</p>
-</div>
+<h2>Tab 2 – Telemetry config</h2>
+<dl>
+<dt>Event check boxes</dt><dd>Choose what the voice announces during telemetry: <i>Lift off event</i>, <i>Altitude event</i> (altitude every 5 s), <i>Apogee altitude</i>, <i>Landing event</i>. <i>Drogue</i>, <i>Burnout</i> and <i>Warning</i> events are not sent by the current gimbal firmware.</dd>
+<dt>Telemetry voice</dt><dd>Voice of the text-to-speech engine among those available for the language of the application.</dd>
+<dt>Test Voice</dt><dd>Says a test sentence with the chosen voice.</dd>
+</dl>
 
-<h2>Display &amp; Units</h2>
-<div class="setting-item">
-    <p><strong>Unit System:</strong> Switch between Metric units (meters, m/s, °C) and Imperial units (feet, ft/s, °F) for altitude charts and real-time dashboard gauges.</p>
-</div>
-<div class="setting-item">
-    <p><strong>Theme &amp; Appearance:</strong> Customize application colors, night/dark mode for outdoor sunlight readability, and graphical plot curve smoothing.</p>
-</div>
-
-<h2>Voice &amp; Audio Telemetry</h2>
-<div class="setting-item">
-    <p><strong>Speech Annunciations (TTS):</strong> Enable or disable real-time voice callouts during launch, including current altitude, apogee detection, and low battery alarms.</p>
-</div>
-<div class="setting-item">
-    <p><strong>Annunciation Interval:</strong> Define the audio refresh frequency (e.g., every 50m of ascent or every 1 second).</p>
+<div class="nav">
+<b>Help topics</b>
+<ul>
+    <li><a href="help.html">Motor Gimbal Console – Help</a></li>
+    <li><a href="help_gimbal_config.html">Gimbal configuration</a></li>
+    <li><a href="help_gimbal_status.html">Gimbal status</a></li>
+    <li><a href="help_telemetry.html">Telemetry</a></li>
+    <li><a href="help_flight.html">Flights</a></li>
+    <li><a href="help_reset.html">Reset</a></li>
+    <li><a href="help_bluetooth.html">Choose the Bluetooth module</a></li>
+    <li><a href="help_configBT.html">Bluetooth module configuration</a></li>
+    <li><a href="help_config3DR.html">3DR module configuration</a></li>
+    <li><a href="help_configLora.html">LoRa module configuration (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware.html">Flash the firmware</a></li>
+    <li><a href="help_test_connection.html">Test connection</a></li>
+</ul>
 </div>
 
 </body>

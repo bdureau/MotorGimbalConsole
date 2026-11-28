@@ -1,68 +1,98 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuration du gimbal</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
         h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
-        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
-        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
-        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .param-item { margin-bottom: 12px; }
-        .param-item strong { color: #0277BD; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
-<h1>Guide de configuration du Gimbal Moteur</h1>
+<h1>Configuration du gimbal</h1>
 
-<p>Ce guide détaille la calibration et le réglage des paramètres de contrôle vectoriel de la poussée (TVC) de votre ordinateur de vol Bear Altimeter.</p>
+<p>Cet écran affiche la configuration lue dans la carte. Faites glisser vers la gauche ou la droite pour changer d'onglet (les points en bas indiquent l'onglet courant), modifiez les valeurs puis touchez <img class="ic" src="images/icon_save.png" alt="save"> (sauvegarder) pour les transmettre à la carte. <img class="ic" src="images/icon_ok.png" alt="ok"> quitte l'écran sans rien envoyer.</p>
+<div class="info">La carte doit être alimentée et connectée. Le bouton <img class="ic" src="images/icon_save.png" alt="save"> devient actif une fois la configuration entièrement lue.</div>
 
-<div class="info-box">
-    <strong>Prérequis de communication :</strong> Vérifiez que votre appareil mobile est connecté en Bluetooth ou via USB-OTG et que la carte de vol est bien alimentée avant de modifier les paramètres.
-</div>
+<h2>Offsets de l'accéléromètre (carte MPU6050 uniquement)</h2>
+<dl>
+<dt>AxOffset, AyOffset, AzOffset, GxOffset, GyOffset, GzOffset</dt>
+<dd>Corrections de l'accéléromètre (A) et du gyroscope (G) de chaque axe. Valeurs autorisées : −32768 à 32767.</dd>
+<dt>Calibration</dt>
+<dd>Demande à la carte de mesurer elle-même les offsets, puis les relit. Placez la carte ou la fusée parfaitement immobile et verticale avant de toucher le bouton et ne la bougez pas jusqu'à la fin.</dd>
+</dl>
+<p>Cet onglet n'existe pas pour la carte BNO055, qui se calibre seule.</p>
 
-<h2>Calibration et fins de course des servomoteurs</h2>
-<div class="param-item">
-    <p><strong>Neutre / Centrage des servos (X / Y) :</strong> Permet d'aligner parfaitement l'axe de poussée du moteur sur l'axe longitudinal de la fusée au repos.</p>
-</div>
-<div class="param-item">
-    <p><strong>Limites de débattement (Min / Max) :</strong> Définit l'angle de braquage maximal en degrés sur les axes de tangage et de lacet afin d'éviter tout blocage mécanique des tringleries.</p>
-</div>
+<h2>Valeurs PID</h2>
+<dl>
+<dt>KpX, KiX, KdX – KpY, KiY, KdY</dt>
+<dd>Gains de la boucle de stabilisation des axes X et Y (valeurs de 0 à 100).<br>
+<b>Kp</b> (proportionnel) : correction proportionnelle à l'erreur d'angle. Trop élevé, le moteur oscille.<br>
+<b>Ki</b> (intégral) : supprime une erreur permanente (dissymétrie, vent).<br>
+<b>Kd</b> (dérivé) : amortit les mouvements rapides et limite les dépassements.</dd>
+</dl>
+<div class="tip">Modifiez un seul gain à la fois, par petits pas, et vérifiez la réaction du gimbal au sol.</div>
 
-<h2>Boucle d'asservissement PID</h2>
-<div class="param-item">
-    <p><strong>Gain proportionnel (Kp) :</strong> Détermine la force de correction en réponse directe à l'écart d'attitude mesuré. Une valeur excessive provoque de fortes oscillations.</p>
-</div>
-<div class="param-item">
-    <p><strong>Gain intégral (Ki) :</strong> Compense les écarts statiques persistants et les dissymétries aérodynamiques cumulées au cours du vol.</p>
-</div>
-<div class="param-item">
-    <p><strong>Gain dérivé (Kd) :</strong> Amortit la vitesse de basculement angulaire et limite les dépassements brusques de consigne.</p>
-</div>
+<h2>Général</h2>
+<dl>
+<dt>Nom de l'alti</dt><dd>Nom du firmware (lecture seule).</dd>
+<dt>Unités</dt><dd>Mètres ou pieds pour les altitudes enregistrées par la carte.</dd>
+<dt>Fréquence du bip</dt><dd>Fréquence du buzzer, de 20 à 20000 Hz.</dd>
+<dt>Vitesse (baud)</dt><dd>Vitesse série de la carte (38400 par défaut). Le module Bluetooth ou radio doit utiliser la même vitesse, sinon la connexion ne fonctionnera plus ; l'application demande une confirmation si vous la changez.</dd>
+<dt>Résolution de l'altimètre</dt><dd>Suréchantillonnage du capteur barométrique : de ULTRALOWPOWER (rapide, plus de bruit) à ULTRAHIGHRES (lent, plus précis).</dd>
+<dt>Taille de l'eeprom</dt><dd>Taille de la mémoire de la carte (32 à 1024 kbit).</dd>
+<dt>Altitude de fin d'enregistrement</dt><dd>Altitude en dessous de laquelle l'enregistrement s'arrête pendant la descente (0 à 10000).</dd>
+<dt>Détection du décollage</dt><dd>Décollage détecté par le baromètre (Baro) ou par l'accéléromètre (Accel).</dd>
+<dt>Plage du gyroscope / de l'accéléromètre</dt><dd>Plage de mesure du gyroscope (±250 à ±2000 °/s) et de l'accéléromètre (±2 à ±16 g). Choisissez l'une des valeurs proposées.</dd>
+<dt>Type de batterie</dt><dd>Batterie utilisée (inconnue, 2S 7,4 V, 9 V, 3S 11,1 V), utilisée pour l'alerte de batterie faible.</dd>
+<dt>Délai max d'enregistrement (s)</dt><dd>Durée maximale d'un enregistrement, de 0 à 32767 secondes.</dd>
+<dt>Type de télémétrie</dt><dd>Cadence des trames de télémétrie : Fast, Medium, Slow ou Very slow. Choisissez une cadence plus lente avec les modules radio longue portée.</dd>
+</dl>
 
-<h2>Orientation du capteur et durée d'activation</h2>
-<div class="param-item">
-    <p><strong>Orientation de l'IMU :</strong> Définit le sens de montage de la carte par rapport au repère géométrique du fuselage de la fusée.</p>
-</div>
-<div class="param-item">
-    <p><strong>Durée d'activation du gimbal :</strong> Définit la durée de maintien du contrôle actif après allumage du propulseur. La stabilisation se coupe généralement dès l'extinction du moteur.</p>
-</div>
+<h2>Servo</h2>
+<dl>
+<dt>Servo X Min / Max, Servo Y Min / Max</dt>
+<dd>Limites de débattement de chaque servo en degrés (0 à 180, minimum inférieur au maximum). Réduisez-les pour que le support moteur ne touche jamais la structure.</dd>
+</dl>
 
-<div class="warning-box">
-    <div class="warning-title">&#9888; CONTRÔLE DE SÉCURITÉ INDISPENSABLE</div>
-    <div>Vérifiez toujours la réponse des servomoteurs au pas de tir en inclinant manuellement la fusée : la tuyère du gimbal doit impérativement s'orienter pour contrer le mouvement d'inclinaison.</div>
-</div>
+<h2>Contrôles avant envoi</h2>
+<p>Avant l'envoi, l'application vérifie chaque champ. Si une valeur est vide ou hors limites, rien n'est envoyé et une fenêtre <i>Configuration non envoyée</i> liste les champs à corriger.</p>
+<div class="warn"><b class="t">&#9888; Sécurité</b>Après chaque modification, vérifiez sur le pas de tir que le gimbal réagit dans le bon sens : quand vous inclinez la fusée, le moteur doit s'orienter pour contrer l'inclinaison.</div>
 
-<h2>Lecture et écriture des données</h2>
+<div class="nav">
+<b>Rubriques d'aide</b>
 <ul>
-    <li>Touchez <strong>[Lire config]</strong> pour récupérer les réglages enregistrés dans la mémoire EEPROM de la carte.</li>
-    <li>Touchez <strong>[Écrire config]</strong> pour sauvegarder vos modifications. Attendez la confirmation avant de redémarrer.</li>
+    <li><a href="help_fr.html">Motor Gimbal Console – Aide</a></li>
+    <li><a href="help_gimbal_status_fr.html">Statut du gimbal</a></li>
+    <li><a href="help_telemetry_fr.html">Télémétrie</a></li>
+    <li><a href="help_flight_fr.html">Vols</a></li>
+    <li><a href="help_reset_fr.html">Réinitialisation</a></li>
+    <li><a href="help_app_config_fr.html">Paramètres de l'application</a></li>
+    <li><a href="help_bluetooth_fr.html">Choix du module Bluetooth</a></li>
+    <li><a href="help_configBT_fr.html">Configuration du module Bluetooth</a></li>
+    <li><a href="help_config3DR_fr.html">Configuration du module 3DR</a></li>
+    <li><a href="help_configLora_fr.html">Configuration des modules LoRa (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_fr.html">Flasher le firmware</a></li>
+    <li><a href="help_test_connection_fr.html">Tester la connexion</a></li>
 </ul>
+</div>
 
 </body>
 </html>

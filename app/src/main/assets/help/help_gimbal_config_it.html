@@ -1,68 +1,98 @@
 <!DOCTYPE html>
-<html>
+<html lang="it">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurazione del gimbal</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
         h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
-        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
-        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
-        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .param-item { margin-bottom: 12px; }
-        .param-item strong { color: #0277BD; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
-<h1>Guida alla configurazione del Gimbal Motore</h1>
+<h1>Configurazione del gimbal</h1>
 
-<p>Questa guida illustra le procedure di calibrazione e regolazione del sistema a controllo vettoriale della spinta (TVC) per la scheda Bear Altimeter.</p>
+<p>Questa schermata mostra la configurazione letta dalla scheda. Scorrete a sinistra o a destra per cambiare scheda (i punti in basso indicano la scheda corrente), modificate i valori e toccate <img class="ic" src="images/icon_save.png" alt="save"> (salva) per inviarli alla scheda. <img class="ic" src="images/icon_ok.png" alt="ok"> chiude la schermata senza inviare nulla.</p>
+<div class="info">La scheda deve essere alimentata e collegata. Il pulsante <img class="ic" src="images/icon_save.png" alt="save"> diventa disponibile quando la configurazione è stata letta completamente.</div>
 
-<div class="info-box">
-    <strong>Stato connessione:</strong> Verificare che la connessione Bluetooth o USB-OTG sia attiva e che la scheda sia accesa prima di modificare i parametri.
-</div>
+<h2>Compensazione Accelerometro (solo scheda MPU6050)</h2>
+<dl>
+<dt>AxOffset, AyOffset, AzOffset, GxOffset, GyOffset, GzOffset</dt>
+<dd>Correzioni dell'accelerometro (A) e del giroscopio (G) di ogni asse. Valori ammessi: da −32768 a 32767.</dd>
+<dt>Calibrazione</dt>
+<dd>Chiede alla scheda di misurare da sola gli offset, poi li rilegge. Mettete la scheda o il razzo perfettamente fermo e verticale prima di toccarlo e non muovetelo fino alla fine.</dd>
+</dl>
+<p>Questa scheda non esiste per la scheda BNO055, che si calibra da sola.</p>
 
-<h2>Calibrazione e finecorsa dei servocomandi</h2>
-<div class="param-item">
-    <p><strong>Neutro / Centraggio dei servi (X / Y):</strong> Allinea meccanicamente il supporto motore con l'asse longitudinale del razzo in assetto di riposo.</p>
-</div>
-<div class="param-item">
-    <p><strong>Limiti di escursione (Min / Max):</strong> Imposta l'angolo massimo di deflessione in gradi sugli assi di beccheggio e imbardata per evitare impuntamenti meccanici dei tiranti.</p>
-</div>
+<h2>Valori PID</h2>
+<dl>
+<dt>KpX, KiX, KdX – KpY, KiY, KdY</dt>
+<dd>Guadagni dell'anello di stabilizzazione degli assi X e Y (valori da 0 a 100).<br>
+<b>Kp</b> (proporzionale): correzione proporzionale all'errore di angolo. Troppo alto, il motore oscilla.<br>
+<b>Ki</b> (integrale): elimina un errore permanente (asimmetria, vento).<br>
+<b>Kd</b> (derivativo): smorza i movimenti rapidi e riduce la sovraelongazione.</dd>
+</dl>
+<div class="tip">Cambiate un solo guadagno alla volta, a piccoli passi, e verificate la reazione del gimbal a terra.</div>
 
-<h2>Anello di controllo PID</h2>
-<div class="param-item">
-    <p><strong>Guadagno proporzionale (Kp):</strong> Genera una correzione proporzionale all'errore angolare rilevato. Un valore eccessivo innesca oscillazioni rapide.</p>
-</div>
-<div class="param-item">
-    <p><strong>Guadagno integrale (Ki):</strong> Corregge deviazioni statiche residue e asimmetrie aerodinamiche nel corso della spinta.</p>
-</div>
-<div class="param-item">
-    <p><strong>Guadagno derivativo (Kd):</strong> Smorza la velocità angolare di rotazione del corpo del razzo, prevenendo le sovraoscillazioni.</p>
-</div>
+<h2>Generale</h2>
+<dl>
+<dt>Nome altimetro</dt><dd>Nome del firmware (sola lettura).</dd>
+<dt>Unità</dt><dd>Metri o piedi per le quote registrate dalla scheda.</dd>
+<dt>Frequenza Beep</dt><dd>Frequenza del cicalino, da 20 a 20000 Hz.</dd>
+<dt>Velocità trasmissione dati</dt><dd>Velocità seriale della scheda (38400 per impostazione predefinita). Il modulo Bluetooth o radio deve usare la stessa velocità, altrimenti la connessione non funzionerà più; l'applicazione chiede conferma se la cambiate.</dd>
+<dt>Risoluzione Altimetro</dt><dd>Sovracampionamento del sensore barometrico: da ULTRALOWPOWER (veloce, più rumore) a ULTRAHIGHRES (lento, più preciso).</dd>
+<dt>Dimensioni eeprom</dt><dd>Dimensione della memoria della scheda (da 32 a 1024 kbit).</dd>
+<dt>Termine registrazione quota</dt><dd>Quota sotto la quale la registrazione si ferma durante la discesa (da 0 a 10000).</dd>
+<dt>Rilevazione Lancio</dt><dd>Decollo rilevato dal barometro (Baro) o dall'accelerometro (Accel).</dd>
+<dt>Range del giroscopio / Range dell'accelerometro</dt><dd>Campo di misura del giroscopio (da ±250 a ±2000 °/s) e dell'accelerometro (da ±2 a ±16 g). Scegliete uno dei valori proposti.</dd>
+<dt>Battery Type</dt><dd>Batteria usata (sconosciuta, 2S 7,4 V, 9 V, 3S 11,1 V), usata per l'avviso di batteria scarica.</dd>
+<dt>Recording timeout (sec)</dt><dd>Durata massima di una registrazione, da 0 a 32767 secondi.</dd>
+<dt>Tipo di telemetria</dt><dd>Frequenza delle trame di telemetria: Fast, Medium, Slow o Very slow. Usate una frequenza più lenta con i moduli radio a lungo raggio.</dd>
+</dl>
 
-<h2>Orientamento del sensore e tempi di volo</h2>
-<div class="param-item">
-    <p><strong>Orientamento di montaggio IMU:</strong> Configura la rotazione della scheda rispetto al telaio del razzo.</p>
-</div>
-<div class="param-item">
-    <p><strong>Durata attiva del gimbal:</strong> Stabilisce il tempo di stabilizzazione attiva dopo l'accensione del motore. Il gimbal si disattiva al termine della spinta propulsiva.</p>
-</div>
+<h2>Servocomando</h2>
+<dl>
+<dt>Servo X Min / Max, Servo Y Min / Max</dt>
+<dd>Limiti di escursione di ogni servo in gradi (da 0 a 180, minimo inferiore al massimo). Riduceteli affinché il supporto motore non tocchi mai la struttura.</dd>
+</dl>
 
-<div class="warning-box">
-    <div class="warning-title">&#9888; VERIFICA DI SICUREZZA SULLA RAMPA</div>
-    <div>Verificare sempre il movimento dei servocomandi inclinando manualmente il modello: l'ugello del gimbal deve muoversi nella direzione opposta per contrastare l'inclinazione.</div>
-</div>
+<h2>Controlli prima dell'invio</h2>
+<p>Prima dell'invio l'applicazione controlla ogni campo. Se un valore è vuoto o fuori intervallo, non viene inviato nulla e una finestra <i>Configurazione non inviata</i> elenca i campi da correggere.</p>
+<div class="warn"><b class="t">&#9888; Sicurezza</b>Dopo ogni modifica verificate sulla rampa che il gimbal si muova nel senso giusto: inclinando il razzo, il motore deve orientarsi per contrastare l'inclinazione.</div>
 
-<h2>Lettura e scrittura dei parametri</h2>
+<div class="nav">
+<b>Argomenti della guida</b>
 <ul>
-    <li>Toccare <strong>[Leggi configurazione]</strong> per caricare i valori correnti memorizzati nella EEPROM.</li>
-    <li>Toccare <strong>[Salva configurazione]</strong> per inviare le nuove impostazioni alla scheda.</li>
+    <li><a href="help_it.html">Motor Gimbal Console – Guida</a></li>
+    <li><a href="help_gimbal_status_it.html">Stato del gimbal</a></li>
+    <li><a href="help_telemetry_it.html">Telemetria</a></li>
+    <li><a href="help_flight_it.html">Voli</a></li>
+    <li><a href="help_reset_it.html">Ripristino</a></li>
+    <li><a href="help_app_config_it.html">Impostazioni dell'applicazione</a></li>
+    <li><a href="help_bluetooth_it.html">Scelta del modulo Bluetooth</a></li>
+    <li><a href="help_configBT_it.html">Configurazione del modulo Bluetooth</a></li>
+    <li><a href="help_config3DR_it.html">Configurazione del modulo 3DR</a></li>
+    <li><a href="help_configLora_it.html">Configurazione dei moduli LoRa (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_it.html">Aggiornare il firmware</a></li>
+    <li><a href="help_test_connection_it.html">Test della connessione</a></li>
 </ul>
+</div>
 
 </body>
 </html>

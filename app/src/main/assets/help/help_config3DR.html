@@ -1,71 +1,78 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3DR module configuration</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
         h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
-        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
-        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
-        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .step-item { margin-bottom: 12px; }
-        .step-item strong { color: #0277BD; }
-        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
-<h1>3DR Radio Telemetry Module Configuration</h1>
+<h1>3DR module configuration</h1>
 
-<p>To achieve extended, long-range telemetry links beyond Bluetooth limits, you can replace your wireless Bluetooth adapter with a 3DR radio telemetry transceiver pair.</p>
-
-<p><img src="file:///android_asset/help/images/3DR_module-small.png" alt="3DR Module"/></p>
-
-<div class="info-box">
-    <strong>Power Note:</strong> Ensure your Android device provides sufficient USB-OTG power output to drive the ground radio module. High-power radio modules (e.g., 500mW or 1W) may require a powered USB hub or external battery pack to avoid unexpected disconnects.
-</div>
-
-<h2>Required Hardware for Configuration</h2>
+<p>3DR radio modules give a much longer range than Bluetooth. They work in pairs: one module in the rocket, one module connected to the phone through USB. Both must be configured with the same radio settings, and their serial speed must match the board (<code>38400</code> baud by default, while 3DR modules are usually delivered at <code>57600</code>).</p>
+<p><img src="images/3DR_module-small.png" alt="3DR module"></p>
+<h2>Hardware needed</h2>
 <ul>
-    <li>A USB-to-TTL serial adapter cable.<br/>
-        <img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="TTL Cable"/>
-    </li>
-    <li>A USB-OTG adapter suitable for your phone or tablet (USB-C or Micro-USB).<br/>
-        <img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="USB Adapter"/>
-    </li>
-    <li>A matching JST connector adapter and JST wiring harness.</li>
+<li>A USB-TTL cable<br><img src="images/ttl_cable-small.jpg" alt="TTL cable"></li>
+<li>An OTG adapter for the phone<br><img src="images/usb_adpter-small.jpg" alt="OTG adapter"></li>
+<li>A JST adapter and cable.</li>
 </ul>
-
-<h2>Baud Rate Compatibility</h2>
-<p>Most commercial 3DR radio modules arrive factory configured for <code>57600</code> baud. However, the default serial speed of the rocket Gimbal controller is <code>38400</code> baud. You must reconfigure both radio modules so that their serial interface matches the Gimbal flight computer baud rate.</p>
-
-<div class="warning-box">
-    <div class="warning-title">&#9888; CRITICAL PRECAUTION</div>
-    <div>Never disconnect or unplug the radio module while reading or writing configuration data, as this may corrupt the module's EEPROM settings.</div>
-</div>
-
-<h2>Configuration Steps</h2>
+<h2>Procedure</h2>
 <ol>
-    <li class="step-item">
-        <strong>Connect Hardware:</strong> Connect the 3DR radio to your Android device using the USB-to-TTL adapter and the OTG connector.
-    </li>
-    <li class="step-item">
-        <strong>Read Configuration:</strong> Tap <strong>[Retrieve cfg]</strong>. The application will scan through multiple standard baud rates until it detects and connects to the module, then loads its current parameters into the fields.
-    </li>
-    <li class="step-item">
-        <strong>Modify Settings:</strong> Adjust the desired parameters (RF frequency channels, air data rate, net ID, and serial baud rate matching your Gimbal board).
-    </li>
-    <li class="step-item">
-        <strong>Write Configuration:</strong> Tap <strong>[Save cfg]</strong> to burn the settings into the module. If any communication error is detected during write operations, the save process will abort automatically.
-    </li>
+<li>Disconnect the application from the board, then open the <span class="btn">3DR settings…</span> menu.</li>
+<li>Connect the module to the phone.</li>
+<li>Tap <span class="btn">Retrieve config</span>: the application tries several speeds until the module answers, then shows its settings.</li>
+<li>Set the values, then tap <span class="btn">Save Config</span>. If an error occurs, nothing is saved.</li>
+<li>Do the same with the second module.</li>
 </ol>
+<h2>Settings</h2>
+<dl>
+<dt>Version, RSSI</dt><dd>Firmware of the module and signal level (information).</dd>
+<dt>Baud</dt><dd>Serial speed: 38400 to match the board.</dd>
+<dt>Air speed</dt><dd>Radio data rate. Lower = longer range.</dd>
+<dt>Net ID</dt><dd>Network number: must be identical on both modules.</dd>
+<dt>TX Power</dt><dd>Transmission power (respect the regulations of your country).</dd>
+<dt>Min Freq / Max Freq / # of channels</dt><dd>Frequency band used and number of channels.</dd>
+<dt>ECC, Op Resend, Mavlink, RTS CTS, LBT RSSI, Duty Cycle, Max Win (ms), Format</dt><dd>Advanced settings; they must be identical on both modules. Keep the default values if you do not know them.</dd>
+</dl>
+<div class="info">A high power module can draw more current than the phone can supply through USB; use a powered USB hub if the module disconnects.</div>
+<div class="warn"><b class="t">&#9888; Caution</b>Never unplug the module while the configuration is being read or written.</div>
 
-<div class="info-box">
-    <strong>Paired Transceivers:</strong> 3DR radios operate in matched pairs (Air module on the rocket and Ground module on the console). You must repeat this configuration procedure for <em>both</em> modules, ensuring identical Net IDs, frequency bands, and matching serial speeds.
+<div class="nav">
+<b>Help topics</b>
+<ul>
+    <li><a href="help.html">Motor Gimbal Console – Help</a></li>
+    <li><a href="help_gimbal_config.html">Gimbal configuration</a></li>
+    <li><a href="help_gimbal_status.html">Gimbal status</a></li>
+    <li><a href="help_telemetry.html">Telemetry</a></li>
+    <li><a href="help_flight.html">Flights</a></li>
+    <li><a href="help_reset.html">Reset</a></li>
+    <li><a href="help_app_config.html">Application settings</a></li>
+    <li><a href="help_bluetooth.html">Choose the Bluetooth module</a></li>
+    <li><a href="help_configBT.html">Bluetooth module configuration</a></li>
+    <li><a href="help_configLora.html">LoRa module configuration (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware.html">Flash the firmware</a></li>
+    <li><a href="help_test_connection.html">Test connection</a></li>
+</ul>
 </div>
 
 </body>

@@ -1,68 +1,98 @@
 <!DOCTYPE html>
-<html>
+<html lang="nl">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gimbalconfiguratie</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
         h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
-        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
-        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
-        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .param-item { margin-bottom: 12px; }
-        .param-item strong { color: #0277BD; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
-<h1>Configuratiegids Motor Gimbal</h1>
+<h1>Gimbalconfiguratie</h1>
 
-<p>Deze handleiding beschrijft het kalibreren en afstellen van de stuwkrachtvectorregeling (TVC) op de Bear Altimeter-vluchtcomputer.</p>
+<p>Dit scherm toont de configuratie die uit het bord is gelezen. Veeg naar links of rechts om van tabblad te wisselen (de puntjes onderaan tonen het huidige tabblad), wijzig de waarden en tik op <img class="ic" src="images/icon_save.png" alt="save"> (opslaan) om ze naar het bord te sturen. <img class="ic" src="images/icon_ok.png" alt="ok"> sluit het scherm zonder iets te verzenden.</p>
+<div class="info">Het bord moet gevoed en verbonden zijn. De knop <img class="ic" src="images/icon_save.png" alt="save"> wordt beschikbaar zodra de configuratie volledig is gelezen.</div>
 
-<div class="info-box">
-    <strong>Verbinding vereist:</strong> Zorg ervoor dat uw toestel via Bluetooth of USB-OTG verbonden is en de vluchtcomputer ingeschakeld is voordat u parameters wijzigt.
-</div>
+<h2>Versnellingsmeter offsets (alleen MPU6050-bord)</h2>
+<dl>
+<dt>AxOffset, AyOffset, AzOffset, GxOffset, GyOffset, GzOffset</dt>
+<dd>Correcties van de versnellingsmeter (A) en de gyroscoop (G) per as. Toegestane waarden: −32768 tot 32767.</dd>
+<dt>Calibreren</dt>
+<dd>Laat het bord de offsets zelf meten en leest ze daarna terug. Zet het bord of de raket volkomen stil en verticaal voordat u tikt en beweeg hem niet tot het einde.</dd>
+</dl>
+<p>Dit tabblad bestaat niet voor het BNO055-bord, dat zichzelf kalibreert.</p>
 
-<h2>Servokalibratie &amp; Limieten</h2>
-<div class="param-item">
-    <p><strong>Servomiddenstand / Neutraal (X / Y):</strong> Brengt de motorophanging mechanisch op één lijn met de lengteas van de raket.</p>
-</div>
-<div class="param-item">
-    <p><strong>Uitslaglimieten (Min / Max):</strong> Bepaalt de maximale kantelhoek in graden om mechanische blokkades van de stuurstangen te voorkomen.</p>
-</div>
+<h2>PID-waarden</h2>
+<dl>
+<dt>KpX, KiX, KdX – KpY, KiY, KdY</dt>
+<dd>Versterkingen van de stabilisatielus van de X- en Y-as (waarden van 0 tot 100).<br>
+<b>Kp</b> (proportioneel): correctie evenredig met de hoekfout. Te hoog en de motor oscilleert.<br>
+<b>Ki</b> (integrerend): verwijdert een blijvende fout (asymmetrie, wind).<br>
+<b>Kd</b> (differentiërend): dempt snelle bewegingen en beperkt doorschieten.</dd>
+</dl>
+<div class="tip">Wijzig steeds één versterking, in kleine stappen, en controleer de reactie van de gimbal op de grond.</div>
 
-<h2>PID-Stabilisatielus</h2>
-<div class="param-item">
-    <p><strong>Proportionele versterking (Kp):</strong> Bepaalt de corrigerende stuuruitslag evenredig aan de gedetecteerde hoekafwijking. Een te hoge Kp veroorzaakt oscillaties.</p>
-</div>
-<div class="param-item">
-    <p><strong>Integrale versterking (Ki):</strong> Compenseert aanhoudende richtingsafwijkingen en aerodynamische asymmetrie tijdens de vlucht.</p>
-</div>
-<div class="param-item">
-    <p><strong>Differentiële versterking (Kd):</strong> Dempt snelle hoekrotaties en voorkomt dat de stuuruitslag doorschiet.</p>
-</div>
+<h2>Algemeen</h2>
+<dl>
+<dt>alti naam</dt><dd>Naam van de firmware (alleen lezen).</dd>
+<dt>Eenheden</dt><dd>Meters of voet voor de hoogtes die het bord opneemt.</dd>
+<dt>Piepfrequentie</dt><dd>Frequentie van de zoemer, van 20 tot 20000 Hz.</dd>
+<dt>Baudrate</dt><dd>Seriële snelheid van het bord (standaard 38400). De Bluetooth- of radiomodule moet dezelfde snelheid gebruiken, anders werkt de verbinding niet meer; de app vraagt om bevestiging als u haar wijzigt.</dd>
+<dt>Hoogtemeter resolutie</dt><dd>Oversampling van de druksensor: van ULTRALOWPOWER (snel, meer ruis) tot ULTRAHIGHRES (traag, nauwkeuriger).</dd>
+<dt>eeprom Grote</dt><dd>Grootte van het geheugen van het bord (32 tot 1024 kbit).</dd>
+<dt>Beëindig Vastleggen Hoogte</dt><dd>Hoogte waaronder de opname tijdens de daling stopt (0 tot 10000).</dd>
+<dt>Lancering gedetecteerd</dt><dd>Lancering gedetecteerd door de barometer (Baro) of door de versnellingsmeter (Accel).</dd>
+<dt>Gyro-bereik / Accelero-bereik</dt><dd>Meetbereik van de gyroscoop (±250 tot ±2000 °/s) en de versnellingsmeter (±2 tot ±16 g). Kies een van de voorgestelde waarden.</dd>
+<dt>Battery Type</dt><dd>Gebruikte batterij (onbekend, 2S 7,4 V, 9 V, 3S 11,1 V), voor de waarschuwing bij lage batterij.</dd>
+<dt>Recording timeout (sec)</dt><dd>Maximale duur van een opname, 0 tot 32767 seconden.</dd>
+<dt>Telemetrietype</dt><dd>Snelheid van de telemetrieframes: Fast, Medium, Slow of Very slow. Gebruik een lagere snelheid met radiomodules voor lange afstand.</dd>
+</dl>
 
-<h2>Sensororiëntatie &amp; Tijdsinstellingen</h2>
-<div class="param-item">
-    <p><strong>IMU-montagerichting:</strong> Bepaalt de rotatie-oriëntatie van de printplaat ten opzichte van het raketlichaam.</p>
-</div>
-<div class="param-item">
-    <p><strong>Actieve gimbalduur:</strong> Bepaalt hoelang de actieve besturing actief blijft na motorontsteking. De stabilisatie stopt zodra de motor uitbrandt.</p>
-</div>
+<h2>Servo</h2>
+<dl>
+<dt>Servo X Min / Max, Servo Y Min / Max</dt>
+<dd>Uitslaglimieten van elke servo in graden (0 tot 180, minimum kleiner dan maximum). Verklein ze zodat de motorsteun nooit de romp raakt.</dd>
+</dl>
 
-<div class="warning-box">
-    <div class="warning-title">&#9888; BELANGRIJKE VEILIGHEIDSCHECK</div>
-    <div>Controleer altijd de servoreactie op het lanceerplatform door de raket handmatig te kantelen. De gimbal moet altijd tegen de kantelrichting in bewegen.</div>
-</div>
+<h2>Controles vóór verzending</h2>
+<p>Vóór de verzending controleert de app elk veld. Is een waarde leeg of buiten bereik, dan wordt niets verzonden en toont een venster <i>Configuratie niet verzonden</i> de velden die gecorrigeerd moeten worden.</p>
+<div class="warn"><b class="t">&#9888; Veiligheid</b>Controleer na elke wijziging op het lanceerplatform dat de gimbal in de juiste richting beweegt: als u de raket kantelt, moet de motor bijsturen tegen de kanteling in.</div>
 
-<h2>Parameters Lezen &amp; Opslaan</h2>
+<div class="nav">
+<b>Help-onderwerpen</b>
 <ul>
-    <li>Tik op <strong>[Configuratie lezen]</strong> om de actuele gegevens uit het EEPROM-geheugen op te halen.</li>
-    <li>Tik op <strong>[Configuratie opslaan]</strong> om uw wijzigingen vast te leggen.</li>
+    <li><a href="help_nl.html">Motor Gimbal Console – Help</a></li>
+    <li><a href="help_gimbal_status_nl.html">Gimbalstatus</a></li>
+    <li><a href="help_telemetry_nl.html">Telemetrie</a></li>
+    <li><a href="help_flight_nl.html">Vluchten</a></li>
+    <li><a href="help_reset_nl.html">Resetten</a></li>
+    <li><a href="help_app_config_nl.html">App-instellingen</a></li>
+    <li><a href="help_bluetooth_nl.html">Bluetooth-module kiezen</a></li>
+    <li><a href="help_configBT_nl.html">Configuratie van de Bluetooth-module</a></li>
+    <li><a href="help_config3DR_nl.html">Configuratie van de 3DR-module</a></li>
+    <li><a href="help_configLora_nl.html">Configuratie van LoRa-modules (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_nl.html">Firmware flashen</a></li>
+    <li><a href="help_test_connection_nl.html">Verbinding testen</a></li>
 </ul>
+</div>
 
 </body>
 </html>

@@ -89,7 +89,7 @@ public class GlobalConfig {
         try {
             //Application language
             int applicationLanguage = appConfig.getInt("AppLanguage", 0);
-            setApplicationLanguage(applicationLanguage);
+            setApplicationLanguage(ConsoleApplication.sanitizeLanguage(applicationLanguage));
 
             //Application Units
             int appUnit = appConfig.getInt("Units", 0);
@@ -384,4 +384,4 @@ public class GlobalConfig {
         public static int AfreeChart =0;
         public static int MPChart =1;
     }
-}
+}

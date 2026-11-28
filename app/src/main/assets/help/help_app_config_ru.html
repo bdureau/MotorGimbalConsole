@@ -1,54 +1,71 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройки приложения</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
         h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
-        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .setting-item { margin-bottom: 12px; }
-        .setting-item strong { color: #0277BD; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
-<h1>Настройки приложения Motor Gimbal Console</h1>
+<h1>Настройки приложения</h1>
 
-<p>Данное руководство описывает настройку глобальных параметров, внешнего вида и поведения Android-приложения Bear Altimeter Motor Gimbal Console.</p>
+<p>Эти параметры относятся к приложению на телефоне, а не к плате. Переключайтесь между двумя вкладками и нажмите <img class="ic" src="images/icon_save.png" alt="save">, чтобы сохранить. <img class="ic" src="images/icon_default.png" alt="default"> восстанавливает значения по умолчанию, <img class="ic" src="images/icon_ok.png" alt="ok"> закрывает без сохранения.</p>
 
-<div class="info-box">
-    <strong>Примечание:</strong> Изменения в этом меню влияют только на мобильное приложение и каналы связи, но не изменяют полетные коэффициенты контроллера подвеса.
-</div>
+<h2>Вкладка 1 – Приложение</h2>
+<dl>
+<dt>Язык приложения</dt><dd><i>Язык телефона</i> — язык телефона; можно также принудительно выбрать English, Français, Español, Italiano, Nederlands, Русский, Português, Polski, Deutsch или Magyar. Главный экран переключается на новый язык, как только вы на него вернётесь.</dd>
+<dt>Цвет графика / Цвет фона</dt><dd>Цвет графиков и фона.</dd>
+<dt>Единицы измерения</dt><dd>Метры или футы для высот, показываемых приложением.</dd>
+<dt>Размер шрифта</dt><dd>Размер текста на графиках.</dd>
+<dt>Скорость передачи</dt><dd>Скорость USB-соединения (должна совпадать со скоростью платы или радиомодуля, по умолчанию 38400).</dd>
+<dt>Тип соединения</dt><dd><i>bluetooth</i> или <i>usb</i> (кабель OTG, например с наземным модулем 3DR или LoRa).</dd>
+<dt>Библиотека графиков</dt><dd>Библиотека графиков: MPAndroidChart или AFreeChart (используется только на Android 7 и ниже).</dd>
+<dt>Полная поддержка USB</dt><dd>Разрешает настройку, состояние, полёты и сброс по USB. Снимите отметку, если USB используется только для телеметрии через радиомодуль.</dd>
+<dt>Allow manual Recording</dt><dd>Предназначено для плат с ручной записью; с текущей прошивкой подвеса не действует.</dd>
+</dl>
 
-<h2>Связь и тип подключения</h2>
-<div class="setting-item">
-    <p><strong>Интерфейс по умолчанию:</strong> Выберите основной канал связи: беспроводной Bluetooth (RFCOMM) или проводное подключение через USB-OTG.</p>
-</div>
-<div class="setting-item">
-    <p><strong>Скорость передачи (Baud Rate):</strong> Установите скорость порта для наземного канала (обычно <code>38400</code> или <code>57600</code> бод в зависимости от используемого радиомодуля).</p>
-</div>
-<div class="setting-item">
-    <p><strong>Модули телеметрии:</strong> Настройка радиомодемов повышенной дальности, таких как 3DR Radio, LoRa E32 или LoRa E220.</p>
-</div>
+<h2>Вкладка 2 – Настройки телеметрии</h2>
+<dl>
+<dt>Флажки событий</dt><dd>Выберите, что голос сообщает во время телеметрии: <i>Отрыв</i>, <i>По высоте</i> (высота каждые 5 с), <i>Высота апогея</i>, <i>Посадка</i>. События <i>Раскрытие тормозного парашюта</i>, <i>Выгорание топлива</i> и <i>Предупреждение</i> текущая прошивка подвеса не передаёт.</dd>
+<dt>Голос телеметрии</dt><dd>Голос синтезатора речи из доступных для языка приложения.</dd>
+<dt>Тест голоса</dt><dd>Произносит тестовую фразу выбранным голосом.</dd>
+</dl>
 
-<h2>Единицы измерения и интерфейс</h2>
-<div class="setting-item">
-    <p><strong>Система единиц:</strong> Переключение между метрической системой (метры, м/с, °C) и британской (футы, фут/с, °F) для графиков и приборных шкал.</p>
-</div>
-<div class="setting-item">
-    <p><strong>Тема и оформление:</strong> Настройка цветовой палитры, ночной режим или режим повышенной контрастности для работы на ярком солнце, а также сглаживание кривых на графиках.</p>
-</div>
-
-<h2>Голосовая телеметрия и звуковые оповещения</h2>
-<div class="setting-item">
-    <p><strong>Голосовые подсказки (TTS):</strong> Включение/выключение голосового оповещения о текущей высоте, прохождении апогея и низком заряде батареи.</p>
-</div>
-<div class="setting-item">
-    <p><strong>Частота оповещений:</strong> Выбор интервала голосового информирования (например, каждые 50 м подъема или раз в секунду).</p>
+<div class="nav">
+<b>Разделы справки</b>
+<ul>
+    <li><a href="help_ru.html">Motor Gimbal Console – Справка</a></li>
+    <li><a href="help_gimbal_config_ru.html">Настройка подвеса</a></li>
+    <li><a href="help_gimbal_status_ru.html">Состояние подвеса</a></li>
+    <li><a href="help_telemetry_ru.html">Телеметрия</a></li>
+    <li><a href="help_flight_ru.html">Полёты</a></li>
+    <li><a href="help_reset_ru.html">Сброс</a></li>
+    <li><a href="help_bluetooth_ru.html">Выбор модуля Bluetooth</a></li>
+    <li><a href="help_configBT_ru.html">Настройка модуля Bluetooth</a></li>
+    <li><a href="help_config3DR_ru.html">Настройка модуля 3DR</a></li>
+    <li><a href="help_configLora_ru.html">Настройка модулей LoRa (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_ru.html">Прошивка платы</a></li>
+    <li><a href="help_test_connection_ru.html">Проверка связи</a></li>
+</ul>
 </div>
 
 </body>

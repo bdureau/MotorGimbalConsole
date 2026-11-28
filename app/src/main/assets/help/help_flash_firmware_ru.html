@@ -1,89 +1,80 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прошивка платы</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
         h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
-        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
-        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
-        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .step-item { margin-bottom: 12px; }
-        .step-item strong { color: #0277BD; }
-        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
-<h1>Руководство по прошивке микропрограммы</h1>
+<h1>Прошивка платы</h1>
 
-<p>Это руководство описывает процесс обновления и аварийного восстановления микропрограммы контроллеров подвеса Gimbal и высотомеров на базе STM32 с помощью Android-устройства.</p>
-
-<div class="info-box">
-    <strong>Совместимость:</strong> Версия прошивки полетного контроллера должна соответствовать протоколу обмена данными консоли для корректной настройки и передачи телеметрии.
-</div>
-
+<p>Этот экран записывает прошивку в плату подвеса (STM32) с телефона, чтобы плата была совместима с этой версией приложения. Он доступен, только когда приложение не подключено.</p>
 <h2>Необходимое оборудование</h2>
 <ul>
-    <li>Кабель-переходник USB-TTL.<br/>
-        <img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="Кабель TTL"/>
-    </li>
-    <li>Переходник USB-OTG под разъем вашего устройства (USB-C или Micro-USB).<br/>
-        <img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="Адаптер USB"/>
-    </li>
-    <li>Соединительные провода JST для линий RX/TX/GND.</li>
+<li>Кабель USB-TTL<br><img src="images/ttl_cable-small.jpg" alt="Кабель TTL"></li>
+<li>Переходник OTG для телефона<br><img src="images/usb_adpter-small.jpg" alt="Переходник OTG"></li>
+<li>Кабель для RX / TX / GND.</li>
 </ul>
-
-<h2>Поддерживаемые аппаратные версии</h2>
-<p>Перед началом прошивки точно определите модификацию вашей платы:</p>
-
-<p><strong>Контроллер Gimbal (датчик MPU6050 6-DOF)</strong></p>
-<p><img src="file:///android_asset/help/images/altiGimbal-small.jpg" alt="Плата Gimbal MPU6050"/></p>
-
-<p><strong>Контроллер Gimbal (датчик ориентации BNO055)</strong></p>
-<p><img src="file:///android_asset/help/images/altiGimbal-bno055-small.jpg" alt="Плата Gimbal BNO055"/></p>
-
-<div class="warning-box">
-    <div class="warning-title">&#9888; ВНИМАНИЕ</div>
-    <div>Запись неподходящей версии прошивки приведет к неработоспособности устройства или сбоям в работе сенсоров. Категорически запрещается отключать кабель в процессе записи.</div>
-</div>
-
-<h2>Стандартная прошивка и прошивка восстановления</h2>
-<ul>
-    <li><strong>Стандартная прошивка:</strong> Применяется для регулярных обновлений и установки новых функций.</li>
-    <li><strong>Прошивка восстановления (Recovery):</strong> Используется при повреждении настроек EEPROM, когда плата зависает или не выходит на связь. После очистки памяти прошивкой восстановления необходимо сразу заново записать стандартную версию.</li>
-</ul>
-
-<h2>Процесс прошивки плат STM32</h2>
+<h2>Экран</h2>
+<dl>
+<dt>Прошивка</dt><dd>Выберите свою плату: <i>Gimbal</i> (MPU6050), <i>Gimbal_bno055</i>, <i>Gimbal_BMP280</i> или <i>Gimbal_bno055_BMP280</i>. Отображается фотография платы.</dd>
+<dt>Скорость прошивки (бод)</dt><dd>Скорость записи прошивки (по умолчанию 115200; если прошивка не удаётся, попробуйте меньшую скорость).</dd>
+<dt>Прошивка памяти</dt><dd>Записывает выбранную прошивку.</dd>
+<dt>Сведения о прошивке</dt><dd>Показывает файлы прошивок, входящие в приложение.</dd>
+<dt>Узнать версию прошивки</dt><dd>Считывает прошивку, находящуюся в плате, и выбирает соответствующую плату.</dd>
+<dt>Восстановитьпрошивку</dt><dd>Записывает восстановительную прошивку, которая стирает повреждённую конфигурацию. Затем снова запишите обычную прошивку.</dd>
+</dl>
+<p><b>Gimbal (MPU6050)</b><br><img src="images/altiGimbal-small.jpg" alt="Gimbal MPU6050"></p>
+<p><b>Gimbal (BNO055)</b><br><img src="images/altiGimbal-bno055-small.jpg" alt="Gimbal BNO055"></p>
+<h2>Порядок действий</h2>
 <ol>
-    <li class="step-item">
-        <strong>Подключение:</strong> Подключите кабель USB-TTL к плате и подсоедините OTG-адаптер к Android-устройству.
-    </li>
-    <li class="step-item">
-        <strong>Выбор файла:</strong> Выберите файл прошивки под вашу плату или используйте функцию автоопределения.
-    </li>
-    <li class="step-item">
-        <strong>Режим загрузчика (Bootloader):</strong> Переставьте перемычку (джампер) <strong>BOOT0</strong> вправо (режим программирования).<br/>
-        <img src="file:///android_asset/help/images/stm32-prog2-small.jpg" alt="BOOT0 вправо"/>
-    </li>
-    <li class="step-item">
-        <strong>Аппаратный сброс:</strong> Нажмите и отпустите кнопку <strong>Reset</strong> на полетной плате.
-    </li>
-    <li class="step-item">
-        <strong>Запись прошивки:</strong> Нажмите кнопку <strong>[Flash Firmware]</strong>. Дождитесь завершения процесса на 100%.
-    </li>
-    <li class="step-item">
-        <strong>Штатный режим:</strong> Переставьте джампер <strong>BOOT0</strong> обратно влево (рабочий режим).<br/>
-        <img src="file:///android_asset/help/images/stm32-prog1-small.jpg" alt="BOOT0 влево"/>
-    </li>
-    <li class="step-item">
-        <strong>Запуск:</strong> Еще раз нажмите кнопку <strong>Reset</strong> для запуска новой прошивки.
-    </li>
+<li>Подключите кабель USB-TTL к плате, а переходник OTG — к телефону.</li>
+<li>Выберите прошивку для своей платы.</li>
+<li>Переставьте перемычку <b>BOOT0</b> вправо (положение программирования).<br><img src="images/stm32-prog2-small.jpg" alt="BOOT0 вправо"></li>
+<li>Нажмите кнопку <b>Reset</b> на плате.</li>
+<li>Нажмите <span class="btn">Прошивка памяти</span> и дождитесь окончания (<i>Загрузка: Успешно</i>).</li>
+<li>Верните перемычку <b>BOOT0</b> влево (обычное положение).<br><img src="images/stm32-prog1-small.jpg" alt="BOOT0 влево"></li>
+<li>Снова нажмите <b>Reset</b>: плата запустится с новой прошивкой.</li>
 </ol>
+<div class="warn"><b class="t">&#9888; Внимание</b>Выбирайте прошивку, соответствующую вашей плате, и никогда не отключайте кабель во время прошивки.</div>
+
+<div class="nav">
+<b>Разделы справки</b>
+<ul>
+    <li><a href="help_ru.html">Motor Gimbal Console – Справка</a></li>
+    <li><a href="help_gimbal_config_ru.html">Настройка подвеса</a></li>
+    <li><a href="help_gimbal_status_ru.html">Состояние подвеса</a></li>
+    <li><a href="help_telemetry_ru.html">Телеметрия</a></li>
+    <li><a href="help_flight_ru.html">Полёты</a></li>
+    <li><a href="help_reset_ru.html">Сброс</a></li>
+    <li><a href="help_app_config_ru.html">Настройки приложения</a></li>
+    <li><a href="help_bluetooth_ru.html">Выбор модуля Bluetooth</a></li>
+    <li><a href="help_configBT_ru.html">Настройка модуля Bluetooth</a></li>
+    <li><a href="help_config3DR_ru.html">Настройка модуля 3DR</a></li>
+    <li><a href="help_configLora_ru.html">Настройка модулей LoRa (E220 / E32)</a></li>
+    <li><a href="help_test_connection_ru.html">Проверка связи</a></li>
+</ul>
+</div>
 
 </body>
 </html>

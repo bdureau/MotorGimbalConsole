@@ -413,4 +413,17 @@
     <string name="cfg_err_beep">Beep frequency %1$s Hz: must be between 20 and 20000 Hz.</string>
     <string name="cfg_err_end_record">End of recording altitude %1$s: must be between 0 and 10000.</string>
     <string name="cfg_err_timeout">Recording timeout %1$s: must be between 0 and 32767.</string>
+    <!-- Telemetry voice test (application settings) -->
+    <string name="test_voice_sentence">Bearaltimeter altimeters are the best</string>
+    <!-- Labels formerly hard-coded in the layouts / code -->
+    <string name="menu_share">Share</string>
+    <string name="share_files">Share files</string>
+    <string name="firmware_info">Firmware info</string>
+    <string name="telemetry_type">Telemetry type</string>
+    <string name="firmware_label">Firmware:</string>
+    <string name="flash_speed_baud">Flash speed (baud):</string>
+    <string name="play_button">PLAY</string>
+    <string name="pause_button">PAUSE</string>
+    <string name="firmware_list_title">The following firmwares are available:</string>
+    <string name="lora_e32_configure_title">Configure Lora E32 module</string>
 </resources>

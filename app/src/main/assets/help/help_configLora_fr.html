@@ -1,88 +1,82 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuration des modules LoRa (E220 / E32)</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
         h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
-        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
-        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
-        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .step-item { margin-bottom: 12px; }
-        .step-item strong { color: #0277BD; }
-        img { vertical-align: middle; margin: 6px 0; max-width: 100%; height: auto; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
-<h1>Configuration d'un module eByte LoRa E220</h1>
+<h1>Configuration des modules LoRa (E220 / E32)</h1>
 
-<p>Pour effectuer de la télémétrie longue portée hors de portée du Bluetooth, remplacez votre adaptateur Bluetooth par une paire d'émetteurs-récepteurs eByte LoRa E220.</p>
-
-<h3>Modules testés et compatibles</h3>
+<p>Les modules LoRa eByte offrent une liaison longue portée pour la télémétrie. Les menus <span class="btn">Config Lora E220…</span> et <span class="btn">Config Lora E32…</span> configurent respectivement les séries E220 et E32. Les modules fonctionnent par paire et doivent avoir les mêmes réglages radio.</p>
+<h3>Modules testés</h3>
 <ul>
-    <li>E220-400T30D / E220-400T30S</li>
-    <li>E220-900T30D / E220-900T30S</li>
-    <li>E220-400T22D / E220-900T22S</li>
+<li>E220-400T30D / E220-400T30S, E220-900T30D / E220-900T30S, E220-400T22D / E220-900T22S</li>
+<li>Modules E32 (433 / 868 / 915 MHz)</li>
 </ul>
-<p>
-    <img src="file:///android_asset/help/images/E220-900T22S.jpg" alt="Module LoRa E220 SMD"/>
-    <img src="file:///android_asset/help/images/E220-900T30D.jpg" alt="Module LoRa E220 DIP"/>
-</p>
-
-<div class="info-box">
-    <strong>Alimentation électrique :</strong> Assurez-vous que le port USB-OTG de votre appareil Android fournit un courant suffisant. Les modules puissants de 30&nbsp;dBm (1&nbsp;Watt) consomment un courant important et nécessitent une batterie externe ou un hub USB alimenté pour éviter toute coupure.
-</div>
-
-<h2>Matériel requis pour la programmation</h2>
+<p><img src="images/E220-900T22S.jpg" alt="Module E220"> <img src="images/E220-900T30D.jpg" alt="Module E220"></p>
+<h2>Matériel nécessaire</h2>
 <ul>
-    <li>Un câble adaptateur USB vers série TTL.<br/>
-        <img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="Câble TTL"/>
-    </li>
-    <li>Un adaptateur USB-OTG adapté à votre appareil (USB-C ou Micro-USB).<br/>
-        <img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="Adaptateur USB"/>
-    </li>
-    <li>Un adaptateur JST et des câbles de raccordement JST.</li>
+<li>Un câble USB-TTL<br><img src="images/ttl_cable-small.jpg" alt="Câble TTL"></li>
+<li>Un adaptateur OTG pour le téléphone<br><img src="images/usb_adpter-small.jpg" alt="Adaptateur OTG"></li>
+<li>Un adaptateur et un câble JST.</li>
 </ul>
-
-<div class="warning-box">
-    <div class="warning-title">&#9888; CRITIQUE : CAVALIERS DE MODE (M0 / M1)</div>
-    <div>Pour basculer le module en mode configuration, <strong>installez les 2 cavaliers</strong> (M0 et M1 à l'état haut). Une fois la programmation terminée, <strong>vous devez impérativement retirer les 2 cavaliers</strong> pour repasser en mode de transmission radio standard.</div>
-</div>
-
-<h2>Harmonisation de la vitesse (Baud Rate)</h2>
-<p>La lecture des commandes de configuration s'effectue à <code>9600</code> bauds, mais les modules sont souvent paramétrés en usine à <code>57600</code> bauds. L'ordinateur de vol du gimbal fonctionne par défaut à <code>38400</code> bauds. Vous devez configurer la vitesse UART de fonctionnement à <code>38400</code> bauds.</p>
-
-<div class="warning-box">
-    <div class="warning-title">&#9888; AVERTISSEMENT</div>
-    <div>Ne débranchez jamais le module pendant la lecture ou l'écriture des paramètres.</div>
-</div>
-
-<h2>Procédure de configuration</h2>
+<div class="warn"><b class="t">&#9888; Cavaliers M0 / M1</b>Pour configurer le module, mettez <b>les deux cavaliers</b> (M0 et M1 à l'état haut). Après l'enregistrement, <b>retirez les deux cavaliers</b> pour revenir au mode de transmission normal.</div>
+<h2>Procédure</h2>
 <ol>
-    <li class="step-item">
-        <strong>Préparation :</strong> Placez les 2 cavaliers sur le module. Raccordez-le à votre appareil Android via le câble USB-TTL et l'adaptateur OTG.
-    </li>
-    <li class="step-item">
-        <strong>Lecture de la configuration :</strong> Touchez <strong>[Charger cfg]</strong>. L'application se connecte à <code>9600</code> bauds et charge les paramètres du module.
-    </li>
-    <li class="step-item">
-        <strong>Modification des paramètres :</strong> Réglez la vitesse sur <code>38400</code> bauds. Assurez-vous que le canal de fréquence, la vitesse radio (Air Data Rate) et la clé de chiffrement soient strictement identiques sur les deux modules.
-    </li>
-    <li class="step-item">
-        <strong>Sauvegarde :</strong> Touchez <strong>[Sauver cfg]</strong> pour enregistrer. En cas d'erreur, l'écriture est immédiatement annulée.
-    </li>
-    <li class="step-item">
-        <strong>Sortie du mode configuration :</strong> Débranchez le module et <strong>enlevez les 2 cavaliers</strong> avant de l'installer sur la fusée ou la station sol.
-    </li>
+<li>Déconnectez l'application de la carte et ouvrez le menu correspondant à votre module.</li>
+<li>Mettez les deux cavaliers et branchez le module au téléphone.</li>
+<li>Touchez <span class="btn">Charger cfg</span> : l'application se connecte au module (9600 bauds en mode configuration) et affiche ses réglages.</li>
+<li>Réglez les valeurs puis touchez <span class="btn">Sauver Cfg</span>. En cas d'erreur, l'enregistrement s'arrête.</li>
+<li>Débranchez le module, retirez les cavaliers et recommencez avec le second module.</li>
 </ol>
+<h2>Réglages</h2>
+<dl>
+<dt>Adresse</dt><dd>Adresse du module, de 0 à 65535.</dd>
+<dt>Canal</dt><dd>Canal radio, de 0 à 83 ; identique sur les deux modules.</dd>
+<dt>Baud, Parité</dt><dd>Vitesse série (38400 pour correspondre à la carte) et parité.</dd>
+<dt>Débit radio</dt><dd>Débit radio. Plus bas = plus de portée.</dd>
+<dt>Puissance</dt><dd>Puissance d'émission.</dd>
+<dt>Taille de paquet, RSSI du canal, RSSI du paquet, Mode de transmission, LBT, Cycle WOR, Clé</dt><dd>Réglages avancés (certains n'existent que sur l'E220). La clé de chiffrement doit être identique sur les deux modules.</dd>
+</dl>
+<div class="info">Les modules 30 dBm (1 W) consomment beaucoup : utilisez un hub USB alimenté ou une batterie externe pour le module sol.</div>
 
-<div class="info-box">
-    <strong>Fonctionnement en paire :</strong> Les modules LoRa s'utilisent obligatoirement par deux (émetteur et récepteur). Répétez ces étapes pour chacun des deux modules. Remarque : les modules LoRa ne sont actuellement pas compatibles avec les cartes ESP32.
+<div class="nav">
+<b>Rubriques d'aide</b>
+<ul>
+    <li><a href="help_fr.html">Motor Gimbal Console – Aide</a></li>
+    <li><a href="help_gimbal_config_fr.html">Configuration du gimbal</a></li>
+    <li><a href="help_gimbal_status_fr.html">Statut du gimbal</a></li>
+    <li><a href="help_telemetry_fr.html">Télémétrie</a></li>
+    <li><a href="help_flight_fr.html">Vols</a></li>
+    <li><a href="help_reset_fr.html">Réinitialisation</a></li>
+    <li><a href="help_app_config_fr.html">Paramètres de l'application</a></li>
+    <li><a href="help_bluetooth_fr.html">Choix du module Bluetooth</a></li>
+    <li><a href="help_configBT_fr.html">Configuration du module Bluetooth</a></li>
+    <li><a href="help_config3DR_fr.html">Configuration du module 3DR</a></li>
+    <li><a href="help_flash_firmware_fr.html">Flasher le firmware</a></li>
+    <li><a href="help_test_connection_fr.html">Tester la connexion</a></li>
+</ul>
 </div>
 
 </body>

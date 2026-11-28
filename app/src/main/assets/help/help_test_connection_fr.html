@@ -1,51 +1,65 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tester la connexion</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
-        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .warning-box { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
-        .warning-title { color: #D32F2F; font-weight: bold; margin-bottom: 4px; }
-        .metric-item { margin-bottom: 12px; }
-        .metric-item strong { color: #0277BD; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
-<h1>Test de fiabilité de la connexion</h1>
+<h1>Tester la connexion</h1>
 
-<p>Cet écran permet de diagnostiquer la qualité de la liaison et l'intégrité des échanges entre votre console Android et l'ordinateur de vol de la fusée, en particulier lors de l'utilisation de modules radio 3DR ou LoRa longue portée.</p>
-
-<div class="info-box">
-    <strong>Conseil d'utilisation :</strong> Réalisez ce test au pas de tir avant le décollage afin de valider la stabilité du signal et la marge de liaison radio à distance.
-</div>
-
-<h2>Indicateurs mesurés</h2>
-<div class="metric-item">
-    <p><strong>Paquets émis / reçus :</strong> Nombre total de trames de test échangées sur la liaison active.</p>
-</div>
-<div class="metric-item">
-    <p><strong>Paquets perdus :</strong> Nombre de paquets non acquittés ou corrompus en raison de perturbations radio, d'un mauvais alignement d'antenne ou d'une portée limite.</p>
-</div>
-<div class="metric-item">
-    <p><strong>Taux de perte (%) :</strong> Pourcentage de paquets perdus par rapport au total transmis. Un taux inférieur à 2% est recommandé pour un flux télémétrique fluide.</p>
-</div>
-
-<h2>Interprétation des résultats</h2>
+<p>Cet outil vérifie la qualité de la liaison entre le téléphone et la carte, particulièrement utile avec les modules radio 3DR ou LoRa. Ouvrez-le avec le menu <span class="btn">Test connexion</span> une fois connecté, puis touchez <span class="btn">Démarrer</span> ; touchez <span class="btn">Arreter</span> pour terminer le test.</p>
+<h2>Valeurs affichées</h2>
+<dl>
+<dt>Nbre de paquets envoyés</dt><dd>Nombre de requêtes de test envoyées à la carte.</dd>
+<dt>Nbre de paquets reçus</dt><dd>Nombre de réponses reçues.</dd>
+<dt>Nbre reçus ok / Nbre de paquets en erreur</dt><dd>Réponses reçues intactes ou abîmées (somme de contrôle fausse).</dd>
+<dt>Pourcentage d'erreurs</dt><dd>Proportion de paquets perdus ou abîmés.</dd>
+</dl>
+<h2>Lecture du résultat</h2>
 <ul>
-    <li><strong>Taux &lt; 2% :</strong> Excellente liaison, la télémétrie en direct et les annonces vocales fonctionneront de manière optimale.</li>
-    <li><strong>Taux entre 2% et 10% :</strong> Liaison acceptable mais de légers ralentissements peuvent survenir sur les graphiques en direct.</li>
-    <li><strong>Taux &gt; 10% :</strong> Liaison dégradée. Vérifiez l'orientation des antennes, l'état des câbles ou augmentez la puissance d'émission avant le vol.</li>
+<li><b>Moins de 2 % :</b> excellente liaison.</li>
+<li><b>De 2 à 10 % :</b> acceptable, l'affichage peut parfois prendre du retard.</li>
+<li><b>Plus de 10 % :</b> mauvaise liaison : vérifiez les antennes, les connecteurs, la distance ou la puissance d'émission.</li>
 </ul>
+<div class="tip">Faites le test sur le pas de tir, à la distance réelle, avant le vol.</div>
 
-<div class="warning-box">
-    <div class="warning-title">&#9888; RECOMMANDATION AVANT VOL</div>
-    <div>N'effectuez pas de tir si le taux de perte reste élevé sur la rampe. Une perte importante signale généralement un défaut de polarisation d'antenne, une interférence radio locale ou une alimentation insuffisante de l'émetteur.</div>
+<div class="nav">
+<b>Rubriques d'aide</b>
+<ul>
+    <li><a href="help_fr.html">Motor Gimbal Console – Aide</a></li>
+    <li><a href="help_gimbal_config_fr.html">Configuration du gimbal</a></li>
+    <li><a href="help_gimbal_status_fr.html">Statut du gimbal</a></li>
+    <li><a href="help_telemetry_fr.html">Télémétrie</a></li>
+    <li><a href="help_flight_fr.html">Vols</a></li>
+    <li><a href="help_reset_fr.html">Réinitialisation</a></li>
+    <li><a href="help_app_config_fr.html">Paramètres de l'application</a></li>
+    <li><a href="help_bluetooth_fr.html">Choix du module Bluetooth</a></li>
+    <li><a href="help_configBT_fr.html">Configuration du module Bluetooth</a></li>
+    <li><a href="help_config3DR_fr.html">Configuration du module 3DR</a></li>
+    <li><a href="help_configLora_fr.html">Configuration des modules LoRa (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_fr.html">Flasher le firmware</a></li>
+</ul>
 </div>
 
 </body>

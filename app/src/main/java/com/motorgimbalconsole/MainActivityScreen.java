@@ -6,7 +6,6 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.content.SharedPreferences;
 import android.hardware.usb.UsbDevice;
 import android.hardware.usb.UsbManager;
 import android.os.Build;
@@ -104,12 +103,14 @@ public class MainActivityScreen extends AppCompatActivity {
     private boolean receiverRegistered = false;
     @Override
     protected void attachBaseContext(Context base) {
-        // Read language configuration directly from SharedPreferences to ensure
-        // context localization is configured before Activity inflation
-        SharedPreferences prefs = base.getSharedPreferences("GimbalConsoleCfg", MODE_PRIVATE);
-        int lang = prefs.getInt("AppLanguage", 0);
-        super.attachBaseContext(ConsoleApplication.updateBaseContextLocale(base, lang));
+        // Display this screen in the language selected in the application settings
+        appliedLanguage = ConsoleApplication.readLanguageSetting(base);
+        super.attachBaseContext(ConsoleApplication.localizedContext(base));
     }
+
+    // Language this screen was built with: when the user selects another language in the
+    // application settings, the screen is re-created on return (see onResume)
+    private int appliedLanguage = ConsoleApplication.LANGUAGE_PHONE;
     /** Receives the USB permission result and the USB attach / detach events. */
     private final BroadcastReceiver broadcastReceiver = new BroadcastReceiver() {
         @Override
@@ -292,7 +293,7 @@ public class MainActivityScreen extends AppCompatActivity {
                     address = myBT.getAddress();
                     if (address != null) {
                         new AlertDialog.Builder(MainActivityScreen.this)
-                                .setMessage(getString(R.string.do_you_want_to_connect_to_module) + myBT.getModuleName() + "?")
+                                .setMessage(getString(R.string.do_you_want_to_connect_to_module) + " " + myBT.getModuleName() + "?")
                                 .setTitle("")
                                 .setCancelable(false)
                                 .setPositiveButton(getResources().getString(R.string.Yes), (dialog, id) -> {
@@ -337,7 +338,7 @@ public class MainActivityScreen extends AppCompatActivity {
                     address = myBT.getAddress();
                     if (address != null) {
                         AlertDialog.Builder builder = new AlertDialog.Builder(MainActivityScreen.this);
-                        builder.setMessage(getString(R.string.do_you_want_to_connect_to_module) + myBT.getModuleName() + " ?")
+                        builder.setMessage(getString(R.string.do_you_want_to_connect_to_module) + " " + myBT.getModuleName() + "?")
                                 .setTitle("")
                                 .setCancelable(false)
                                 .setPositiveButton(getResources().getString(R.string.Yes), (dialog, id) -> {
@@ -389,6 +390,12 @@ public class MainActivityScreen extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        // The language has been changed in the application settings: rebuild the screen so
+        // that it uses the new language (the connection is kept by ConsoleApplication)
+        if (!busy && ConsoleApplication.readLanguageSetting(this) != appliedLanguage) {
+            recreate();
+            return;
+        }
         // When coming back from another screen (BT search, telemetry...), resync the display
         if (!busy) refreshUI();
     }
@@ -818,4 +825,4 @@ public class MainActivityScreen extends AppCompatActivity {
             return false;
         }
     }
-}
+}

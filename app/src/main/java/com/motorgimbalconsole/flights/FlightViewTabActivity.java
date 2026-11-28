@@ -2,16 +2,10 @@ package com.motorgimbalconsole.flights;
 
 import android.Manifest;
 import android.app.AlertDialog;
-import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
-import android.graphics.Bitmap;
-import android.graphics.Color;
-import android.graphics.Typeface;
-import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 
@@ -29,16 +23,13 @@ import com.motorgimbalconsole.help.HelpActivity;
 
 
 import androidx.annotation.Nullable;
-import androidx.core.content.FileProvider;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 import androidx.appcompat.app.AppCompatActivity;
 
-import android.os.Environment;
 import android.text.Html;
-import android.text.format.DateFormat;
 import android.util.Log;
 
 import android.view.Menu;
@@ -47,17 +38,11 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import org.afree.data.xy.XYSeriesCollection;
-import org.afree.graphics.geom.Font;
 
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Date;
 import java.util.List;
 
 //import static java.lang.Math.abs;
@@ -104,11 +89,8 @@ public class FlightViewTabActivity extends AppCompatActivity {
 
     @Override
     protected void attachBaseContext(Context base) {
-        // Read language configuration directly from SharedPreferences to ensure
-        // context localization is configured before Activity inflation
-        SharedPreferences prefs = base.getSharedPreferences("GimbalConsoleCfg", MODE_PRIVATE);
-        int lang = prefs.getInt("AppLanguage", 0);
-        super.attachBaseContext(ConsoleApplication.updateBaseContextLocale(base, lang));
+        // Display this screen in the language selected in the application settings
+        super.attachBaseContext(ConsoleApplication.localizedContext(base));
     }
 
     @Override
@@ -503,4 +485,4 @@ public class FlightViewTabActivity extends AppCompatActivity {
         }
         return super.onOptionsItemSelected(item);
     }
-}
+}

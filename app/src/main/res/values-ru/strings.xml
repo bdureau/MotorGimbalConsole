@@ -412,4 +412,17 @@
     <string name="cfg_err_beep">Частота сигнала %1$s Гц: должна быть от 20 до 20000 Гц.</string>
     <string name="cfg_err_end_record">Высота окончания записи %1$s: должна быть от 0 до 10000.</string>
     <string name="cfg_err_timeout">Максимальная длительность записи %1$s: должна быть от 0 до 32767.</string>
+    <!-- Telemetry voice test (application settings) -->
+    <string name="test_voice_sentence">Альтиметры Bearaltimeter — лучшие</string>
+    <!-- Labels formerly hard-coded in the layouts / code -->
+    <string name="menu_share">Поделиться</string>
+    <string name="share_files">Поделиться файлами</string>
+    <string name="firmware_info">Сведения о прошивке</string>
+    <string name="telemetry_type">Тип телеметрии</string>
+    <string name="firmware_label">Прошивка:</string>
+    <string name="flash_speed_baud">Скорость прошивки (бод):</string>
+    <string name="play_button">ВОСПР.</string>
+    <string name="pause_button">ПАУЗА</string>
+    <string name="firmware_list_title">Доступны следующие прошивки:</string>
+    <string name="lora_e32_configure_title">Настройка модуля Lora E32</string>
 </resources>

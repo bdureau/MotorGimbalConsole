@@ -2,6 +2,7 @@ package com.motorgimbalconsole.config;
 
 import android.content.Context;
 
+import com.motorgimbalconsole.ConsoleApplication;
 import com.motorgimbalconsole.R;
 
 /**
@@ -10,7 +11,7 @@ import com.motorgimbalconsole.R;
  **/
 public class AppConfigData {
     private Context context;
-    private String[] itemsLanguages = null;//= new String[]{ "English", "French", "Phone language"};
+    private String[] itemsLanguages = null;
     private String[] itemsColor = null; /*= new String[]{"BLACK",
             "WHITE",
             "MAGENTA",
@@ -46,12 +47,11 @@ public class AppConfigData {
     public AppConfigData(Context current)
     {
         context = current;
-        itemsLanguages = new String[]{
-                context.getResources().getString(R.string.phone_language),//"Phone language"
-                context.getResources().getString(R.string.phone_english)// "English",
-
-
-        };
+        // "Phone language" followed by every translated language, each written in its own
+        // language. The position in the list is the value saved in the "AppLanguage" setting.
+        itemsLanguages = ConsoleApplication.LANGUAGE_NAMES.clone();
+        itemsLanguages[ConsoleApplication.LANGUAGE_PHONE] =
+                context.getResources().getString(R.string.phone_language);
         itemsUnits = new String[]{
                 context.getResources().getString(R.string.config_unit_meters),//"Meters",
                 context.getResources().getString(R.string.config_unit_feet)  //"Feet"

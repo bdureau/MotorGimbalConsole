@@ -1,5 +1,6 @@
 package com.motorgimbalconsole.config.ModulesConfig;
 
+import android.content.Context;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.app.AlertDialog;
@@ -59,6 +60,12 @@ public class Config3DR extends AppCompatActivity {
 
     private AlertDialog.Builder builder = null;
     private AlertDialog alert;
+
+    @Override
+    protected void attachBaseContext(Context base) {
+        // Display this screen in the language selected in the application settings
+        super.attachBaseContext(ConsoleApplication.localizedContext(base));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

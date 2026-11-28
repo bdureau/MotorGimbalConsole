@@ -1,34 +1,72 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vols</title>
     <style>
         body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
         h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
         h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
-        .info-box { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
-        .screen-item { margin-bottom: 12px; }
-        .screen-item strong { color: #0277BD; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
         ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
     </style>
 </head>
 <body>
 
-<h1>Aide pour l'écran de vol</h1>
+<h1>Vols</h1>
 
-<p>La section consacrée au vol est divisée en 2 écrans complémentaires :</p>
+<h2>Liste des vols</h2>
+<p>À l'ouverture de <span class="btn">Vols</span>, l'application télécharge les vols enregistrés dans la carte (une fenêtre indique le vol en cours de lecture ; <i>Annuler</i> arrête le téléchargement). Touchez un vol de la liste pour l'ouvrir. Si aucun vol n'a été enregistré, un message vous le signale.</p>
 
-<div class="screen-item">
-    <p><strong>Écran graphique (Courbes) :</strong> Affiche le tracé de l'ensemble des courbes de vol (altitude, vitesse, accélération). Vous pouvez sélectionner précisément quelles courbes afficher ou masquer.</p>
-</div>
+<h2>Visualisation d'un vol</h2>
+<p>La visualisation comporte trois onglets ; faites glisser vers la gauche ou la droite pour changer d'onglet.</p>
+<h3>Courbes</h3>
+<p>Trace les valeurs enregistrées en fonction du temps. Touchez <img class="ic" src="images/icon_curve.png" alt="curve"> (visible seulement sur cet onglet) pour choisir les courbes :</p>
+<ul>
+<li>altitude, température, pression,</li>
+<li>Gravity X / Y / Z, Euler X / Y / Z, Yaw, Pitch, Roll (orientation),</li>
+<li>outputX / outputY (commandes envoyées aux servos par le PID),</li>
+<li>accelX / accelY / accelZ, vitesse et accélération.</li>
+</ul>
+<p>Pincez pour zoomer sur le graphique. N'affichez que quelques courbes à la fois pour garder un graphique lisible.</p>
+<h3>Infos du vol</h3>
+<p>Résumé du vol : numéro du vol, nombre d'échantillons, altitude de l'apogée, durée du vol, durée de combustion, vitesse max, accélération max, temps jusqu'à l'apogée, altitude du principal, vitesse de descente max et vitesse d'atterrissage.</p>
+<dl>
+<dt>Exporter en CSV</dt><dd>Enregistre les données du vol dans des fichiers CSV dans le dossier <i>Download/MotorGimbalConsoleFlights</i> du téléphone, pour les ouvrir avec un tableur.</dd>
+<dt>Partager les fichiers</dt><dd>Crée une archive ZIP des fichiers du vol et ouvre la fenêtre de partage d'Android (e-mail, messagerie, cloud…).</dd>
+</dl>
+<h3>Rejouer le vol</h3>
+<p>Rejoue le vol en 3D : la fusée prend au fil du temps l'orientation enregistrée. Le bouton <span class="btn">LECTURE / PAUSE</span> lance ou met en pause la lecture.</p>
 
-<div class="screen-item">
-    <p><strong>Informations du vol :</strong> Présente une synthèse complète du vol (apogée, vitesse maximale, durée de poussée, taux de descente). Cet écran vous permet également d'exporter toutes les données brutes enregistrées au format CSV.</p>
-</div>
-
-<div class="info-box">
-    <strong>Astuce d'exportation :</strong> Le fichier CSV généré peut être facilement importé dans un tableur ou un logiciel d'analyse pour étudier en détail les performances du vol.
+<div class="nav">
+<b>Rubriques d'aide</b>
+<ul>
+    <li><a href="help_fr.html">Motor Gimbal Console – Aide</a></li>
+    <li><a href="help_gimbal_config_fr.html">Configuration du gimbal</a></li>
+    <li><a href="help_gimbal_status_fr.html">Statut du gimbal</a></li>
+    <li><a href="help_telemetry_fr.html">Télémétrie</a></li>
+    <li><a href="help_reset_fr.html">Réinitialisation</a></li>
+    <li><a href="help_app_config_fr.html">Paramètres de l'application</a></li>
+    <li><a href="help_bluetooth_fr.html">Choix du module Bluetooth</a></li>
+    <li><a href="help_configBT_fr.html">Configuration du module Bluetooth</a></li>
+    <li><a href="help_config3DR_fr.html">Configuration du module 3DR</a></li>
+    <li><a href="help_configLora_fr.html">Configuration des modules LoRa (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_fr.html">Flasher le firmware</a></li>
+    <li><a href="help_test_connection_fr.html">Tester la connexion</a></li>
+</ul>
 </div>
 
 </body>

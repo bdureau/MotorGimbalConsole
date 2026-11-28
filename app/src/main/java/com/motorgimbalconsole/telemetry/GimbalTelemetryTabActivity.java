@@ -4,7 +4,6 @@ import com.motorgimbalconsole.utils.NumberParser;
 import com.motorgimbalconsole.utils.PagerFragments;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -44,7 +43,6 @@ import com.motorgimbalconsole.telemetry.TelemetryStatusFragment.GimbalRocketView
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * GimbalTelemetryTabActivity.java
@@ -103,11 +101,8 @@ public class GimbalTelemetryTabActivity extends AppCompatActivity {
 
     @Override
     protected void attachBaseContext(Context base) {
-        // Read language configuration directly from SharedPreferences to ensure
-        // context localization is configured before Activity inflation
-        SharedPreferences prefs = base.getSharedPreferences("GimbalConsoleCfg", MODE_PRIVATE);
-        int lang = prefs.getInt("AppLanguage", 0);
-        super.attachBaseContext(ConsoleApplication.updateBaseContextLocale(base, lang));
+        // Display this screen in the language selected in the application settings
+        super.attachBaseContext(ConsoleApplication.localizedContext(base));
     }
     // Receives the parsed telemetry values from the reader thread (see
     // ConsoleApplication.dispatchTelemetry) and updates the tabs on the UI thread.
@@ -482,18 +477,10 @@ public class GimbalTelemetryTabActivity extends AppCompatActivity {
                 if (status == TextToSpeech.SUCCESS) {
                     int result = 0;
 
-                    if (Locale.getDefault().getLanguage().equals("en"))
-                        result = mTTS.setLanguage(Locale.ENGLISH);
-                    else if (Locale.getDefault().getLanguage().equals("fr"))
-                        result = mTTS.setLanguage(Locale.FRENCH);
-                    else if (Locale.getDefault().getLanguage().equals("nl"))
-                        result = mTTS.setLanguage(new Locale("nl_NL"));
-                    else if (Locale.getDefault().getLanguage().equals("it"))
-                        result = mTTS.setLanguage(getResources().getConfiguration().locale);
-                    else if (Locale.getDefault().getLanguage().equals("ru"))
-                        result = mTTS.setLanguage(getResources().getConfiguration().locale);
-                    else
-                        result = mTTS.setLanguage(Locale.ENGLISH);
+                    // Voice in the application language (forced in the settings or phone language),
+                    // English if that language is not translated
+                    result = mTTS.setLanguage(ConsoleApplication.resolveSpeechLocale(
+                            ConsoleApplication.readLanguageSetting(GimbalTelemetryTabActivity.this)));
 
                     // Select the voice chosen in the application settings (index among the
                     // voices of the current language)
@@ -501,7 +488,8 @@ public class GimbalTelemetryTabActivity extends AppCompatActivity {
                     try {
                         for (Voice tmpVoice : mTTS.getVoices()) {
 
-                            if (tmpVoice.getName().startsWith(Locale.getDefault().getLanguage())) {
+                            if (tmpVoice.getName().startsWith(ConsoleApplication.resolveSpeechLocale(
+                                    ConsoleApplication.readLanguageSetting(GimbalTelemetryTabActivity.this)).getLanguage())) {
                                 Log.d("Voice", tmpVoice.getName());
                                 if (myBT.getAppConf().getTelemetryVoice() == i) {
                                     mTTS.setVoice(tmpVoice);
@@ -682,7 +670,7 @@ public class GimbalTelemetryTabActivity extends AppCompatActivity {
         //open help screen
         if (id == R.id.action_help) {
             Intent i = new Intent(GimbalTelemetryTabActivity.this, HelpActivity.class);
-            i.putExtra("help_file", "help_telemetry_alti");
+            i.putExtra("help_file", "help_telemetry");
             startActivity(i);
             return true;
         }

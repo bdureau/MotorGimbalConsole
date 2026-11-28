@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bluetooth-Modul auswählen</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
+    </style>
+</head>
+<body>
+
+<h1>Bluetooth-Modul auswählen</h1>
+
+<p>Dieser Bildschirm listet die mit dem Telefon gekoppelten Bluetooth-Module auf. Tippen Sie auf das Modul Ihrer Rakete: Es wird gespeichert, und <span class="btn">Verbinden</span> auf dem Hauptbildschirm bietet die Verbindung damit an.</p>
+<h2>Vorgehen</h2>
+<ol>
+<li>Koppeln Sie das Modul zuerst unter <i>Einstellungen &gt; Bluetooth</i> des Telefons (PIN meist <code>1234</code> oder <code>0000</code>).</li>
+<li>Öffnen Sie diesen Bildschirm über das Menü <span class="btn">Bluetooth-Gerät</span> oder indem Sie mit <i>Nein</i> antworten, wenn die App die Verbindung mit dem letzten Modul anbietet.</li>
+<li>Tippen Sie auf Ihr Modul in der Liste.</li>
+</ol>
+<div class="warn"><b class="t">&#9888; Tipp</b>Benennen Sie jedes Modul um (z. B. <i>Rakete-Gimbal-1</i>, <i>Rakete-Gimbal-2</i>), damit Sie keine Befehle an die falsche Rakete senden.</div>
+<h2>Wenn die Liste leer ist oder die Verbindung fehlschlägt</h2>
+<ul>
+<li>Bluetooth muss eingeschaltet sein und die App muss Geräte in der Nähe verwenden dürfen (Bluetooth-Berechtigung).</li>
+<li>Prüfen Sie, dass die Platine mit Strom versorgt ist: Die LED des Moduls blinkt, solange es auf eine Verbindung wartet, und leuchtet dauerhaft, sobald es verbunden ist.</li>
+<li>Das Modul muss ein SPP-Bluetooth-Modul (seriell) sein, das auf dieselbe Baudrate wie die Platine eingestellt ist (Standard 38400).</li>
+</ul>
+
+<div class="nav">
+<b>Hilfethemen</b>
+<ul>
+    <li><a href="help_de.html">Motor Gimbal Console – Hilfe</a></li>
+    <li><a href="help_gimbal_config_de.html">Gimbal-Konfiguration</a></li>
+    <li><a href="help_gimbal_status_de.html">Gimbal-Status</a></li>
+    <li><a href="help_telemetry_de.html">Telemetrie</a></li>
+    <li><a href="help_flight_de.html">Flüge</a></li>
+    <li><a href="help_reset_de.html">Zurücksetzen</a></li>
+    <li><a href="help_app_config_de.html">Anwendungseinstellungen</a></li>
+    <li><a href="help_configBT_de.html">Konfiguration des Bluetooth-Moduls</a></li>
+    <li><a href="help_config3DR_de.html">Konfiguration des 3DR-Moduls</a></li>
+    <li><a href="help_configLora_de.html">Konfiguration der LoRa-Module (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_de.html">Firmware flashen</a></li>
+    <li><a href="help_test_connection_de.html">Verbindung testen</a></li>
+</ul>
+</div>
+
+</body>
+</html>

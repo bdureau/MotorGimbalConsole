@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test połączenia</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
+    </style>
+</head>
+<body>
+
+<h1>Test połączenia</h1>
+
+<p>To narzędzie sprawdza jakość łącza między telefonem a płytką, co jest szczególnie przydatne przy modułach radiowych 3DR lub LoRa. Otwórz je z menu <span class="btn">Test połączenia</span> po połączeniu i dotknij <span class="btn">Start</span>; dotknij <span class="btn">Stop</span>, aby zakończyć test.</p>
+<h2>Wyświetlane wartości</h2>
+<dl>
+<dt>Liczba wysłanych pakietów</dt><dd>Liczba żądań testowych wysłanych do płytki.</dd>
+<dt>Liczba odebranych pakietów</dt><dd>Liczba odebranych odpowiedzi.</dd>
+<dt>Liczba poprawnie odebranych / Liczba błędnych pakietów</dt><dd>Odpowiedzi odebrane bez błędów lub uszkodzone (błędna suma kontrolna).</dd>
+<dt>Procent błędów</dt><dd>Odsetek utraconych lub uszkodzonych pakietów.</dd>
+</dl>
+<h2>Interpretacja wyniku</h2>
+<ul>
+<li><b>Poniżej 2 %:</b> doskonałe łącze.</li>
+<li><b>Od 2 do 10 %:</b> akceptowalne, wyświetlanie może czasem się opóźniać.</li>
+<li><b>Powyżej 10 %:</b> słabe łącze: sprawdź anteny, złącza, odległość lub moc nadawania.</li>
+</ul>
+<div class="tip">Wykonaj test na stanowisku startowym, z rzeczywistej odległości, przed lotem.</div>
+
+<div class="nav">
+<b>Tematy pomocy</b>
+<ul>
+    <li><a href="help_pl.html">Motor Gimbal Console – Pomoc</a></li>
+    <li><a href="help_gimbal_config_pl.html">Konfiguracja gimbala</a></li>
+    <li><a href="help_gimbal_status_pl.html">Stan gimbala</a></li>
+    <li><a href="help_telemetry_pl.html">Telemetria</a></li>
+    <li><a href="help_flight_pl.html">Loty</a></li>
+    <li><a href="help_reset_pl.html">Reset</a></li>
+    <li><a href="help_app_config_pl.html">Ustawienia aplikacji</a></li>
+    <li><a href="help_bluetooth_pl.html">Wybór modułu Bluetooth</a></li>
+    <li><a href="help_configBT_pl.html">Konfiguracja modułu Bluetooth</a></li>
+    <li><a href="help_config3DR_pl.html">Konfiguracja modułu 3DR</a></li>
+    <li><a href="help_configLora_pl.html">Konfiguracja modułów LoRa (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_pl.html">Wgrywanie firmware</a></li>
+</ul>
+</div>
+
+</body>
+</html>

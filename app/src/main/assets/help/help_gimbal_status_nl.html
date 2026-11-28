@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gimbalstatus</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
+    </style>
+</head>
+<body>
+
+<h1>Gimbalstatus</h1>
+
+<p>Dit scherm toont live de waarden die het bord verstuurt. Veeg naar links of rechts om tussen de drie tabbladen te wisselen. <img class="ic" src="images/icon_ok.png" alt="ok"> sluit het scherm en stopt de gegevensstroom.</p>
+
+<h2>Aswaarden</h2>
+<dl>
+<dt>Gyroscopen (graden/s)</dt><dd>Draaisnelheid rond de X-, Y- en Z-as.</dd>
+<dt>Versnellingsmeters (m/s^2)</dt><dd>Versnelling op elke as. In rust toont de verticale as ongeveer 9,8 m/s² (de zwaartekracht).</dd>
+<dt>Oriëntatie (graden)</dt><dd>Hoeken van het bord berekend door het oriëntatiefilter.</dd>
+</dl>
+
+<h2>Andere sensoren</h2>
+<dl>
+<dt>Temperatuur (C°), Druk (mbar), Hoogte (meter)</dt><dd>Waarden van de druksensor.</dd>
+<dt>Batterijspanning (V)</dt><dd>Spanning van de batterij van het bord. Vlieg niet met een lege batterij.</dd>
+<dt>EEprom use</dt><dd>Percentage van het vluchtgeheugen dat al gebruikt is.</dd>
+<dt>Nbr of flights</dt><dd>Aantal vluchten opgeslagen in het bord.</dd>
+</dl>
+
+<h2>Raketoriëntatie</h2>
+<p>Een 3D-raket volgt in realtime de oriëntatie van het bord, met de correcties die op de motor worden toegepast. Kantel de raket om vóór een vlucht de sensoren en de richting van de servo's te controleren.</p>
+<div class="tip">Gebruik dit scherm op het lanceerplatform om te controleren dat de sensoren correct reageren en dat de batterij geladen is.</div>
+
+<div class="nav">
+<b>Help-onderwerpen</b>
+<ul>
+    <li><a href="help_nl.html">Motor Gimbal Console – Help</a></li>
+    <li><a href="help_gimbal_config_nl.html">Gimbalconfiguratie</a></li>
+    <li><a href="help_telemetry_nl.html">Telemetrie</a></li>
+    <li><a href="help_flight_nl.html">Vluchten</a></li>
+    <li><a href="help_reset_nl.html">Resetten</a></li>
+    <li><a href="help_app_config_nl.html">App-instellingen</a></li>
+    <li><a href="help_bluetooth_nl.html">Bluetooth-module kiezen</a></li>
+    <li><a href="help_configBT_nl.html">Configuratie van de Bluetooth-module</a></li>
+    <li><a href="help_config3DR_nl.html">Configuratie van de 3DR-module</a></li>
+    <li><a href="help_configLora_nl.html">Configuratie van LoRa-modules (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_nl.html">Firmware flashen</a></li>
+    <li><a href="help_test_connection_nl.html">Verbinding testen</a></li>
+</ul>
+</div>
+
+</body>
+</html>

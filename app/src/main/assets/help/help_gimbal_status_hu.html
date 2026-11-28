@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A gimbal állapota</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
+    </style>
+</head>
+<body>
+
+<h1>A gimbal állapota</h1>
+
+<p>Ez a képernyő élőben mutatja a panel által küldött értékeket. Húzza az ujját balra vagy jobbra a három lap közötti váltáshoz. A <img class="ic" src="images/icon_ok.png" alt="ok"> bezárja a képernyőt és leállítja az adatfolyamot.</p>
+
+<h2>Tengelyértékek</h2>
+<dl>
+<dt>Giroszkópok (°/s)</dt><dd>Forgási sebesség az X, Y és Z tengely körül.</dd>
+<dt>Gyorsulásmérők (m/s^2)</dt><dd>Gyorsulás az egyes tengelyeken. Nyugalomban a függőleges tengely kb. 9,8 m/s²-t mutat (nehézségi gyorsulás).</dd>
+<dt>Irányultság (°)</dt><dd>Az irányultságszűrő által számított panelszögek.</dd>
+</dl>
+
+<h2>Egyéb érzékelők</h2>
+<dl>
+<dt>Hőmérséklet (°C), Légnyomás (mbar), Magasság (méter)</dt><dd>A légnyomás-érzékelő értékei.</dd>
+<dt>Akkumulátorfeszültség (V)</dt><dd>A panel akkumulátorának feszültsége. Ne repüljön lemerült akkumulátorral.</dd>
+<dt>EEPROM kihasználtság</dt><dd>A repülési memória már felhasznált része százalékban.</dd>
+<dt>Repülések száma</dt><dd>A panelben tárolt repülések száma.</dd>
+</dl>
+
+<h2>A rakéta irányultsága</h2>
+<p>Egy 3D-s rakéta valós időben követi a panel irányultságát, és mutatja a motorra alkalmazott korrekciókat. Repülés előtt döntse meg a rakétát az érzékelők és a szervók irányának ellenőrzéséhez.</p>
+<div class="tip">Használja ezt a képernyőt az indítóálláson annak ellenőrzésére, hogy az érzékelők helyesen működnek és az akkumulátor fel van töltve.</div>
+
+<div class="nav">
+<b>Súgótémák</b>
+<ul>
+    <li><a href="help_hu.html">Motor Gimbal Console – Súgó</a></li>
+    <li><a href="help_gimbal_config_hu.html">A gimbal beállítása</a></li>
+    <li><a href="help_telemetry_hu.html">Telemetria</a></li>
+    <li><a href="help_flight_hu.html">Repülések</a></li>
+    <li><a href="help_reset_hu.html">Visszaállítás</a></li>
+    <li><a href="help_app_config_hu.html">Az alkalmazás beállításai</a></li>
+    <li><a href="help_bluetooth_hu.html">A Bluetooth-modul kiválasztása</a></li>
+    <li><a href="help_configBT_hu.html">A Bluetooth-modul beállítása</a></li>
+    <li><a href="help_config3DR_hu.html">A 3DR modul beállítása</a></li>
+    <li><a href="help_configLora_hu.html">A LoRa modulok beállítása (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_hu.html">Firmware írása</a></li>
+    <li><a href="help_test_connection_hu.html">Kapcsolat tesztelése</a></li>
+</ul>
+</div>
+
+</body>
+</html>

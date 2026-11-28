@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anwendungseinstellungen</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
+    </style>
+</head>
+<body>
+
+<h1>Anwendungseinstellungen</h1>
+
+<p>Diese Einstellungen betreffen die App auf dem Telefon, nicht die Platine. Wischen Sie zwischen den beiden Tabs und tippen Sie auf <img class="ic" src="images/icon_save.png" alt="save">, um sie zu speichern. <img class="ic" src="images/icon_default.png" alt="default"> stellt die Standardwerte wieder her und <img class="ic" src="images/icon_ok.png" alt="ok"> schließt ohne Speichern.</p>
+
+<h2>Tab 1 – Anwendung</h2>
+<dl>
+<dt>Sprache der Anwendung</dt><dd><i>Sprache des Telefons</i> folgt der Sprache des Telefons; Sie können auch English, Français, Español, Italiano, Nederlands, Русский, Português, Polski, Deutsch oder Magyar erzwingen. Der Hauptbildschirm wechselt in die neue Sprache, sobald Sie zu ihm zurückkehren.</dd>
+<dt>Farbe der Kurven / Hintergrundfarbe der Kurven</dt><dd>Farbe der Kurven und des Diagrammhintergrunds.</dd>
+<dt>Einheiten der Anwendung</dt><dd>Meter oder Fuß für die von der App angezeigten Höhen.</dd>
+<dt>Schriftgröße</dt><dd>Textgröße der Diagramme.</dd>
+<dt>Baudrate</dt><dd>Geschwindigkeit der USB-Verbindung (muss zur Platine oder zum Funkmodul passen, Standard 38400).</dd>
+<dt>Verbindungsart</dt><dd><i>bluetooth</i> oder <i>usb</i> (OTG-Kabel, z. B. mit einem 3DR- oder LoRa-Bodenmodul).</dd>
+<dt>Grafikbibliothek</dt><dd>Diagrammbibliothek: MPAndroidChart oder AFreeChart (nur unter Android 7 und älter verwendet).</dd>
+<dt>Volle USB-Unterstützung</dt><dd>Erlaubt Konfiguration, Status, Flüge und Zurücksetzen über USB. Deaktivieren Sie es, wenn USB nur für die Telemetrie über ein Funkmodul dient.</dd>
+<dt>Manuelle Aufzeichnung erlauben</dt><dd>Für Platinen mit manueller Aufzeichnung vorgesehen; mit der aktuellen Gimbal-Firmware ohne Wirkung.</dd>
+</dl>
+
+<h2>Tab 2 – Telemetrie-Konfiguration</h2>
+<dl>
+<dt>Ereignis-Kontrollkästchen</dt><dd>Wählen Sie, was die Stimme während der Telemetrie ansagt: <i>Ereignis Abheben</i>, <i>Ereignis Höhe</i> (Höhe alle 5 s), <i>Apogäumshöhe</i>, <i>Ereignis Landung</i>. Die Ereignisse <i>Ereignis Bremsschirm</i>, <i>Ereignis Brennschluss</i> und <i>Ereignis Warnung</i> werden von der aktuellen Gimbal-Firmware nicht gesendet.</dd>
+<dt>Telemetrie-Stimme</dt><dd>Stimme der Sprachausgabe unter den für die Sprache der App verfügbaren Stimmen.</dd>
+<dt>Stimme testen</dt><dd>Spricht einen Testsatz mit der gewählten Stimme.</dd>
+</dl>
+
+<div class="nav">
+<b>Hilfethemen</b>
+<ul>
+    <li><a href="help_de.html">Motor Gimbal Console – Hilfe</a></li>
+    <li><a href="help_gimbal_config_de.html">Gimbal-Konfiguration</a></li>
+    <li><a href="help_gimbal_status_de.html">Gimbal-Status</a></li>
+    <li><a href="help_telemetry_de.html">Telemetrie</a></li>
+    <li><a href="help_flight_de.html">Flüge</a></li>
+    <li><a href="help_reset_de.html">Zurücksetzen</a></li>
+    <li><a href="help_bluetooth_de.html">Bluetooth-Modul auswählen</a></li>
+    <li><a href="help_configBT_de.html">Konfiguration des Bluetooth-Moduls</a></li>
+    <li><a href="help_config3DR_de.html">Konfiguration des 3DR-Moduls</a></li>
+    <li><a href="help_configLora_de.html">Konfiguration der LoRa-Module (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_de.html">Firmware flashen</a></li>
+    <li><a href="help_test_connection_de.html">Verbindung testen</a></li>
+</ul>
+</div>
+
+</body>
+</html>

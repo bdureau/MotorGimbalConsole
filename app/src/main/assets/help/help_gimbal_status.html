@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gimbal status</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
+    </style>
+</head>
+<body>
+
+<h1>Gimbal status</h1>
+
+<p>This screen shows the live values sent by the board. Swipe left or right to move between the three tabs. <img class="ic" src="images/icon_ok.png" alt="ok"> closes the screen and stops the data stream.</p>
+
+<h2>Axis values</h2>
+<dl>
+<dt>Gyroscopes (deg/s)</dt><dd>Rotation speed around the X, Y and Z axes.</dd>
+<dt>Accelerometers (m/s²)</dt><dd>Acceleration on each axis. At rest, the vertical axis shows about 9.8 m/s² (gravity).</dd>
+<dt>Orientation (deg)</dt><dd>Angles of the board computed by the orientation filter.</dd>
+</dl>
+
+<h2>Other sensors</h2>
+<dl>
+<dt>Temperature, Pressure, Altitude</dt><dd>Values of the barometric sensor.</dd>
+<dt>Battery Voltage</dt><dd>Voltage of the battery of the board. Do not fly with a low battery.</dd>
+<dt>EEprom use</dt><dd>Percentage of the flight memory already used.</dd>
+<dt>Nbr of flights</dt><dd>Number of flights stored in the board.</dd>
+</dl>
+
+<h2>Rocket orientation</h2>
+<p>A 3D rocket follows the orientation of the board in real time, with the corrections applied to the motor. Tilt the rocket to check the sensors and the direction of the servos before a flight.</p>
+<div class="tip">Use this screen on the pad to check that the sensors respond correctly and that the battery is charged.</div>
+
+<div class="nav">
+<b>Help topics</b>
+<ul>
+    <li><a href="help.html">Motor Gimbal Console – Help</a></li>
+    <li><a href="help_gimbal_config.html">Gimbal configuration</a></li>
+    <li><a href="help_telemetry.html">Telemetry</a></li>
+    <li><a href="help_flight.html">Flights</a></li>
+    <li><a href="help_reset.html">Reset</a></li>
+    <li><a href="help_app_config.html">Application settings</a></li>
+    <li><a href="help_bluetooth.html">Choose the Bluetooth module</a></li>
+    <li><a href="help_configBT.html">Bluetooth module configuration</a></li>
+    <li><a href="help_config3DR.html">3DR module configuration</a></li>
+    <li><a href="help_configLora.html">LoRa module configuration (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware.html">Flash the firmware</a></li>
+    <li><a href="help_test_connection.html">Test connection</a></li>
+</ul>
+</div>
+
+</body>
+</html>

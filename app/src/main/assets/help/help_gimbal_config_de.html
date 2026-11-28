@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gimbal-Konfiguration</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
+    </style>
+</head>
+<body>
+
+<h1>Gimbal-Konfiguration</h1>
+
+<p>Dieser Bildschirm zeigt die aus der Platine gelesene Konfiguration. Wischen Sie nach links oder rechts, um den Tab zu wechseln (die Punkte unten zeigen den aktuellen Tab), ändern Sie die Werte und tippen Sie auf <img class="ic" src="images/icon_save.png" alt="save"> (speichern), um sie an die Platine zu senden. <img class="ic" src="images/icon_ok.png" alt="ok"> schließt den Bildschirm, ohne etwas zu senden.</p>
+<div class="info">Die Platine muss eingeschaltet und verbunden sein. Die Schaltfläche <img class="ic" src="images/icon_save.png" alt="save"> wird verfügbar, sobald die Konfiguration vollständig gelesen wurde.</div>
+
+<h2>Offsets des Beschleunigungssensors (nur MPU6050-Platine)</h2>
+<dl>
+<dt>AxOffset, AyOffset, AzOffset, GxOffset, GyOffset, GzOffset</dt>
+<dd>Korrekturen des Beschleunigungssensors (A) und des Gyroskops (G) jeder Achse. Zulässige Werte: −32768 bis 32767.</dd>
+<dt>Kalibrieren</dt>
+<dd>Lässt die Platine die Offsets selbst messen und liest sie anschließend zurück. Stellen Sie die Platine oder die Rakete vorher völlig ruhig und senkrecht auf und bewegen Sie sie bis zum Ende nicht.</dd>
+</dl>
+<p>Für die BNO055-Platine, die sich selbst kalibriert, gibt es diesen Tab nicht.</p>
+
+<h2>PID-Werte</h2>
+<dl>
+<dt>KpX, KiX, KdX – KpY, KiY, KdY</dt>
+<dd>Verstärkungen des Stabilisierungsregelkreises der X- und Y-Achse (Werte von 0 bis 100).<br>
+<b>Kp</b> (proportional): Korrektur proportional zum Winkelfehler. Zu hoch, und der Motor schwingt.<br>
+<b>Ki</b> (integral): beseitigt eine bleibende Abweichung (Asymmetrie, Wind).<br>
+<b>Kd</b> (differenziell): dämpft schnelle Bewegungen und verringert das Überschwingen.</dd>
+</dl>
+<div class="tip">Ändern Sie immer nur eine Verstärkung in kleinen Schritten und prüfen Sie die Reaktion des Gimbals am Boden.</div>
+
+<h2>Allgemein</h2>
+<dl>
+<dt>Name des Höhenmessers</dt><dd>Name der Firmware (nur lesen).</dd>
+<dt>Einheiten</dt><dd>Meter oder Fuß für die von der Platine aufgezeichneten Höhen.</dd>
+<dt>Piepfrequenz</dt><dd>Frequenz des Summers, 20 bis 20000 Hz.</dd>
+<dt>Baudrate</dt><dd>Serielle Geschwindigkeit der Platine (Standard 38400). Das Bluetooth- oder Funkmodul muss dieselbe Geschwindigkeit verwenden, sonst funktioniert die Verbindung nicht mehr; die App fragt bei einer Änderung nach einer Bestätigung.</dd>
+<dt>Auflösung des Höhenmessers</dt><dd>Überabtastung des Luftdrucksensors: von ULTRALOWPOWER (schnell, mehr Rauschen) bis ULTRAHIGHRES (langsam, genauer).</dd>
+<dt>EEPROM-Größe</dt><dd>Größe des Speicherchips der Platine (32 bis 1024 kbit).</dd>
+<dt>Höhe für Aufzeichnungsende</dt><dd>Höhe, unterhalb derer die Aufzeichnung beim Abstieg endet (0 bis 10000).</dd>
+<dt>Starterkennung</dt><dd>Start erkannt durch das Barometer (Baro) oder den Beschleunigungssensor (Beschl.).</dd>
+<dt>Bereich Gyroskop / Bereich Beschleunigungssensor</dt><dd>Messbereich des Gyroskops (±250 bis ±2000 °/s) und des Beschleunigungssensors (±2 bis ±16 g). Wählen Sie einen der vorgeschlagenen Werte.</dd>
+<dt>Batterietyp</dt><dd>Verwendete Batterie (unbekannt, 2S 7,4 V, 9 V, 3S 11,1 V), für die Warnung bei schwacher Batterie.</dd>
+<dt>Aufzeichnungs-Timeout (s)</dt><dd>Maximale Dauer einer Aufzeichnung, 0 bis 32767 Sekunden.</dd>
+<dt>Telemetrietyp</dt><dd>Rate der Telemetrie-Frames: Fast, Medium, Slow oder Very slow. Verwenden Sie bei Funkmodulen mit großer Reichweite eine langsamere Rate.</dd>
+</dl>
+
+<h2>Servo</h2>
+<dl>
+<dt>Servo X Min / Max, Servo Y Min / Max</dt>
+<dd>Ausschlaggrenzen jedes Servos in Grad (0 bis 180, Minimum kleiner als Maximum). Verringern Sie sie, damit die Motorhalterung nie die Zelle berührt.</dd>
+</dl>
+
+<h2>Prüfungen vor dem Senden</h2>
+<p>Vor dem Senden prüft die App jedes Feld. Ist ein Wert leer oder außerhalb des Bereichs, wird nichts gesendet und ein Fenster <i>Konfiguration nicht gesendet</i> listet die zu korrigierenden Felder auf.</p>
+<div class="warn"><b class="t">&#9888; Sicherheit</b>Prüfen Sie nach jeder Änderung auf der Startrampe, dass sich das Gimbal in die richtige Richtung bewegt: Wenn Sie die Rakete neigen, muss der Motor gegen die Neigung ausschlagen.</div>
+
+<div class="nav">
+<b>Hilfethemen</b>
+<ul>
+    <li><a href="help_de.html">Motor Gimbal Console – Hilfe</a></li>
+    <li><a href="help_gimbal_status_de.html">Gimbal-Status</a></li>
+    <li><a href="help_telemetry_de.html">Telemetrie</a></li>
+    <li><a href="help_flight_de.html">Flüge</a></li>
+    <li><a href="help_reset_de.html">Zurücksetzen</a></li>
+    <li><a href="help_app_config_de.html">Anwendungseinstellungen</a></li>
+    <li><a href="help_bluetooth_de.html">Bluetooth-Modul auswählen</a></li>
+    <li><a href="help_configBT_de.html">Konfiguration des Bluetooth-Moduls</a></li>
+    <li><a href="help_config3DR_de.html">Konfiguration des 3DR-Moduls</a></li>
+    <li><a href="help_configLora_de.html">Konfiguration der LoRa-Module (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_de.html">Firmware flashen</a></li>
+    <li><a href="help_test_connection_de.html">Verbindung testen</a></li>
+</ul>
+</div>
+
+</body>
+</html>

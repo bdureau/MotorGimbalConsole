@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Телеметрия</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
+    </style>
+</head>
+<body>
+
+<h1>Телеметрия</h1>
+
+<p>Экран телеметрии сопровождает полёт в реальном времени. Он работает по Bluetooth или через радиомодуль большой дальности (3DR или LoRa), подключённый к телефону по USB. Проводите влево или вправо для смены вкладки. <img class="ic" src="images/icon_ok.png" alt="ok"> закрывает экран и останавливает телеметрию.</p>
+
+<h2>Вкладка полёта</h2>
+<dl>
+<dt>Текущая фаза</dt><dd>Для каждой фазы — <i>Отрыв</i>, <i>Апогей/Тормозной парашют</i>, <i>Основной парашют</i>, <i>Посадка</i> — отметка, высота и время, когда она произошла.</dd>
+<dt>Макс. скорость</dt><dd>Наибольшая скорость, измеренная до сих пор.</dd>
+<dt>Текущая высота</dt><dd>Последняя полученная высота.</dd>
+<dt>График высоты по времени</dt><dd>Обновляется каждую секунду во время полёта.</dd>
+</dl>
+
+<h2>Другие вкладки</h2>
+<p>Следующие вкладки те же, что и в разделе <i>Состояние подвеса</i>: значения по осям (гироскопы, акселерометры, ориентация), другие датчики (температура, давление, высота, батарея…) и 3D-вид ориентации ракеты.</p>
+
+<h2>Голосовые сообщения</h2>
+<p>Если они включены в <i>Настройкиприложения &gt; Настройки телеметрии</i>, телефон сообщает:</p>
+<ul>
+<li>о старте,</li>
+<li>высоту каждые 5 секунд между стартом и приземлением,</li>
+<li>об апогее и его высоте,</li>
+<li>о приземлении.</li>
+</ul>
+<div class="info">Сообщения произносятся синтезатором речи телефона на языке приложения. Если ничего не слышно, увеличьте громкость мультимедиа и установите голосовые данные для вашего языка.</div>
+<div class="tip">Перед полётом проверьте качество связи с помощью <i>Test connection</i>.</div>
+
+<div class="nav">
+<b>Разделы справки</b>
+<ul>
+    <li><a href="help_ru.html">Motor Gimbal Console – Справка</a></li>
+    <li><a href="help_gimbal_config_ru.html">Настройка подвеса</a></li>
+    <li><a href="help_gimbal_status_ru.html">Состояние подвеса</a></li>
+    <li><a href="help_flight_ru.html">Полёты</a></li>
+    <li><a href="help_reset_ru.html">Сброс</a></li>
+    <li><a href="help_app_config_ru.html">Настройки приложения</a></li>
+    <li><a href="help_bluetooth_ru.html">Выбор модуля Bluetooth</a></li>
+    <li><a href="help_configBT_ru.html">Настройка модуля Bluetooth</a></li>
+    <li><a href="help_config3DR_ru.html">Настройка модуля 3DR</a></li>
+    <li><a href="help_configLora_ru.html">Настройка модулей LoRa (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_ru.html">Прошивка платы</a></li>
+    <li><a href="help_test_connection_ru.html">Проверка связи</a></li>
+</ul>
+</div>
+
+</body>
+</html>

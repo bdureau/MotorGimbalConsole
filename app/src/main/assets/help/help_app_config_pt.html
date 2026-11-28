@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Definições da aplicação</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
+    </style>
+</head>
+<body>
+
+<h1>Definições da aplicação</h1>
+
+<p>Estas definições dizem respeito à aplicação no telefone, não à placa. Deslize entre os dois separadores e toque em <img class="ic" src="images/icon_save.png" alt="save"> para as guardar. <img class="ic" src="images/icon_default.png" alt="default"> repõe os valores predefinidos e <img class="ic" src="images/icon_ok.png" alt="ok"> fecha sem guardar.</p>
+
+<h2>Separador 1 – Aplicação</h2>
+<dl>
+<dt>Idioma da aplicação</dt><dd><i>Idioma do telefone</i> segue o idioma do telefone; também pode forçar English, Français, Español, Italiano, Nederlands, Русский, Português, Polski, Deutsch ou Magyar. O ecrã principal passa para o novo idioma assim que voltar a ele.</dd>
+<dt>Cor das curvas / Cor de fundo das curvas</dt><dd>Cor das curvas e do fundo dos gráficos.</dd>
+<dt>Unidades da aplicação</dt><dd>Metros ou pés para as altitudes mostradas pela aplicação.</dd>
+<dt>Tamanho da letra</dt><dd>Tamanho do texto dos gráficos.</dd>
+<dt>Baud rate</dt><dd>Velocidade da ligação USB (deve corresponder à placa ou ao módulo de rádio, 38400 por predefinição).</dd>
+<dt>Tipo de ligação</dt><dd><i>bluetooth</i> ou <i>usb</i> (cabo OTG, por exemplo com um módulo de solo 3DR ou LoRa).</dd>
+<dt>Biblioteca gráfica</dt><dd>Biblioteca de gráficos: MPAndroidChart, ou AFreeChart (usada apenas no Android 7 e anteriores).</dd>
+<dt>Suporte USB completo</dt><dd>Permite configuração, estado, voos e reposição por USB. Desmarque-o se o USB servir apenas para a telemetria através de um módulo de rádio.</dd>
+<dt>Permitir gravação manual</dt><dd>Reservado às placas que suportam gravação manual; sem efeito com o firmware gimbal atual.</dd>
+</dl>
+
+<h2>Separador 2 – Configuração da telemetria</h2>
+<dl>
+<dt>Caixas dos eventos</dt><dd>Escolha o que a voz anuncia durante a telemetria: <i>Evento de descolagem</i>, <i>Evento de altitude</i> (altitude a cada 5 s), <i>Altitude do apogeu</i>, <i>Evento de aterragem</i>. Os eventos <i>Evento drogue</i>, <i>Evento de fim de combustão</i> e <i>Evento de aviso</i> não são enviados pelo firmware gimbal atual.</dd>
+<dt>Voz da telemetria</dt><dd>Voz do motor de síntese entre as disponíveis para o idioma da aplicação.</dd>
+<dt>Testar a voz</dt><dd>Diz uma frase de teste com a voz escolhida.</dd>
+</dl>
+
+<div class="nav">
+<b>Tópicos de ajuda</b>
+<ul>
+    <li><a href="help_pt.html">Motor Gimbal Console – Ajuda</a></li>
+    <li><a href="help_gimbal_config_pt.html">Configuração do gimbal</a></li>
+    <li><a href="help_gimbal_status_pt.html">Estado do gimbal</a></li>
+    <li><a href="help_telemetry_pt.html">Telemetria</a></li>
+    <li><a href="help_flight_pt.html">Voos</a></li>
+    <li><a href="help_reset_pt.html">Repor</a></li>
+    <li><a href="help_bluetooth_pt.html">Escolher o módulo Bluetooth</a></li>
+    <li><a href="help_configBT_pt.html">Configuração do módulo Bluetooth</a></li>
+    <li><a href="help_config3DR_pt.html">Configuração do módulo 3DR</a></li>
+    <li><a href="help_configLora_pt.html">Configuração dos módulos LoRa (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_pt.html">Gravar o firmware</a></li>
+    <li><a href="help_test_connection_pt.html">Testar a ligação</a></li>
+</ul>
+</div>
+
+</body>
+</html>

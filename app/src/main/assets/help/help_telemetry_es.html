@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telemetría</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
+    </style>
+</head>
+<body>
+
+<h1>Telemetría</h1>
+
+<p>La pantalla de telemetría sigue el vuelo en tiempo real. Funciona con un enlace Bluetooth o con una radio de largo alcance (3DR o LoRa) conectada al teléfono por USB. Deslice hacia la izquierda o la derecha para cambiar de pestaña. <img class="ic" src="images/icon_ok.png" alt="ok"> cierra la pantalla y detiene la telemetría.</p>
+
+<h2>Pestaña de vuelo</h2>
+<dl>
+<dt>Fase actual</dt><dd>Para cada fase – <i>Despegue</i>, <i>Apogeo/paracaidas de frendo (drogue)</i>, <i>Paracaídas principal (main)</i>, <i>Aterrizado</i> – una marca, la altitud y el momento en que ocurrió.</dd>
+<dt>Velocidad máxima</dt><dd>Velocidad más alta medida hasta ahora.</dd>
+<dt>Altitud actual</dt><dd>Última altitud recibida.</dd>
+<dt>Curva altitud / tiempo</dt><dd>Se actualiza cada segundo durante el vuelo.</dd>
+</dl>
+
+<h2>Otras pestañas</h2>
+<p>Las pestañas siguientes son las mismas que en <i>Estado del gimbal</i>: valores de los ejes (giroscopios, acelerómetros, orientación), otros sensores (temperatura, presión, altitud, batería…) y la vista 3D de la orientación del cohete.</p>
+
+<h2>Anuncios de voz</h2>
+<p>Si están activados en <i>Preferencias de la aplicación &gt; Configuración de Telemetría</i>, el teléfono anuncia:</p>
+<ul>
+<li>el despegue,</li>
+<li>la altitud cada 5 segundos entre el despegue y el aterrizaje,</li>
+<li>el apogeo y su altitud,</li>
+<li>el aterrizaje.</li>
+</ul>
+<div class="info">Los anuncios usan el motor de síntesis de voz del teléfono en el idioma de la aplicación. Suba el volumen multimedia e instale los datos de voz de su idioma si no oye nada.</div>
+<div class="tip">Compruebe la calidad del enlace con <i>Probar conexión</i> antes del vuelo.</div>
+
+<div class="nav">
+<b>Temas de ayuda</b>
+<ul>
+    <li><a href="help_es.html">Motor Gimbal Console – Ayuda</a></li>
+    <li><a href="help_gimbal_config_es.html">Configuración del gimbal</a></li>
+    <li><a href="help_gimbal_status_es.html">Estado del gimbal</a></li>
+    <li><a href="help_flight_es.html">Vuelos</a></li>
+    <li><a href="help_reset_es.html">Restablecer</a></li>
+    <li><a href="help_app_config_es.html">Ajustes de la aplicación</a></li>
+    <li><a href="help_bluetooth_es.html">Elegir el módulo Bluetooth</a></li>
+    <li><a href="help_configBT_es.html">Configuración del módulo Bluetooth</a></li>
+    <li><a href="help_config3DR_es.html">Configuración del módulo 3DR</a></li>
+    <li><a href="help_configLora_es.html">Configuración de los módulos LoRa (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_es.html">Grabar el firmware</a></li>
+    <li><a href="help_test_connection_es.html">Probar la conexión</a></li>
+</ul>
+</div>
+
+</body>
+</html>

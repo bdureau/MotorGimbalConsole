@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stato del gimbal</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
+    </style>
+</head>
+<body>
+
+<h1>Stato del gimbal</h1>
+
+<p>Questa schermata mostra in tempo reale i valori inviati dalla scheda. Scorrete a sinistra o a destra per passare da una delle tre schede all'altra. <img class="ic" src="images/icon_ok.png" alt="ok"> chiude la schermata e ferma l'invio dei dati.</p>
+
+<h2>Valori Assi</h2>
+<dl>
+<dt>Giroscopi (gradi/s)</dt><dd>Velocità di rotazione attorno agli assi X, Y e Z.</dd>
+<dt>Accelerometri (m/s^2)</dt><dd>Accelerazione su ogni asse. A riposo l'asse verticale indica circa 9,8 m/s² (la gravità).</dd>
+<dt>Orientamento (gradi)</dt><dd>Angoli della scheda calcolati dal filtro di orientamento.</dd>
+</dl>
+
+<h2>Altri sensori</h2>
+<dl>
+<dt>Temperatura (C°), Pressione (mbar), Quota (metri)</dt><dd>Valori del sensore barometrico.</dd>
+<dt>Tensione Batteria (V)</dt><dd>Tensione della batteria della scheda. Non volate con la batteria scarica.</dd>
+<dt>EEprom use</dt><dd>Percentuale della memoria di volo già usata.</dd>
+<dt>Nbr of flights</dt><dd>Numero di voli memorizzati nella scheda.</dd>
+</dl>
+
+<h2>Orientamento razzo</h2>
+<p>Un razzo in 3D segue in tempo reale l'orientamento della scheda, con le correzioni applicate al motore. Inclinate il razzo per verificare i sensori e il verso dei servo prima di un volo.</p>
+<div class="tip">Usate questa schermata sulla rampa per verificare che i sensori rispondano correttamente e che la batteria sia carica.</div>
+
+<div class="nav">
+<b>Argomenti della guida</b>
+<ul>
+    <li><a href="help_it.html">Motor Gimbal Console – Guida</a></li>
+    <li><a href="help_gimbal_config_it.html">Configurazione del gimbal</a></li>
+    <li><a href="help_telemetry_it.html">Telemetria</a></li>
+    <li><a href="help_flight_it.html">Voli</a></li>
+    <li><a href="help_reset_it.html">Ripristino</a></li>
+    <li><a href="help_app_config_it.html">Impostazioni dell'applicazione</a></li>
+    <li><a href="help_bluetooth_it.html">Scelta del modulo Bluetooth</a></li>
+    <li><a href="help_configBT_it.html">Configurazione del modulo Bluetooth</a></li>
+    <li><a href="help_config3DR_it.html">Configurazione del modulo 3DR</a></li>
+    <li><a href="help_configLora_it.html">Configurazione dei moduli LoRa (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_it.html">Aggiornare il firmware</a></li>
+    <li><a href="help_test_connection_it.html">Test della connessione</a></li>
+</ul>
+</div>
+
+</body>
+</html>

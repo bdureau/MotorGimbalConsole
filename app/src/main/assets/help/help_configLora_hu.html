@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A LoRa modulok beállítása (E220 / E32)</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
+    </style>
+</head>
+<body>
+
+<h1>A LoRa modulok beállítása (E220 / E32)</h1>
+
+<p>Az eByte LoRa modulok nagy hatótávolságú kapcsolatot biztosítanak a telemetriához. A <span class="btn">LoRa E220 beállítások…</span> és a <span class="btn">LoRa E32 beállítások…</span> menü az E220, illetve az E32 sorozatot állítja be. A modulok párban működnek, és azonos rádióbeállításokkal kell rendelkezniük.</p>
+<h3>Kipróbált modulok</h3>
+<ul>
+<li>E220-400T30D / E220-400T30S, E220-900T30D / E220-900T30S, E220-400T22D / E220-900T22S</li>
+<li>E32 modulok (433 / 868 / 915 MHz)</li>
+</ul>
+<p><img src="images/E220-900T22S.jpg" alt="E220 modul"> <img src="images/E220-900T30D.jpg" alt="E220 modul"></p>
+<h2>Szükséges eszközök</h2>
+<ul>
+<li>USB-TTL-kábel<br><img src="images/ttl_cable-small.jpg" alt="TTL-kábel"></li>
+<li>OTG-adapter a telefonhoz<br><img src="images/usb_adpter-small.jpg" alt="OTG-adapter"></li>
+<li>JST-adapter és -kábel.</li>
+</ul>
+<div class="warn"><b class="t">&#9888; M0 / M1 jumperek</b>A modul beállításához helyezze fel <b>mindkét jumpert</b> (M0 és M1 magas szinten). Mentés után <b>vegye le mindkét jumpert</b>, hogy visszatérjen a normál adási módba.</div>
+<h2>Teendők</h2>
+<ol>
+<li>Bontsa az alkalmazás kapcsolatát a panellel, és nyissa meg a moduljának megfelelő menüt.</li>
+<li>Helyezze fel mindkét jumpert, és csatlakoztassa a modult a telefonhoz.</li>
+<li>Koppintson a <span class="btn">Konfig. lekérése</span> gombra: az alkalmazás csatlakozik a modulhoz (konfigurációs módban 9600 baud), és megjeleníti a beállításait.</li>
+<li>Állítsa be az értékeket, és koppintson a <span class="btn">Konfig. mentése</span> gombra. Hiba esetén a mentés leáll.</li>
+<li>Húzza ki a modult, vegye le a jumpereket, és ismételje meg a második modullal.</li>
+</ol>
+<h2>Beállítások</h2>
+<dl>
+<dt>Cím</dt><dd>A modul címe, 0 és 65535 között.</dd>
+<dt>Csatorna</dt><dd>Rádiócsatorna, 0 és 83 között; mindkét modulon azonos.</dd>
+<dt>Baud, Paritás</dt><dd>Soros sebesség (38400, a panelhez igazodva) és paritás.</dd>
+<dt>Rádiós sebesség</dt><dd>Rádiós adatsebesség. Alacsonyabb = nagyobb hatótávolság.</dd>
+<dt>Teljesítmény</dt><dd>Adóteljesítmény.</dd>
+<dt>Csomagméret, Csatorna RSSI, Csomag RSSI, Átviteli mód, LBT, WOR ciklus, Kulcs</dt><dd>Speciális beállítások (némelyik csak az E220-nál létezik). A titkosítási kulcsnak mindkét modulon azonosnak kell lennie.</dd>
+</dl>
+<div class="info">A 30 dBm-es (1 W) modulok sok áramot fogyasztanak: a földi modulhoz használjon saját tápellátású USB-elosztót vagy külső akkumulátort.</div>
+
+<div class="nav">
+<b>Súgótémák</b>
+<ul>
+    <li><a href="help_hu.html">Motor Gimbal Console – Súgó</a></li>
+    <li><a href="help_gimbal_config_hu.html">A gimbal beállítása</a></li>
+    <li><a href="help_gimbal_status_hu.html">A gimbal állapota</a></li>
+    <li><a href="help_telemetry_hu.html">Telemetria</a></li>
+    <li><a href="help_flight_hu.html">Repülések</a></li>
+    <li><a href="help_reset_hu.html">Visszaállítás</a></li>
+    <li><a href="help_app_config_hu.html">Az alkalmazás beállításai</a></li>
+    <li><a href="help_bluetooth_hu.html">A Bluetooth-modul kiválasztása</a></li>
+    <li><a href="help_configBT_hu.html">A Bluetooth-modul beállítása</a></li>
+    <li><a href="help_config3DR_hu.html">A 3DR modul beállítása</a></li>
+    <li><a href="help_flash_firmware_hu.html">Firmware írása</a></li>
+    <li><a href="help_test_connection_hu.html">Kapcsolat tesztelése</a></li>
+</ul>
+</div>
+
+</body>
+</html>

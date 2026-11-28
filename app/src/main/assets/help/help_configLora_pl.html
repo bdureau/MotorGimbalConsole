@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konfiguracja modułów LoRa (E220 / E32)</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
+    </style>
+</head>
+<body>
+
+<h1>Konfiguracja modułów LoRa (E220 / E32)</h1>
+
+<p>Moduły LoRa firmy eByte zapewniają łącze dalekiego zasięgu dla telemetrii. Menu <span class="btn">Ustawienia LoRa E220…</span> i <span class="btn">Ustawienia LoRa E32…</span> konfigurują odpowiednio serie E220 i E32. Moduły działają w parach i muszą mieć te same ustawienia radiowe.</p>
+<h3>Przetestowane moduły</h3>
+<ul>
+<li>E220-400T30D / E220-400T30S, E220-900T30D / E220-900T30S, E220-400T22D / E220-900T22S</li>
+<li>Moduły E32 (433 / 868 / 915 MHz)</li>
+</ul>
+<p><img src="images/E220-900T22S.jpg" alt="Moduł E220"> <img src="images/E220-900T30D.jpg" alt="Moduł E220"></p>
+<h2>Potrzebny sprzęt</h2>
+<ul>
+<li>Kabel USB-TTL<br><img src="images/ttl_cable-small.jpg" alt="Kabel TTL"></li>
+<li>Adapter OTG do telefonu<br><img src="images/usb_adpter-small.jpg" alt="Adapter OTG"></li>
+<li>Adapter i kabel JST.</li>
+</ul>
+<div class="warn"><b class="t">&#9888; Zworki M0 / M1</b>Aby skonfigurować moduł, załóż <b>obie zworki</b> (M0 i M1 w stanie wysokim). Po zapisaniu <b>zdejmij obie zworki</b>, aby wrócić do normalnego trybu transmisji.</div>
+<h2>Procedura</h2>
+<ol>
+<li>Odłącz aplikację od płytki i otwórz menu odpowiadające twojemu modułowi.</li>
+<li>Załóż obie zworki i podłącz moduł do telefonu.</li>
+<li>Dotknij <span class="btn">Pobierz konfig.</span>: aplikacja łączy się z modułem (9600 bodów w trybie konfiguracji) i pokazuje jego ustawienia.</li>
+<li>Ustaw wartości i dotknij <span class="btn">Zapisz konfig.</span>. W razie błędu zapisywanie zostaje przerwane.</li>
+<li>Odłącz moduł, zdejmij zworki i powtórz z drugim modułem.</li>
+</ol>
+<h2>Ustawienia</h2>
+<dl>
+<dt>Adres</dt><dd>Adres modułu, od 0 do 65535.</dd>
+<dt>Kanał</dt><dd>Kanał radiowy, od 0 do 83; taki sam w obu modułach.</dd>
+<dt>Baud, Parzystość</dt><dd>Prędkość portu szeregowego (38400, tak jak płytka) i parzystość.</dd>
+<dt>Prędkość radiowa</dt><dd>Prędkość transmisji radiowej. Niższa = większy zasięg.</dd>
+<dt>Moc</dt><dd>Moc nadawania.</dd>
+<dt>Rozmiar pakietu, RSSI kanału, RSSI pakietu, Tryb transmisji, LBT, Cykl WOR, Klucz</dt><dd>Ustawienia zaawansowane (niektóre istnieją tylko w E220). Klucz szyfrowania musi być taki sam w obu modułach.</dd>
+</dl>
+<div class="info">Moduły 30 dBm (1 W) pobierają dużo prądu: dla modułu naziemnego użyj zasilanego koncentratora USB lub zewnętrznej baterii.</div>
+
+<div class="nav">
+<b>Tematy pomocy</b>
+<ul>
+    <li><a href="help_pl.html">Motor Gimbal Console – Pomoc</a></li>
+    <li><a href="help_gimbal_config_pl.html">Konfiguracja gimbala</a></li>
+    <li><a href="help_gimbal_status_pl.html">Stan gimbala</a></li>
+    <li><a href="help_telemetry_pl.html">Telemetria</a></li>
+    <li><a href="help_flight_pl.html">Loty</a></li>
+    <li><a href="help_reset_pl.html">Reset</a></li>
+    <li><a href="help_app_config_pl.html">Ustawienia aplikacji</a></li>
+    <li><a href="help_bluetooth_pl.html">Wybór modułu Bluetooth</a></li>
+    <li><a href="help_configBT_pl.html">Konfiguracja modułu Bluetooth</a></li>
+    <li><a href="help_config3DR_pl.html">Konfiguracja modułu 3DR</a></li>
+    <li><a href="help_flash_firmware_pl.html">Wgrywanie firmware</a></li>
+    <li><a href="help_test_connection_pl.html">Test połączenia</a></li>
+</ul>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statut du gimbal</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
+    </style>
+</head>
+<body>
+
+<h1>Statut du gimbal</h1>
+
+<p>Cet écran affiche en direct les valeurs envoyées par la carte. Faites glisser vers la gauche ou la droite pour passer d'un des trois onglets à l'autre. <img class="ic" src="images/icon_ok.png" alt="ok"> quitte l'écran et arrête l'envoi des données.</p>
+
+<h2>Valeurs des axes</h2>
+<dl>
+<dt>Gyroscopes (deg/s)</dt><dd>Vitesse de rotation autour des axes X, Y et Z.</dd>
+<dt>Accéléromètres (m/s²)</dt><dd>Accélération sur chaque axe. Au repos, l'axe vertical indique environ 9,8 m/s² (la gravité).</dd>
+<dt>Orientation (deg)</dt><dd>Angles de la carte calculés par le filtre d'orientation.</dd>
+</dl>
+
+<h2>Autres capteurs</h2>
+<dl>
+<dt>Température, Pression, Altitude</dt><dd>Valeurs du capteur barométrique.</dd>
+<dt>Tension batterie</dt><dd>Tension de la batterie de la carte. Ne volez pas avec une batterie faible.</dd>
+<dt>Utilisation EEprom</dt><dd>Pourcentage de la mémoire de vol déjà utilisé.</dd>
+<dt>Nbre de vols</dt><dd>Nombre de vols enregistrés dans la carte.</dd>
+</dl>
+
+<h2>Orientation de la fusée</h2>
+<p>Une fusée en 3D suit en temps réel l'orientation de la carte, avec les corrections appliquées au moteur. Inclinez la fusée pour vérifier les capteurs et le sens des servos avant un vol.</p>
+<div class="tip">Utilisez cet écran sur le pas de tir pour vérifier que les capteurs répondent correctement et que la batterie est chargée.</div>
+
+<div class="nav">
+<b>Rubriques d'aide</b>
+<ul>
+    <li><a href="help_fr.html">Motor Gimbal Console – Aide</a></li>
+    <li><a href="help_gimbal_config_fr.html">Configuration du gimbal</a></li>
+    <li><a href="help_telemetry_fr.html">Télémétrie</a></li>
+    <li><a href="help_flight_fr.html">Vols</a></li>
+    <li><a href="help_reset_fr.html">Réinitialisation</a></li>
+    <li><a href="help_app_config_fr.html">Paramètres de l'application</a></li>
+    <li><a href="help_bluetooth_fr.html">Choix du module Bluetooth</a></li>
+    <li><a href="help_configBT_fr.html">Configuration du module Bluetooth</a></li>
+    <li><a href="help_config3DR_fr.html">Configuration du module 3DR</a></li>
+    <li><a href="help_configLora_fr.html">Configuration des modules LoRa (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_fr.html">Flasher le firmware</a></li>
+    <li><a href="help_test_connection_fr.html">Tester la connexion</a></li>
+</ul>
+</div>
+
+</body>
+</html>

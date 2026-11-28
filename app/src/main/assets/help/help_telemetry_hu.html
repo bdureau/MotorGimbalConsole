@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telemetria</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
+    </style>
+</head>
+<body>
+
+<h1>Telemetria</h1>
+
+<p>A telemetriaképernyő valós időben követi a repülést. Bluetooth-kapcsolattal vagy USB-n a telefonhoz csatlakoztatott nagy hatótávolságú rádióval (3DR vagy LoRa) működik. Húzza az ujját balra vagy jobbra a lapváltáshoz. A <img class="ic" src="images/icon_ok.png" alt="ok"> bezárja a képernyőt és leállítja a telemetriát.</p>
+
+<h2>Repülés lap</h2>
+<dl>
+<dt>Aktuális fázis</dt><dd>Minden fázishoz – <i>Felszállás</i>, <i>Csúcspont/fékernyő</i>, <i>Főernyő</i>, <i>Leszállt</i> – egy pipa, a magasság és a bekövetkezés időpontja.</dd>
+<dt>Max. sebesség</dt><dd>Az eddig mért legnagyobb sebesség.</dd>
+<dt>Aktuális magasság</dt><dd>Az utoljára fogadott magasság.</dd>
+<dt>Magasság / idő görbe</dt><dd>Repülés közben másodpercenként frissül.</dd>
+</dl>
+
+<h2>További lapok</h2>
+<p>A következő lapok megegyeznek <i>A gimbal állapota</i> lapjaival: tengelyértékek (giroszkópok, gyorsulásmérők, irányultság), egyéb érzékelők (hőmérséklet, légnyomás, magasság, akkumulátor…) és a rakéta irányultságának 3D-nézete.</p>
+
+<h2>Hangbemondás</h2>
+<p>Ha a <i>Alkalmazásbeállítások &gt; Telemetria beállítása</i> pontban engedélyezve van, a telefon bemondja:</p>
+<ul>
+<li>a felszállást,</li>
+<li>a magasságot 5 másodpercenként a felszállás és a leszállás között,</li>
+<li>a csúcspontot és annak magasságát,</li>
+<li>a leszállást.</li>
+</ul>
+<div class="info">A bemondás a telefon beszédszintetizátorát használja az alkalmazás nyelvén. Ha semmit sem hall, növelje a médiahangerőt, és telepítse a nyelvéhez tartozó hangadatokat.</div>
+<div class="tip">Repülés előtt ellenőrizze a kapcsolat minőségét a <i>Kapcsolat tesztelése</i> funkcióval.</div>
+
+<div class="nav">
+<b>Súgótémák</b>
+<ul>
+    <li><a href="help_hu.html">Motor Gimbal Console – Súgó</a></li>
+    <li><a href="help_gimbal_config_hu.html">A gimbal beállítása</a></li>
+    <li><a href="help_gimbal_status_hu.html">A gimbal állapota</a></li>
+    <li><a href="help_flight_hu.html">Repülések</a></li>
+    <li><a href="help_reset_hu.html">Visszaállítás</a></li>
+    <li><a href="help_app_config_hu.html">Az alkalmazás beállításai</a></li>
+    <li><a href="help_bluetooth_hu.html">A Bluetooth-modul kiválasztása</a></li>
+    <li><a href="help_configBT_hu.html">A Bluetooth-modul beállítása</a></li>
+    <li><a href="help_config3DR_hu.html">A 3DR modul beállítása</a></li>
+    <li><a href="help_configLora_hu.html">A LoRa modulok beállítása (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_hu.html">Firmware írása</a></li>
+    <li><a href="help_test_connection_hu.html">Kapcsolat tesztelése</a></li>
+</ul>
+</div>
+
+</body>
+</html>

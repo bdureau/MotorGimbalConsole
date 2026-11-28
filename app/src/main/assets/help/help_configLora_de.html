@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konfiguration der LoRa-Module (E220 / E32)</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
+    </style>
+</head>
+<body>
+
+<h1>Konfiguration der LoRa-Module (E220 / E32)</h1>
+
+<p>eByte-LoRa-Module bieten eine Verbindung mit großer Reichweite für die Telemetrie. Die Menüs <span class="btn">LoRa-E220-Einstellungen…</span> und <span class="btn">LoRa-E32-Einstellungen…</span> konfigurieren die Baureihen E220 bzw. E32. Die Module arbeiten paarweise und müssen dieselben Funkeinstellungen haben.</p>
+<h3>Getestete Module</h3>
+<ul>
+<li>E220-400T30D / E220-400T30S, E220-900T30D / E220-900T30S, E220-400T22D / E220-900T22S</li>
+<li>E32-Module (433 / 868 / 915 MHz)</li>
+</ul>
+<p><img src="images/E220-900T22S.jpg" alt="E220-Modul"> <img src="images/E220-900T30D.jpg" alt="E220-Modul"></p>
+<h2>Benötigte Hardware</h2>
+<ul>
+<li>Ein USB-TTL-Kabel<br><img src="images/ttl_cable-small.jpg" alt="TTL-Kabel"></li>
+<li>Ein OTG-Adapter für das Telefon<br><img src="images/usb_adpter-small.jpg" alt="OTG-Adapter"></li>
+<li>Ein JST-Adapter und -Kabel.</li>
+</ul>
+<div class="warn"><b class="t">&#9888; Jumper M0 / M1</b>Setzen Sie zum Konfigurieren des Moduls <b>beide Jumper</b> (M0 und M1 auf High). Entfernen Sie nach dem Speichern <b>beide Jumper</b>, um in den normalen Übertragungsmodus zurückzukehren.</div>
+<h2>Vorgehen</h2>
+<ol>
+<li>Trennen Sie die App von der Platine und öffnen Sie das Menü Ihres Moduls.</li>
+<li>Setzen Sie beide Jumper und schließen Sie das Modul an das Telefon an.</li>
+<li>Tippen Sie auf <span class="btn">Konfig abrufen</span>: Die App verbindet sich mit dem Modul (9600 Baud im Konfigurationsmodus) und zeigt seine Einstellungen an.</li>
+<li>Stellen Sie die Werte ein und tippen Sie auf <span class="btn">Konfig speichern</span>. Bei einem Fehler bricht das Speichern ab.</li>
+<li>Ziehen Sie das Modul ab, entfernen Sie die Jumper und wiederholen Sie dies mit dem zweiten Modul.</li>
+</ol>
+<h2>Einstellungen</h2>
+<dl>
+<dt>Adresse</dt><dd>Adresse des Moduls, 0 bis 65535.</dd>
+<dt>Kanal</dt><dd>Funkkanal, 0 bis 83; auf beiden Modulen identisch.</dd>
+<dt>Baud, Parität</dt><dd>Serielle Geschwindigkeit (38400, passend zur Platine) und Parität.</dd>
+<dt>Funk-Datenrate</dt><dd>Funk-Datenrate. Niedriger = größere Reichweite.</dd>
+<dt>Leistung</dt><dd>Sendeleistung.</dd>
+<dt>Paketgröße, Kanal-RSSI, Paket-RSSI, Übertragungsmodus, LBT, WOR-Zyklus, Schlüssel</dt><dd>Erweiterte Einstellungen (einige gibt es nur beim E220). Der Verschlüsselungsschlüssel muss auf beiden Modulen identisch sein.</dd>
+</dl>
+<div class="info">Module mit 30 dBm (1 W) ziehen viel Strom: Verwenden Sie für das Bodenmodul einen USB-Hub mit eigener Stromversorgung oder eine externe Batterie.</div>
+
+<div class="nav">
+<b>Hilfethemen</b>
+<ul>
+    <li><a href="help_de.html">Motor Gimbal Console – Hilfe</a></li>
+    <li><a href="help_gimbal_config_de.html">Gimbal-Konfiguration</a></li>
+    <li><a href="help_gimbal_status_de.html">Gimbal-Status</a></li>
+    <li><a href="help_telemetry_de.html">Telemetrie</a></li>
+    <li><a href="help_flight_de.html">Flüge</a></li>
+    <li><a href="help_reset_de.html">Zurücksetzen</a></li>
+    <li><a href="help_app_config_de.html">Anwendungseinstellungen</a></li>
+    <li><a href="help_bluetooth_de.html">Bluetooth-Modul auswählen</a></li>
+    <li><a href="help_configBT_de.html">Konfiguration des Bluetooth-Moduls</a></li>
+    <li><a href="help_config3DR_de.html">Konfiguration des 3DR-Moduls</a></li>
+    <li><a href="help_flash_firmware_de.html">Firmware flashen</a></li>
+    <li><a href="help_test_connection_de.html">Verbindung testen</a></li>
+</ul>
+</div>
+
+</body>
+</html>

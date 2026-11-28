@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konfiguracja gimbala</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
+    </style>
+</head>
+<body>
+
+<h1>Konfiguracja gimbala</h1>
+
+<p>Ten ekran pokazuje konfigurację odczytaną z płytki. Przesuń palcem w lewo lub w prawo, aby zmienić kartę (kropki na dole wskazują bieżącą kartę), zmień wartości i dotknij <img class="ic" src="images/icon_save.png" alt="save"> (zapisz), aby wysłać je do płytki. <img class="ic" src="images/icon_ok.png" alt="ok"> zamyka ekran bez wysyłania.</p>
+<div class="info">Płytka musi być zasilona i połączona. Przycisk <img class="ic" src="images/icon_save.png" alt="save"> staje się dostępny po pełnym odczytaniu konfiguracji.</div>
+
+<h2>Przesunięcia akcelerometru (tylko płytka MPU6050)</h2>
+<dl>
+<dt>AxOffset, AyOffset, AzOffset, GxOffset, GyOffset, GzOffset</dt>
+<dd>Korekty akcelerometru (A) i żyroskopu (G) dla każdej osi. Dozwolone wartości: od −32768 do 32767.</dd>
+<dt>Kalibruj</dt>
+<dd>Płytka sama mierzy przesunięcia, które są następnie ponownie odczytywane. Przed dotknięciem ustaw płytkę lub rakietę całkowicie nieruchomo i pionowo i nie ruszaj jej do końca.</dd>
+</dl>
+<p>Ta karta nie istnieje dla płytki BNO055, która kalibruje się sama.</p>
+
+<h2>Wartości PID</h2>
+<dl>
+<dt>KpX, KiX, KdX – KpY, KiY, KdY</dt>
+<dd>Wzmocnienia pętli stabilizacji osi X i Y (wartości od 0 do 100).<br>
+<b>Kp</b> (proporcjonalne): korekta proporcjonalna do błędu kąta. Zbyt duże – silnik oscyluje.<br>
+<b>Ki</b> (całkujące): usuwa stały błąd (asymetria, wiatr).<br>
+<b>Kd</b> (różniczkujące): tłumi szybkie ruchy i zmniejsza przeregulowanie.</dd>
+</dl>
+<div class="tip">Zmieniaj jedno wzmocnienie naraz, małymi krokami, i sprawdzaj reakcję gimbala na ziemi.</div>
+
+<h2>Ogólne</h2>
+<dl>
+<dt>nazwa wysokościomierza</dt><dd>Nazwa firmware (tylko do odczytu).</dd>
+<dt>Jednostki</dt><dd>Metry lub stopy dla wysokości zapisywanych przez płytkę.</dd>
+<dt>Częst. sygnału</dt><dd>Częstotliwość brzęczyka, od 20 do 20000 Hz.</dd>
+<dt>Prędkość transmisji</dt><dd>Prędkość portu szeregowego płytki (domyślnie 38400). Moduł Bluetooth lub radiowy musi używać tej samej prędkości, inaczej połączenie przestanie działać; aplikacja prosi o potwierdzenie zmiany.</dd>
+<dt>Rozdzielczość wysokościomierza</dt><dd>Nadpróbkowanie czujnika barometrycznego: od ULTRALOWPOWER (szybko, więcej szumu) do ULTRAHIGHRES (wolno, dokładniej).</dd>
+<dt>Rozmiar EEPROM</dt><dd>Rozmiar pamięci płytki (od 32 do 1024 kbit).</dd>
+<dt>Wysokość końca zapisu</dt><dd>Wysokość, poniżej której zapis kończy się podczas opadania (od 0 do 10000).</dd>
+<dt>Wykrywanie startu</dt><dd>Start wykrywany przez barometr (Baro) lub akcelerometr (Accel).</dd>
+<dt>Zakres żyroskopu / Zakres akcelerometru</dt><dd>Zakres pomiarowy żyroskopu (od ±250 do ±2000 °/s) i akcelerometru (od ±2 do ±16 g). Wybierz jedną z proponowanych wartości.</dd>
+<dt>Typ baterii</dt><dd>Używana bateria (nieznana, 2S 7,4 V, 9 V, 3S 11,1 V), wykorzystywana do ostrzeżenia o niskim stanie baterii.</dd>
+<dt>Limit czasu zapisu (s)</dt><dd>Maksymalny czas zapisu, od 0 do 32767 sekund.</dd>
+<dt>Typ telemetrii</dt><dd>Częstość ramek telemetrii: Fast, Medium, Slow lub Very slow. Przy modułach radiowych dalekiego zasięgu wybierz wolniejszą częstość.</dd>
+</dl>
+
+<h2>Serwo</h2>
+<dl>
+<dt>Serwo X min / maks, Serwo Y min / maks</dt>
+<dd>Granice wychylenia każdego serwa w stopniach (od 0 do 180, minimum mniejsze od maksimum). Zmniejsz je tak, aby mocowanie silnika nigdy nie dotykało konstrukcji.</dd>
+</dl>
+
+<h2>Kontrola przed wysłaniem</h2>
+<p>Przed wysłaniem aplikacja sprawdza każde pole. Jeśli wartość jest pusta lub poza zakresem, nic nie jest wysyłane, a okno <i>Konfiguracja nie została wysłana</i> wymienia pola do poprawienia.</p>
+<div class="warn"><b class="t">&#9888; Bezpieczeństwo</b>Po każdej zmianie sprawdź na stanowisku startowym, czy gimbal porusza się we właściwym kierunku: po przechyleniu rakiety silnik musi się wychylić, przeciwdziałając przechyłowi.</div>
+
+<div class="nav">
+<b>Tematy pomocy</b>
+<ul>
+    <li><a href="help_pl.html">Motor Gimbal Console – Pomoc</a></li>
+    <li><a href="help_gimbal_status_pl.html">Stan gimbala</a></li>
+    <li><a href="help_telemetry_pl.html">Telemetria</a></li>
+    <li><a href="help_flight_pl.html">Loty</a></li>
+    <li><a href="help_reset_pl.html">Reset</a></li>
+    <li><a href="help_app_config_pl.html">Ustawienia aplikacji</a></li>
+    <li><a href="help_bluetooth_pl.html">Wybór modułu Bluetooth</a></li>
+    <li><a href="help_configBT_pl.html">Konfiguracja modułu Bluetooth</a></li>
+    <li><a href="help_config3DR_pl.html">Konfiguracja modułu 3DR</a></li>
+    <li><a href="help_configLora_pl.html">Konfiguracja modułów LoRa (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_pl.html">Wgrywanie firmware</a></li>
+    <li><a href="help_test_connection_pl.html">Test połączenia</a></li>
+</ul>
+</div>
+
+</body>
+</html>

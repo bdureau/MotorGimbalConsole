@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estado del gimbal</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
+    </style>
+</head>
+<body>
+
+<h1>Estado del gimbal</h1>
+
+<p>Esta pantalla muestra en directo los valores enviados por la placa. Deslice hacia la izquierda o la derecha para pasar de una de las tres pestañas a otra. <img class="ic" src="images/icon_ok.png" alt="ok"> cierra la pantalla y detiene el envío de datos.</p>
+
+<h2>Valores de Ejes</h2>
+<dl>
+<dt>Giroscopios (deg/s)</dt><dd>Velocidad de rotación alrededor de los ejes X, Y y Z.</dd>
+<dt>Acelerómetros (m/s²)</dt><dd>Aceleración en cada eje. En reposo, el eje vertical indica unos 9,8 m/s² (la gravedad).</dd>
+<dt>Orientación (deg)</dt><dd>Ángulos de la placa calculados por el filtro de orientación.</dd>
+</dl>
+
+<h2>Otros sensores</h2>
+<dl>
+<dt>Temperatura(C°), Presión(mbar), Altitud(metros)</dt><dd>Valores del sensor barométrico.</dd>
+<dt>Voltaje de la batería (V)</dt><dd>Tensión de la batería de la placa. No vuele con la batería baja.</dd>
+<dt>Uso de EEPROM</dt><dd>Porcentaje de la memoria de vuelo ya utilizado.</dd>
+<dt>Número de vuelos</dt><dd>Número de vuelos guardados en la placa.</dd>
+</dl>
+
+<h2>Orientación del Cohete</h2>
+<p>Un cohete en 3D sigue en tiempo real la orientación de la placa, con las correcciones aplicadas al motor. Incline el cohete para comprobar los sensores y el sentido de los servos antes de un vuelo.</p>
+<div class="tip">Use esta pantalla en la rampa para comprobar que los sensores responden correctamente y que la batería está cargada.</div>
+
+<div class="nav">
+<b>Temas de ayuda</b>
+<ul>
+    <li><a href="help_es.html">Motor Gimbal Console – Ayuda</a></li>
+    <li><a href="help_gimbal_config_es.html">Configuración del gimbal</a></li>
+    <li><a href="help_telemetry_es.html">Telemetría</a></li>
+    <li><a href="help_flight_es.html">Vuelos</a></li>
+    <li><a href="help_reset_es.html">Restablecer</a></li>
+    <li><a href="help_app_config_es.html">Ajustes de la aplicación</a></li>
+    <li><a href="help_bluetooth_es.html">Elegir el módulo Bluetooth</a></li>
+    <li><a href="help_configBT_es.html">Configuración del módulo Bluetooth</a></li>
+    <li><a href="help_config3DR_es.html">Configuración del módulo 3DR</a></li>
+    <li><a href="help_configLora_es.html">Configuración de los módulos LoRa (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_es.html">Grabar el firmware</a></li>
+    <li><a href="help_test_connection_es.html">Probar la conexión</a></li>
+</ul>
+</div>
+
+</body>
+</html>

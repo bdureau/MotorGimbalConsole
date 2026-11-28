@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Az alkalmazás beállításai</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
+    </style>
+</head>
+<body>
+
+<h1>Az alkalmazás beállításai</h1>
+
+<p>Ezek a beállítások a telefonon futó alkalmazásra vonatkoznak, nem a panelre. Váltson a két lap között, majd koppintson a <img class="ic" src="images/icon_save.png" alt="save"> gombra a mentéshez. A <img class="ic" src="images/icon_default.png" alt="default"> visszaállítja az alapértékeket, a <img class="ic" src="images/icon_ok.png" alt="ok"> pedig mentés nélkül bezár.</p>
+
+<h2>1. lap – Alkalmazás</h2>
+<dl>
+<dt>Az alkalmazás nyelve</dt><dd>A <i>A telefon nyelve</i> a telefon nyelvét követi; kiválaszthatja az English, Français, Español, Italiano, Nederlands, Русский, Português, Polski, Deutsch vagy Magyar nyelvet is. A főképernyő azonnal az új nyelvre vált, amint visszatér rá.</dd>
+<dt>Görbék színe / Görbék háttérszíne</dt><dd>A görbék és a diagramok hátterének színe.</dd>
+<dt>Az alkalmazás mértékegységei</dt><dd>Méter vagy láb az alkalmazás által megjelenített magasságokhoz.</dd>
+<dt>Betűméret</dt><dd>A diagramok szövegmérete.</dd>
+<dt>Átviteli sebesség</dt><dd>Az USB-kapcsolat sebessége (egyeznie kell a panelével vagy a rádiómoduléval, alapértelmezés 38400).</dd>
+<dt>Kapcsolat típusa</dt><dd><i>bluetooth</i> vagy <i>usb</i> (OTG-kábel, például 3DR vagy LoRa földi modullal).</dd>
+<dt>Grafikus könyvtár</dt><dd>Diagramkönyvtár: MPAndroidChart vagy AFreeChart (csak Android 7 és régebbi rendszeren használatos).</dd>
+<dt>Teljes USB-támogatás</dt><dd>Engedélyezi a beállítást, az állapotot, a repüléseket és a visszaállítást USB-n. Törölje a jelölést, ha az USB csak rádiómodulon keresztüli telemetriára szolgál.</dd>
+<dt>Kézi rögzítés engedélyezése</dt><dd>A kézi rögzítést támogató panelekhez fenntartva; a jelenlegi gimbal-firmware-rel nincs hatása.</dd>
+</dl>
+
+<h2>2. lap – Telemetria beállítása</h2>
+<dl>
+<dt>Eseményjelölők</dt><dd>Válassza ki, mit mondjon be a hang a telemetria alatt: <i>Felszállás esemény</i>, <i>Magasság esemény</i> (magasság 5 mp-enként), <i>Csúcsponti magasság</i>, <i>Leszállás esemény</i>. A <i>Fékernyő esemény</i>, <i>Kiégés esemény</i> és <i>Figyelmeztetés esemény</i> eseményt a jelenlegi gimbal-firmware nem küldi.</dd>
+<dt>Telemetria hangja</dt><dd>A beszédszintetizátor hangja az alkalmazás nyelvén elérhető hangok közül.</dd>
+<dt>Hang tesztelése</dt><dd>Egy tesztmondatot mond a kiválasztott hangon.</dd>
+</dl>
+
+<div class="nav">
+<b>Súgótémák</b>
+<ul>
+    <li><a href="help_hu.html">Motor Gimbal Console – Súgó</a></li>
+    <li><a href="help_gimbal_config_hu.html">A gimbal beállítása</a></li>
+    <li><a href="help_gimbal_status_hu.html">A gimbal állapota</a></li>
+    <li><a href="help_telemetry_hu.html">Telemetria</a></li>
+    <li><a href="help_flight_hu.html">Repülések</a></li>
+    <li><a href="help_reset_hu.html">Visszaállítás</a></li>
+    <li><a href="help_bluetooth_hu.html">A Bluetooth-modul kiválasztása</a></li>
+    <li><a href="help_configBT_hu.html">A Bluetooth-modul beállítása</a></li>
+    <li><a href="help_config3DR_hu.html">A 3DR modul beállítása</a></li>
+    <li><a href="help_configLora_hu.html">A LoRa modulok beállítása (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_hu.html">Firmware írása</a></li>
+    <li><a href="help_test_connection_hu.html">Kapcsolat tesztelése</a></li>
+</ul>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voos</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
+    </style>
+</head>
+<body>
+
+<h1>Voos</h1>
+
+<h2>Lista de voos</h2>
+<p>Ao abrir <span class="btn">Voos</span>, a aplicação descarrega os voos guardados na placa (uma janela mostra o voo em leitura; <i>Cancelar</i> interrompe a transferência). Toque num voo da lista para o abrir. Se nenhum voo tiver sido gravado, uma mensagem informa-o.</p>
+
+<h2>Visualização de um voo</h2>
+<p>A visualização tem três separadores; deslize para a esquerda ou para a direita para mudar de separador.</p>
+<h3>Curvas</h3>
+<p>Traça os valores gravados em função do tempo. Toque em <img class="ic" src="images/icon_curve.png" alt="curve"> (visível apenas neste separador) para escolher as curvas:</p>
+<ul>
+<li>altitude, temperatura, pressão,</li>
+<li>Gravity X / Y / Z, Euler X / Y / Z, Yaw, Pitch, Roll (orientação),</li>
+<li>outputX / outputY (comandos enviados aos servos pelo PID),</li>
+<li>accelX / accelY / accelZ, velocidade e aceleração.</li>
+</ul>
+<p>Junte os dedos para ampliar o gráfico. Mostre apenas algumas curvas de cada vez para manter o gráfico legível.</p>
+<h3>Informação do voo</h3>
+<p>Resumo do voo: número do voo, número de amostras, altitude do apogeu, duração do voo, tempo de combustão, velocidade máxima, aceleração máxima, tempo até ao apogeu, altitude do principal, velocidade máxima de descida e velocidade de aterragem.</p>
+<dl>
+<dt>Exportar para CSV</dt><dd>Guarda os dados do voo em ficheiros CSV na pasta <i>Download/MotorGimbalConsoleFlights</i> do telefone, para os abrir numa folha de cálculo.</dd>
+<dt>Partilhar ficheiros</dt><dd>Cria um arquivo ZIP com os ficheiros do voo e abre a janela de partilha do Android (e-mail, mensagens, nuvem…).</dd>
+</dl>
+<h3>Reproduzir o voo</h3>
+<p>Reproduz o voo em 3D: o foguete assume ao longo do tempo a orientação gravada. O botão <span class="btn">REPRODUZIR / PAUSA</span> inicia ou pausa a reprodução.</p>
+
+<div class="nav">
+<b>Tópicos de ajuda</b>
+<ul>
+    <li><a href="help_pt.html">Motor Gimbal Console – Ajuda</a></li>
+    <li><a href="help_gimbal_config_pt.html">Configuração do gimbal</a></li>
+    <li><a href="help_gimbal_status_pt.html">Estado do gimbal</a></li>
+    <li><a href="help_telemetry_pt.html">Telemetria</a></li>
+    <li><a href="help_reset_pt.html">Repor</a></li>
+    <li><a href="help_app_config_pt.html">Definições da aplicação</a></li>
+    <li><a href="help_bluetooth_pt.html">Escolher o módulo Bluetooth</a></li>
+    <li><a href="help_configBT_pt.html">Configuração do módulo Bluetooth</a></li>
+    <li><a href="help_config3DR_pt.html">Configuração do módulo 3DR</a></li>
+    <li><a href="help_configLora_pt.html">Configuração dos módulos LoRa (E220 / E32)</a></li>
+    <li><a href="help_flash_firmware_pt.html">Gravar o firmware</a></li>
+    <li><a href="help_test_connection_pt.html">Testar a ligação</a></li>
+</ul>
+</div>
+
+</body>
+</html>

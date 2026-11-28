@@ -1,0 +1,429 @@
+<resources>
+    <string name="app_name">Motor Gimbal Console</string>
+
+    <!-- Config application -->
+    <string name="titre_application_pref">Preferências da aplicação</string>
+    <string name="Yes">Sim</string>
+    <string name="No">Não</string>
+    <!-- Config screen -->
+    <string name="title_activity_console_tab_config">Configuração da consola</string>
+    <string name="tab_text_1">Separador 1</string>
+    <string name="tab_text_2">Separador 2</string>
+    <string name="title_activity_console_tab_status">Estado da consola</string>
+    <string name="msg9">Alterou a velocidade de transmissão (baud rate), o altímetro poderá não conseguir ligar-se. Tem a certeza?</string>
+    <string name="conf_msg1">dados não prontos</string>
+    <string name="conf_msg2">Não foi possível enviar a configuração, tente novamente</string>
+    <!-- About -->
+    <string name="dismiss_about">Fechar</string>
+    <string name="version">Versão do Gimbal:</string>
+    <string name="about_screen">Acerca de</string>
+
+    <!-- app config -->
+    <string name="save_config">Guardar</string>
+    <string name="dismiss_config">Fechar</string>
+    <string name="default_config">Configuração predefinida</string>
+    <string name="application_langage_config">Idioma da aplicação</string>
+    <string name="graph_color_config">Cor das curvas</string>
+    <string name="application_units_config">Unidades da aplicação</string>
+    <string name="graph_back_color_config">Cor de fundo das curvas</string>
+    <string name="font_size">Tamanho da letra</string>
+    <string name="baud_rate">Baud rate</string>
+    <string name="connection_type">Tipo de ligação</string>
+    <string name="upload">enviar</string>
+    <string name="dismiss_tabconfig">Fechar</string>
+    <string name="graphiclib_type">Biblioteca gráfica </string>
+
+    <!-- Reset screen -->
+    <string name="dismiss_reset">Fechar</string>
+    <string name="clear_flights">Apagar voos</string>
+    <string name="reset_msg1">Vai apagar todos os dados de voo. Tem a certeza de que o pretende fazer?</string>
+    <string name="reset_msg2">Vai repor a configuração do altímetro. Tem a certeza de que o pretende fazer?</string>
+    <string name="reset_msg3">Vai apagar o seu último voo. Tem a certeza de que o pretende fazer?</string>
+
+    <!-- Bluetooth-->
+    <string name="select_device_to_use">Selecione o dispositivo a utilizar</string>
+    <string name="show_paired_devices">Mostrar dispositivos emparelhados</string>
+    <string name="no_paired_device">Nenhum dispositivo Bluetooth emparelhado encontrado.</string>
+    <!-- Main Screen-->
+    <string name="connect_disconnect">Ligar</string>
+    <string name="gimbal_config">Config.\nGimbal</string>
+    <string name="gimbal_status">Estado\nGimbal</string>
+    <string name="gimbal_fight">Voos</string>
+    <string name="gimbal_reset">Repor</string>
+    <string name="those_functions_will_reset_the_altimeter">Estas funções vão repor o altímetro</string>
+    <string name="restore_alti_config">Repor config. do altímetro</string>
+
+    <!-- app config tab 1-->
+    <string name="accelerometer_offsets">Offsets do acelerómetro</string>
+    <string name="axoffset">AxOffset</string>
+    <string name="ayoffset">AyOffset</string>
+    <string name="azoffset">AzOffset</string>
+    <string name="gxoffset">GxOffset</string>
+    <string name="gyoffset">GyOffset</string>
+    <string name="gzoffset">GzOffset</string>
+    <string name="calibration">Calibração</string>
+    <string name="cancel_calibration">Cancelar</string>
+
+    <!-- app config tab 2-->
+    <string name="pid_values">Valores PID</string>
+    <string name="kpx">KpX</string>
+    <string name="kix">KiX</string>
+    <string name="kdx">KdX</string>
+    <string name="kpy">KpY</string>
+    <string name="kiy">KiY</string>
+    <string name="kdy">KdY</string>
+    <!-- app config tab 3-->
+    <string name="general">Geral</string>
+    <string name="alti_name">nome do altímetro</string>
+    <string name="units">Unidades</string>
+    <string name="beep_freq">Freq. do sinal sonoro</string>
+    <string name="baudrate">Baud rate</string>
+    <string name="altimeterresolution">Resolução do altímetro</string>
+    <string name="eepromsize">Tamanho da EEPROM</string>
+    <string name="endrecordaltitude">Altitude de fim de gravação</string>
+    <string name="launch_detect">Deteção do lançamento</string>
+    <string name="accelero_range">Gama do acelerómetro</string>
+    <string name="gyro_range">Gama do giroscópio</string>
+    <string name="baro">Baro</string>
+    <string name="accel">Acel.</string>
+
+
+    <!-- app config tab 4-->
+    <string name="servo">Servo</string>
+    <string name="servo_x_min">Servo X Mín</string>
+    <string name="servo_x_max">Servo X Máx</string>
+    <string name="servo_y_min">Servo Y Mín</string>
+    <string name="servo_y_max">Servo Y Máx</string>
+    <!-- app status -->
+    <string name="dismiss_tab_status">Fechar</string>
+    <string name="recording_tab_status">Gravar</string>
+    <string name="stop_recording_tab_status">Parar</string>
+    <!-- app status tab 1-->
+    <string name="axis_values">Valores dos eixos</string>
+    <string name="gyroscopes_deg_s">Giroscópios (°/s)</string>
+    <string name="accelerometers_m_s_2">Acelerómetros (m/s^2)</string>
+    <string name="orientation_deg">Orientação (°)</string>
+    <string name="calibrate_tabconfig">Calibrar</string>
+    <!-- app status tab 2-->
+    <string name="other_sensors">Outros sensores</string>
+    <string name="temperature_c">Temperatura (°C):</string>
+    <string name="pressure_mbar">Pressão (mbar):</string>
+    <string name="altitude_meters">Altitude (metros):</string>
+    <string name="battery_voltage_v">Tensão da bateria (V):</string>
+    <!-- app status tab 3-->
+    <string name="rocket_orientation">Orientação do foguete</string>
+
+    <!-- menu-->
+    <string name="application_settings">Definições da aplicação</string>
+    <string name="help">Ajuda</string>
+    <string name="bluetooth_device">Dispositivo Bluetooth</string>
+    <string name="about">Acerca de</string>
+
+    <!-- main screen msg-->
+    <string name="MS_msg1">A ligar…</string>
+    <string name="MS_msg2">Aguarde, por favor!!!</string>
+    <string name="MS_msg3">Falha na ligação. É um Bluetooth SPP? Tente novamente.</string>
+    <string name="MS_msg4">Ligado.</string>
+    <string name="disconnect">Desligar</string>
+    <string name="MS_msg5">Falha na ligação</string>
+    <string name="MS_cancel">Cancelar</string>
+    <string name="gimbal_telemetry">Telemetria</string>
+
+    <!-- Flights list -->
+    <string name="Flight_list">Lista de voos</string>
+    <string name="Flight_list_cancel">Cancelar</string>
+    <string name="msg7">A obter os voos…</string>
+    <string name="msg8">Aguarde, por favor!!!</string>
+    <string name="FL_msg9">Nenhum voo foi gravado</string>
+
+    <!-- flight list view -->
+    <string name="Meters_fview">Metros</string>
+    <string name="Feet_fview">Pés</string>
+    <string name="dismiss_flight_list">Fechar</string>
+    <string name="dismiss_flight_list_view">Fechar</string>
+    <string name="close">Fechar</string>
+    <string name="Altitude_time">Altitude / Tempo</string>
+    <string name="Time_fv">Tempo (ms)</string>
+    <string name="Altitude">Altitude</string>
+    <string name="select_curves">Mostrar</string>
+    <string name="play">Reproduzir</string>
+    <string name="playF_dismiss">Fechar</string>
+    <string name="fv_cancel">Cancelar</string>
+    <string name="fv_ok">OK</string>
+    <string name="flight_data_title">Dados de voo a mostrar</string>
+
+    <!-- flash firmware -->
+    <string name="msg10">A gravar o firmware…</string>
+    <string name="msg11">Aguarde, por favor!!!</string>
+    <string name="msg12">Envio: </string>
+    <string name="msg13">Não é possível abrir</string>
+    <string name="msg14">Envio: Início \n</string>
+    <string name="msg15">Envio: Falhou\n</string>
+    <string name="msg16">Envio: Concluído com sucesso\n</string>
+    <string name="msg17">Envio cancelado\n</string>
+    <string name="msg18">Erro: </string>
+    <string name="msg19">A gravar o firmware de recuperação…: </string>
+    <string name="firmware_cancel">Cancelar</string>
+    <string name="firmware_dismiss">Fechar</string>
+    <string name="recover_firmware">Recuperar firmware</string>
+    <string name="flash_firmware">Gravar firmware</string>
+    <string name="select_altimeter_model">Selecione o modelo da sua placa:</string>
+    <string name="after_complete_upload">Quando o envio terminar, poderá gravar o firmware definitivo</string>
+    <string name="flight_list_cancel">Cancelar</string>
+    <string name="flight_retrieval_canceled">A obtenção dos voos foi cancelada pelo utilizador</string>
+    <string name="flight_have_been_recorded">Nenhum voo foi gravado</string>
+    <string name="main_screen_actity">Cancelar</string>
+    <string name="title_activity_flight_view_maps">Mapa</string>
+    <string name="detect_firmware">Detetar firmware</string>
+    <string name="msg_detect_firmware">A tentar detetar o firmware!!!</string>
+
+    <!-- app config -->
+    <string name="dismiss_app_config">Fechar</string>
+    <string name="unit_meter">Metros</string>
+    <string name="unit_feet">Pés</string>
+    <string name="lang_english">Inglês</string>
+    <string name="lang_french">Francês</string>
+    <string name="lang_phone">Idioma do telefone</string>
+    <string name="FullUSBSupport">Suporte USB completo</string>
+
+    <string name="color_black">PRETO</string>
+    <string name="color_white">BRANCO</string>
+    <string name="color_magenta">MAGENTA</string>
+    <string name="color_blue">AZUL</string>
+    <string name="color_yellow">AMARELO</string>
+    <string name="color_green">VERDE</string>
+    <string name="color_gray">CINZENTO</string>
+    <string name="color_cyan">CIANO</string>
+    <string name="color_dkgray">CINZENTO ESCURO</string>
+    <string name="color_ltgray">CINZENTO CLARO</string>
+    <string name="color_red">VERMELHO</string>
+
+    <string name="phone_english">Inglês</string>
+    <string name="phone_french">Francês</string>
+    <string name="phone_language">Idioma do telefone</string>
+    <string name="config_unit_meters">Metros</string>
+    <string name="config_unit_feet">Pés</string>
+
+    <string name="select_bluetooth_device">Selecionar o dispositivo Bluetooth</string>
+    <string name="reset_settings">Repor definições</string>
+    <string name="help_screen">Ajuda</string>
+    <string name="flight_view">Visualização do voo</string>
+    <string name="play_flight">Reproduzir o voo</string>
+    <string name="flight_name">Voo</string>
+
+    <!-- Telemetry -->
+    <string name="stop_telemetry">Parar a telemetria</string>
+    <string name="start_telemetry">Iniciar a telemetria</string>
+    <string name="current_phase">Fase atual</string>
+    <string name="altitude">Altitude</string>
+    <string name="event_time">Hora do evento</string>
+    <string name="lift_off">Descolagem</string>
+    <string name="apogee_drogue">Apogeu/drogue</string>
+    <string name="main_chute">Paraquedas principal</string>
+    <string name="landed">Aterrado</string>
+    <string name="max_speed">Velocidade máx.</string>
+    <string name="current_altitude">Altitude atual</string>
+    <string name="dis">desligar</string>
+    <string name="telemetry_screen">Telemetria</string>
+    <string name="telemetry_alt_time">Altitude/Tempo</string>
+    <string name="telemetry_apogee">apogeu</string>
+    <string name="rocket_has_landed">o foguete aterrou</string>
+    <string name="telemetry">telemetria</string>
+
+    <string name="telemetry_voice">Voz da telemetria</string>
+    <string name="test_telemetry_voice">Testar a voz</string>
+    <string name="telemetry_config">Configuração da telemetria</string>
+    <string name="apogee_altitude_event">Altitude do apogeu</string>
+    <string name="drogue_event">Evento drogue</string>
+    <string name="altitude_event">Evento de altitude</string>
+    <string name="landing_event">Evento de aterragem</string>
+    <string name="burnout_event">Evento de fim de combustão</string>
+    <string name="warning_event">Evento de aviso</string>
+    <string name="liftoff_event">Evento de descolagem</string>
+
+    <!--telemetry module config -->
+    <string name="m3DR_load_cfg">A carregar a configuração do módulo 3DR</string>
+    <string name="m3DR_retrieving_cfg">A obter a configuração</string>
+    <string name="m3DR_no_errors">Dados guardados sem erros\n A executar AT&amp;W</string>
+    <string name="m3DR_we_have_errors">Ocorreu um erro\n nada foi guardado\n Tente novamente</string>
+    <string name="m3DR_saving_cancelled">A gravação foi cancelada</string>
+    <string name="m3DR_run_command">A executar o comando </string>
+    <string name="m3DR_cancel_retrieve">A cancelar a obtenção</string>
+    <string name="m3DR_run_at0">A executar o comando AT0 para sair do modo AT</string>
+    <string name="m3DR_run_save">A executar os comandos de gravação</string>
+    <string name="m3DR_save_cfg">A guardar a configuração</string>
+    <string name="m3DR_Cancel">Cancelar</string>
+    <string name="m3DR_attempt_con">A tentar ligar ao módulo 3DR</string>
+    <string name="m3DR_attempt_con2">Tentativa de ligação a:</string>
+    <string name="m3DR_connect_ok">Ligação bem-sucedida a:</string>
+    <string name="m3DR_failed_con">Falha na ligação.\n Desligue o USB e volte a ligá-lo\n Reinicie a aplicação\n E tente novamente</string>
+    <string name="m3DR_connecting">A ligar</string>
+    <string name="configure_telemetry_module">Configurar o módulo de telemetria</string>
+    <string name="m3DR_version">Versão:</string>
+    <string name="rssi">RSSI:</string>
+    <string name="format">Formato:</string>
+    <string name="baud">Baud</string>
+    <string name="air_speed">Velocidade rádio</string>
+    <string name="net_id">ID da rede</string>
+    <string name="tx_power">Potência TX</string>
+    <string name="ecc">ECC</string>
+    <string name="op_resend">Op Resend</string>
+    <string name="rts_cts">RTS CTS</string>
+    <string name="mavlink">Mavlink</string>
+    <string name="lbt_rssi">LBT RSSI</string>
+    <string name="min_freq">Freq. mín.</string>
+    <string name="max_freq">Freq. máx.</string>
+    <string name="nbr_of_channels">N.º de canais</string>
+    <string name="duty_cycle">Ciclo de trabalho</string>
+    <string name="max_win_ms">Janela máx. (ms)</string>
+    <string name="retrieve_config">Obter config.</string>
+    <string name="m3DR_save_config">Guardar config.</string>
+    <string name="flash_firmware_msg">Gravar firmware</string>
+    <string name="flash_firmware_long_msg">Isto permite gravar o firmware da sua placa para garantir que é compatível com esta aplicação. Precisa de um cabo TTL e de um adaptador para ligar a placa ao telefone. Consulte a ajuda online</string>
+    <string name="flash_firmware_ok">OK</string>
+    <string name="firmware_ver_detected">Versão de firmware detetada: </string>
+    <string name="firmware_file_not_found">ficheiro não encontrado: </string>
+    <string name="firmware_starting">A iniciar…</string>
+    <string name="dr_config_msg">Isto permite configurar um módulo de telemetria 3DR. Precisa de um cabo TTL e de um adaptador para ligar o módulo 3DR ao telefone. Consulte a ajuda online</string>
+    <string name="dr_config_title">Configuração do módulo 3DR</string>
+    <string name="dr_config_ok">OK</string>
+    <string name="saving_cancelled">A gravação foi cancelada</string>
+    <string name="_3dr_settings">Definições 3DR…</string>
+    <string name="eeprom_use">Utilização da EEPROM</string>
+    <string name="nbr_of_flights">N.º de voos</string>
+    <string name="retrieving_flight">A obter o voo:</string>
+    <string name="flight_retrieve_canceled">A obtenção dos voos foi cancelada pelo utilizador</string>
+    <string name="delete_last_flight">Apagar o último voo</string>
+    <string name="bt_settings">Definições BT…</string>
+    <string name="configure_bluetooth_module">Configurar o módulo Bluetooth</string>
+    <string name="module">Módulo:</string>
+    <string name="bt_baud_rate">Baud rate:</string>
+    <string name="pin">PIN:</string>
+    <string name="bt_info_msg">Isto permite configurar um módulo Bluetooth. Precisa de um cabo TTL e de um adaptador para ligar o módulo Bluetooth ao telefone. Consulte a ajuda online</string>
+    <string name="bt_info_title">Configuração do módulo Bluetooth</string>
+    <string name="bt_info_ok">OK</string>
+    <string name="loading_bt_config_msg">A carregar a configuração do módulo Bluetooth</string>
+    <string name="module_name">Nome do módulo:</string>
+    <string name="save_curves_title">Info</string>
+    <string name="save_curve_ok">OK</string>
+    <string name="save_curve_msg">Os seguintes ficheiros foram guardados em: </string>
+    <string name="curves_saved_msg">Curvas de voo guardadas</string>
+
+    <string name="flight_info">Informação do voo</string>
+    <string name="apogee_altitude">Altitude do apogeu</string>
+    <string name="max_velocity">Velocidade máx.</string>
+    <string name="main_alti">Altitude do principal</string>
+    <string name="flight_duration">Duração do voo</string>
+    <string name="burn_time">Tempo de combustão</string>
+    <string name="max_acceleration">Aceleração máx.</string>
+    <string name="time_to_apogee">Tempo até ao apogeu</string>
+    <string name="max_descent_speed">Velocidade máx. de descida</string>
+    <string name="landing_speed">Velocidade de aterragem</string>
+    <string name="flight_nbr">Voo n.º</string>
+    <string name="nbr_of_sample">Amostras</string>
+
+    <!--curves name -->
+    <string name="curve_altitude">altitude</string>
+    <string name="curve_temperature">temperatura</string>
+    <string name="curve_pressure">pressão</string>
+    <string name="curve_latitude">latitude</string>
+    <string name="curve_longitude">longitude</string>
+    <string name="curve_speed">velocidade</string>
+    <string name="curve_accel">aceleração</string>
+
+    <string name="flash_advice_msg">A versão do firmware do altímetro pode ser incompatível, considere gravar novamente a sua placa</string>
+    <string name="unsuported_firmware_msg">Firmware não suportado</string>
+    <string name="BatteryType">Tipo de bateria</string>
+    <string name="config_unknown">desconhecido</string>
+    <string name="usb_device_attached">Dispositivo USB ligado</string>
+    <string name="test_connection_info_msg">Isto permite testar a fiabilidade da ligação</string>
+    <string name="test_connection_info_title">Info</string>
+    <string name="test_start">Iniciar</string>
+    <string name="percentage_of_errors">Percentagem de erros:</string>
+    <string name="nbr_packets_not_ok">N.º de pacotes com erro:</string>
+    <string name="nbr_received_ok">N.º recebidos corretamente:</string>
+    <string name="nbr_packets_received">N.º de pacotes recebidos:</string>
+    <string name="nbr_packets_sent">N.º de pacotes enviados:</string>
+    <string name="test_your_connection">Teste a sua ligação</string>
+    <string name="test_stop">Parar</string>
+    <string name="recording_timeout_sec">Tempo limite de gravação (s)</string>
+    <string name="failed_to_create_file_msg">Não foi possível criar os ficheiros de voo</string>
+    <string name="export_to_csv">Exportar para CSV</string>
+
+
+    <!-- Lora module-->
+    <string name="lora_configure_module_title">Configurar o módulo LoRa</string>
+    <string name="lora_module_channel">Canal:</string>
+    <string name="lora_module_trans_mode">Modo de transmissão:</string>
+    <string name="lora_module_address">Endereço:</string>
+    <string name="lora_module_channel_rssi">RSSI do canal</string>
+    <string name="lora_module_key">Chave:</string>
+    <string name="lora_module_parity">Paridade</string>
+    <string name="lora_module_wor_cycle">Ciclo WOR</string>
+    <string name="lora_module_lbt">LBT:</string>
+    <string name="lora_module_air_rate">Velocidade rádio:</string>
+    <string name="lora_module_power">Potência:</string>
+    <string name="lora_module_packet_rssi">RSSI do pacote:</string>
+    <string name="lora_module_packet_size">Tamanho do pacote:</string>
+    <string name="lora_module_config_msg">Isto permite configurar os módulos de telemetria LoRa</string>
+    <string name="lora_module_config_msg_title">Configuração do módulo de telemetria LoRa</string>
+    <string name="lora_module_config_button_ok">OK</string>
+    <string name="lora_module_loading_config_msg">A carregar a configuração do módulo LoRa</string>
+    <string name="lora_module_channel_msg">O canal do módulo não pode estar vazio</string>
+    <string name="lora_module_invalid_channel">O canal é inválido</string>
+    <string name="lora_module_channel_value_msg">O canal deve estar entre 0 e 83</string>
+    <string name="lora_module_address_empty_msg">O endereço do módulo não pode estar vazio</string>
+    <string name="lora_module_address_range">O endereço deve estar entre 0 e 65535</string>
+    <string name="lora_module_address_invalid">O endereço é inválido</string>
+    <string name="lora_module_updating_address_msg">A atualizar o endereço do módulo</string>
+    <string name="lora_module_updating_msg2">A atualizar a velocidade série, a paridade e a velocidade rádio</string>
+    <string name="lora_module_updating_msg3">A atualizar o pacote, o ruído RSSI e a potência de transmissão</string>
+    <string name="lora_module_updating_msg4">A atualizar o canal</string>
+    <string name="lora_module_updating_msg5">A atualizar o byte RSSI, o modo de transmissão, o LBT e o ciclo WOR</string>
+    <string name="lora_module_updating_msg6">A atualizar a chave</string>
+    <string name="lora_module_connecting_msg">A tentar ligar ao módulo LoRa</string>
+    <!-- bluetooth messages -->
+    <string name="BT_msg1">Dispositivo Bluetooth não disponível</string>
+    <string name="BT_msg2">Nenhum dispositivo Bluetooth emparelhado encontrado.</string>
+
+    <string name="unit_time">tempo (ms)</string>
+    <string name="unit_time_seconde">tempo (s)</string>
+    <string name="unit_time_minutes">tempo (min)</string>
+    <string name="allow_manual_recording">Permitir gravação manual</string>
+    <string name="lora_e220_settings">Definições LoRa E220…</string>
+    <string name="lora_e32_settings">Definições LoRa E32…</string>
+    <string name="test_connection">Testar a ligação</string>
+
+    <string name="credit_goes_to_philippe_huguenin_bergenat_n_for_all_the_testing">Agradecimentos a Philippe Huguenin-Bergenat \n por todos os testes</string>
+    <string name="do_you_want_to_connect_to_module">Pretende ligar-se ao módulo</string>
+    <string name="no">Não</string>
+    <string name="flash_nfirmware">Gravar\nfirmware</string>
+    <string name="about_button">Acerca de</string>
+
+    <!-- Bluetooth device selection (SearchBluetooth) -->
+    <string name="BT_msg3">Permissão Bluetooth recusada: não é possível listar os módulos emparelhados.</string>
+    <string name="BT_msg4">O Bluetooth tem de estar ativado para selecionar o módulo da placa.</string>
+    <!-- Gimbal configuration checks before upload (GimbalConfigValidator) -->
+    <string name="cfg_err_title">Configuração não enviada</string>
+    <string name="cfg_err_empty_fields">Estes campos estão vazios ou não são números válidos: %1$s</string>
+    <string name="cfg_err_servo">Servo %1$s: o mínimo (%2$s) deve ser inferior ao máximo (%3$s), ambos entre 0 e 180°.</string>
+    <string name="cfg_err_pid">%1$s = %2$s: um ganho PID deve estar entre 0 e 100.</string>
+    <string name="cfg_err_offset">%1$s = %2$s: um offset deve estar entre -32768 e 32767.</string>
+    <string name="cfg_err_sensor_range">Gama %1$s: escolha um dos valores propostos.</string>
+    <string name="cfg_err_beep">Frequência do sinal sonoro %1$s Hz: deve estar entre 20 e 20000 Hz.</string>
+    <string name="cfg_err_end_record">Altitude de fim de gravação %1$s: deve estar entre 0 e 10000.</string>
+    <string name="cfg_err_timeout">Tempo limite de gravação %1$s: deve estar entre 0 e 32767.</string>
+    <!-- Telemetry voice test (application settings) -->
+    <string name="test_voice_sentence">Os altímetros Bearaltimeter são os melhores</string>
+    <!-- Labels formerly hard-coded in the layouts / code -->
+    <string name="menu_share">Partilhar</string>
+    <string name="share_files">Partilhar ficheiros</string>
+    <string name="firmware_info">Info do firmware</string>
+    <string name="telemetry_type">Tipo de telemetria</string>
+    <string name="firmware_label">Firmware:</string>
+    <string name="flash_speed_baud">Velocidade de gravação (baud):</string>
+    <string name="play_button">REPRODUZIR</string>
+    <string name="pause_button">PAUSA</string>
+    <string name="firmware_list_title">Estão disponíveis os seguintes firmwares:</string>
+    <string name="lora_e32_configure_title">Configurar o módulo LoRa E32</string>
+</resources>

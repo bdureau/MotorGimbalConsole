@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firmware írása</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
+    </style>
+</head>
+<body>
+
+<h1>Firmware írása</h1>
+
+<p>Ez a képernyő a telefonról írja a firmware-t a gimbal panelbe (STM32), hogy a panel kompatibilis legyen az alkalmazás ezen verziójával. Csak akkor érhető el, ha az alkalmazás nincs csatlakoztatva.</p>
+<h2>Szükséges eszközök</h2>
+<ul>
+<li>USB-TTL-kábel<br><img src="images/ttl_cable-small.jpg" alt="TTL-kábel"></li>
+<li>OTG-adapter a telefonhoz<br><img src="images/usb_adpter-small.jpg" alt="OTG-adapter"></li>
+<li>Kábel az RX / TX / GND vezetékekhez.</li>
+</ul>
+<h2>Képernyő</h2>
+<dl>
+<dt>Firmware</dt><dd>Válassza ki a panelt: <i>Gimbal</i> (MPU6050), <i>Gimbal_bno055</i>, <i>Gimbal_BMP280</i> vagy <i>Gimbal_bno055_BMP280</i>. Megjelenik a panel fényképe.</dd>
+<dt>Írási sebesség (baud)</dt><dd>A firmware írásának sebessége (alapértelmezés 115200; ha az írás sikertelen, próbáljon alacsonyabb sebességet).</dd>
+<dt>Firmware írása</dt><dd>Megírja a kiválasztott firmware-t.</dd>
+<dt>Firmware-infó</dt><dd>Felsorolja az alkalmazásban található firmware-fájlokat.</dd>
+<dt>Firmware felismerése</dt><dd>Beolvassa a panelen lévő firmware-t, és kiválasztja a megfelelő panelt.</dd>
+<dt>Firmware helyreállítása</dt><dd>Helyreállító firmware-t ír, amely törli a sérült konfigurációt. Ezután írja meg újra a normál firmware-t.</dd>
+</dl>
+<p><b>Gimbal (MPU6050)</b><br><img src="images/altiGimbal-small.jpg" alt="Gimbal MPU6050"></p>
+<p><b>Gimbal (BNO055)</b><br><img src="images/altiGimbal-bno055-small.jpg" alt="Gimbal BNO055"></p>
+<h2>Teendők</h2>
+<ol>
+<li>Csatlakoztassa az USB-TTL-kábelt a panelhez, az OTG-adaptert pedig a telefonhoz.</li>
+<li>Válassza ki a panelének megfelelő firmware-t.</li>
+<li>Tegye a <b>BOOT0</b> jumpert jobbra (programozási állás).<br><img src="images/stm32-prog2-small.jpg" alt="BOOT0 jobbra"></li>
+<li>Nyomja meg a panel <b>Reset</b> gombját.</li>
+<li>Koppintson a <span class="btn">Firmware írása</span> gombra, és várja meg a végét (<i>Feltöltés: sikeres</i>).</li>
+<li>Tegye vissza a <b>BOOT0</b> jumpert balra (normál állás).<br><img src="images/stm32-prog1-small.jpg" alt="BOOT0 balra"></li>
+<li>Nyomja meg újra a <b>Reset</b> gombot: a panel az új firmware-rel indul.</li>
+</ol>
+<div class="warn"><b class="t">&#9888; Figyelem</b>A panelének megfelelő firmware-t válassza, és írás közben soha ne húzza ki a kábelt.</div>
+
+<div class="nav">
+<b>Súgótémák</b>
+<ul>
+    <li><a href="help_hu.html">Motor Gimbal Console – Súgó</a></li>
+    <li><a href="help_gimbal_config_hu.html">A gimbal beállítása</a></li>
+    <li><a href="help_gimbal_status_hu.html">A gimbal állapota</a></li>
+    <li><a href="help_telemetry_hu.html">Telemetria</a></li>
+    <li><a href="help_flight_hu.html">Repülések</a></li>
+    <li><a href="help_reset_hu.html">Visszaállítás</a></li>
+    <li><a href="help_app_config_hu.html">Az alkalmazás beállításai</a></li>
+    <li><a href="help_bluetooth_hu.html">A Bluetooth-modul kiválasztása</a></li>
+    <li><a href="help_configBT_hu.html">A Bluetooth-modul beállítása</a></li>
+    <li><a href="help_config3DR_hu.html">A 3DR modul beállítása</a></li>
+    <li><a href="help_configLora_hu.html">A LoRa modulok beállítása (E220 / E32)</a></li>
+    <li><a href="help_test_connection_hu.html">Kapcsolat tesztelése</a></li>
+</ul>
+</div>
+
+</body>
+</html>

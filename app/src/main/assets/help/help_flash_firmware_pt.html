@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gravar o firmware</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.5; padding: 12px; color: #212121; }
+        h1 { font-size: 1.4em; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 6px; }
+        h2 { font-size: 1.2em; color: #0D47A1; margin-top: 18px; }
+        h3 { font-size: 1.05em; color: #37474F; margin-top: 14px; }
+        .info { background-color: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px; margin: 12px 0; }
+        .tip { background-color: #E8F5E9; border-left: 4px solid #388E3C; padding: 10px; margin: 12px 0; }
+        .warn { background-color: #FFEBEE; border-left: 4px solid #D32F2F; padding: 10px; margin: 12px 0; }
+        .warn b.t { color: #D32F2F; display: block; margin-bottom: 4px; }
+        dt { font-weight: bold; color: #0277BD; margin-top: 8px; }
+        dd { margin: 2px 0 6px 16px; }
+        .btn { font-weight: bold; color: #0277BD; }
+        img { vertical-align: middle; margin: 4px 6px 4px 0; max-width: 100%; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 4px; }
+        img.ic { width: 26px; height: 26px; margin: 0 3px; }
+        .nav { margin-top: 24px; padding-top: 8px; border-top: 1px solid #B0BEC5; font-size: 0.95em; }
+        .nav a { color: #1565C0; }
+    </style>
+</head>
+<body>
+
+<h1>Gravar o firmware</h1>
+
+<p>Este ecrã grava o firmware na placa gimbal (STM32) a partir do telefone, para que a placa seja compatível com esta versão da aplicação. Só está disponível quando a aplicação não está ligada.</p>
+<h2>Material necessário</h2>
+<ul>
+<li>Um cabo USB-TTL<br><img src="images/ttl_cable-small.jpg" alt="Cabo TTL"></li>
+<li>Um adaptador OTG para o telefone<br><img src="images/usb_adpter-small.jpg" alt="Adaptador OTG"></li>
+<li>Um cabo para RX / TX / GND.</li>
+</ul>
+<h2>Ecrã</h2>
+<dl>
+<dt>Firmware</dt><dd>Escolha a sua placa: <i>Gimbal</i> (MPU6050), <i>Gimbal_bno055</i>, <i>Gimbal_BMP280</i> ou <i>Gimbal_bno055_BMP280</i>. É mostrada uma fotografia da placa.</dd>
+<dt>Velocidade de gravação (baud)</dt><dd>Velocidade usada para gravar o firmware (115200 por predefinição; experimente uma velocidade mais baixa se a gravação falhar).</dd>
+<dt>Gravar firmware</dt><dd>Grava o firmware escolhido.</dd>
+<dt>Info do firmware</dt><dd>Lista os ficheiros de firmware incluídos na aplicação.</dd>
+<dt>Detetar firmware</dt><dd>Lê o firmware presente na placa e seleciona a placa correspondente.</dd>
+<dt>Recuperar firmware</dt><dd>Grava um firmware de recuperação que apaga uma configuração corrompida. Depois grave de novo o firmware normal.</dd>
+</dl>
+<p><b>Gimbal (MPU6050)</b><br><img src="images/altiGimbal-small.jpg" alt="Gimbal MPU6050"></p>
+<p><b>Gimbal (BNO055)</b><br><img src="images/altiGimbal-bno055-small.jpg" alt="Gimbal BNO055"></p>
+<h2>Procedimento</h2>
+<ol>
+<li>Ligue o cabo USB-TTL à placa e o adaptador OTG ao telefone.</li>
+<li>Escolha o firmware da sua placa.</li>
+<li>Coloque o jumper <b>BOOT0</b> à direita (posição de programação).<br><img src="images/stm32-prog2-small.jpg" alt="BOOT0 à direita"></li>
+<li>Prima o botão <b>Reset</b> da placa.</li>
+<li>Toque em <span class="btn">Gravar firmware</span> e aguarde o fim (<i>Envio: Concluído com sucesso</i>).</li>
+<li>Volte a colocar o jumper <b>BOOT0</b> à esquerda (posição normal).<br><img src="images/stm32-prog1-small.jpg" alt="BOOT0 à esquerda"></li>
+<li>Prima de novo <b>Reset</b>: a placa arranca com o novo firmware.</li>
+</ol>
+<div class="warn"><b class="t">&#9888; Atenção</b>Escolha o firmware correspondente à sua placa e nunca desligue o cabo durante a gravação.</div>
+
+<div class="nav">
+<b>Tópicos de ajuda</b>
+<ul>
+    <li><a href="help_pt.html">Motor Gimbal Console – Ajuda</a></li>
+    <li><a href="help_gimbal_config_pt.html">Configuração do gimbal</a></li>
+    <li><a href="help_gimbal_status_pt.html">Estado do gimbal</a></li>
+    <li><a href="help_telemetry_pt.html">Telemetria</a></li>
+    <li><a href="help_flight_pt.html">Voos</a></li>
+    <li><a href="help_reset_pt.html">Repor</a></li>
+    <li><a href="help_app_config_pt.html">Definições da aplicação</a></li>
+    <li><a href="help_bluetooth_pt.html">Escolher o módulo Bluetooth</a></li>
+    <li><a href="help_configBT_pt.html">Configuração do módulo Bluetooth</a></li>
+    <li><a href="help_config3DR_pt.html">Configuração do módulo 3DR</a></li>
+    <li><a href="help_configLora_pt.html">Configuração dos módulos LoRa (E220 / E32)</a></li>
+    <li><a href="help_test_connection_pt.html">Testar a ligação</a></li>
+</ul>
+</div>
+
+</body>
+</html>

@@ -1,5 +1,7 @@
 package com.motorgimbalconsole.config.ModulesConfig;
 
+import java.util.ArrayList;
+import com.motorgimbalconsole.utils.UnsavedChanges;
 import android.content.Context;
 import com.motorgimbalconsole.ConsoleApplication;
 import androidx.appcompat.app.AppCompatActivity;
@@ -31,14 +33,19 @@ import com.physicaloid.lib.Physicaloid;
 
 import java.nio.ByteBuffer;
 
-/**
+/*
  * @description: This allows the configuration of Lora E32 Ebytes telemetry modules from an Android
  * phone or tablet using a ttl cable.
  * This is not perfect code but should work. Feel free to re-use it for your own project.
  * Make sure that you report any bugs or suggestions so that it can be improved
  * @author: boris.dureau@neuf.fr
  **/
-public class ConfigLoraE32 extends AppCompatActivity {
+public class ConfigLoraE32 extends AppCompatActivity implements UnsavedChanges.Host {
+
+    // Fields as read from the module, to detect unsaved modifications on exit
+    private ArrayList<String> loadedConfig = null;
+    // The save was requested from the "unsaved changes" dialog: close once saved
+    private boolean closeAfterSave = false;
     Physicaloid mPhysicaloid;
     public String TAG = "ConfigLoraE32.class";
     private Button btRetrieveConfig, btSaveConfig;
@@ -72,6 +79,8 @@ public class ConfigLoraE32 extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_config_lorae32);
+        // Back button / back gesture (OnBackPressedDispatcher): offer to save the modifications
+        UnsavedChanges.install(this, this);
 
         btRetrieveConfig = (Button) findViewById(R.id.butLoraRetrieveConfig);
         btSaveConfig = (Button) findViewById(R.id.butLoraSaveConfig);
@@ -326,13 +335,22 @@ public class ConfigLoraE32 extends AppCompatActivity {
     }
 
 
-    public void onClickDismiss(View v) {
-        finish();
-    }
     @Override
-    public void onBackPressed() {
-        Log.d(TAG, "onBackPressed()");
-        finish();
+    public boolean hasUnsavedChanges() {
+        return btSaveConfig.isEnabled() && loadedConfig != null
+                && !loadedConfig.equals(UnsavedChanges.snapshot(findViewById(android.R.id.content)));
+    }
+
+    @Override
+    public void saveThenClose() {
+        closeAfterSave = true;
+        onClickSaveConfig(null);
+    }
+
+
+    public void onClickDismiss(View v) {
+        // close the screen, offering to save the modifications
+        UnsavedChanges.requestClose(this, this);
     }
     @Override
     public void onDestroy() {
@@ -556,6 +574,8 @@ public class ConfigLoraE32 extends AppCompatActivity {
             if (!cancelled & error == 0) {
                 EnableUI();
                 btSaveConfig.setEnabled(true);
+                // Reference for the unsaved changes check, taken once the fields are filled
+                getWindow().getDecorView().post(() -> loadedConfig = UnsavedChanges.snapshot(findViewById(android.R.id.content)));
             }
         }
     }
@@ -703,7 +723,13 @@ public class ConfigLoraE32 extends AppCompatActivity {
             if (!cancelled & error == 0) {
                 DisableUI();
                 btSaveConfig.setEnabled(false);
+                loadedConfig = null;
+                if (closeAfterSave) {
+                    finish();
+                    return;
+                }
             }
+            closeAfterSave = false; // failed or cancelled: stay on the screen
             if (cancelled)
                 msg(cancelMsg);
         }

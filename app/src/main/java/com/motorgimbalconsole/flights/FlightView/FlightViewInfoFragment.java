@@ -39,7 +39,7 @@ import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 
-/**
+/*
  * FlightViewInfoFragment.java
  *
  * Fragment presenting the post-flight statistics of a model rocket flight: flight duration,
@@ -876,7 +876,7 @@ public class FlightViewInfoFragment extends Fragment {
             return line == null ? Double.NaN : line[0];
         }
 
-        /**
+        /*
          * Least-squares straight line y = a * t + b over samples [from, to).
          *
          * @return {a, b, sumOfSquaredErrors}, or null if the segment is degenerate

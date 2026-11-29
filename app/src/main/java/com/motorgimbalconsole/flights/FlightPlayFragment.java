@@ -21,7 +21,7 @@ import org.afree.data.xy.XYSeriesCollection;
 import processing.android.PFragment;
 import processing.core.PApplet;
 
-/**
+/*
  * FlightPlayFragment.java
  *
  * Fragment handling the 3D playback simulation of rocket flight telemetry.
@@ -273,4 +273,4 @@ public class FlightPlayFragment extends Fragment {
             rocketRenderer = null;
         }
     }
-}
+}

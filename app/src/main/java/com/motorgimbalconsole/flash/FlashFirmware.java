@@ -1,13 +1,13 @@
 package com.motorgimbalconsole.flash;
 
-/**
+/*
  *   @description: This is used to flash the altimeter firmware from the Android device using an OTG cable
  *   so that the store Android application is compatible with altimeter. This works with the
  *   ATMega328 based altimeters as well as the STM32 based altimeters
  *
  *   @author: boris.dureau@neuf.fr
  *
- **/
+ */
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -675,4 +675,4 @@ public class FlashFirmware extends AppCompatActivity {
         }
         return super.onOptionsItemSelected(item);
     }
-}
+}

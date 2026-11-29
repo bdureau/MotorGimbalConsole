@@ -433,4 +433,13 @@
     <string name="pause_button">PAUSE</string>
     <string name="firmware_list_title">Les firmwares suivants sont disponibles :</string>
     <string name="lora_e32_configure_title">Configurer le module Lora E32</string>
+    <!-- Configuration screens: unsaved changes / restore defaults -->
+    <string name="unsaved_changes_title">Modifications non sauvegardées</string>
+    <string name="unsaved_changes_msg">La configuration a été modifiée. Voulez-vous la sauvegarder avant de quitter ?</string>
+    <string name="unsaved_changes_save">Sauvegarder</string>
+    <string name="unsaved_changes_discard">Ne pas sauvegarder</string>
+    <string name="unsaved_changes_cancel">Annuler</string>
+    <string name="restore_default_title">Restaurer la configuration par défaut</string>
+    <string name="restore_default_msg">Tous les réglages de cet écran vont être remplacés par leurs valeurs par défaut. Rien n\'est enregistré tant que vous ne sauvegardez pas la configuration. Voulez-vous continuer ?</string>
+    <string name="restore_default_confirm">Restaurer</string>
 </resources>

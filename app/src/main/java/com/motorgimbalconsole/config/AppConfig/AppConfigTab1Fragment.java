@@ -9,13 +9,13 @@ import android.widget.CheckBox;
 import android.widget.Spinner;
 
 import androidx.annotation.Nullable;
-import androidx.fragment.app.Fragment;
+import com.motorgimbalconsole.config.ConfigTabFragment;
 
 import com.motorgimbalconsole.ConsoleApplication;
 import com.motorgimbalconsole.R;
 import com.motorgimbalconsole.config.AppConfigData;
 
-/**
+/*
  * AppConfigTab1Fragment.java
  *
  * @author boris.dureau@neuf.fr
@@ -24,7 +24,7 @@ import com.motorgimbalconsole.config.AppConfigData;
  * font size, graphic library, connection type (Bluetooth or USB), USB baud rate, full USB
  * support and manual recording options.
  */
-public class AppConfigTab1Fragment extends Fragment {
+public class AppConfigTab1Fragment extends ConfigTabFragment {  // tracks the modifications of the user
     private Spinner spAppLanguage, spGraphColor, spAppUnit, spGraphBackColor, spFontSize, spBaudRate;
     private Spinner spConnectionType,spGraphicsLibType;
     private CheckBox cbFullUSBSupport, cbAllowManualRecording;

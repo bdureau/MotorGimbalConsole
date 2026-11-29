@@ -44,7 +44,7 @@ import com.motorgimbalconsole.telemetry.TelemetryStatusFragment.GimbalRocketView
 import java.util.ArrayList;
 import java.util.List;
 
-/**
+/*
  * GimbalTelemetryTabActivity.java
  *
  * @author boris.dureau@neuf.fr

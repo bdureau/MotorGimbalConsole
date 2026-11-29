@@ -1,6 +1,6 @@
 package com.motorgimbalconsole;
 
-/**
+/*
  * ============================================================================
  * Project: MotorGimbalConsole / BearConsole
  * Class: ShareHandler

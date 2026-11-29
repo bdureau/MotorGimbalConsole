@@ -19,10 +19,10 @@ import com.motorgimbalconsole.R;
 import java.io.IOException;
 import java.io.InputStream;
 
-/**
+/*
  * @description: This read and display the html help file
  * @author: boris.dureau@neuf.fr
- **/
+ */
 
 public class HelpActivity extends AppCompatActivity {
     private static final String HELP_ASSET_DIR = "help/";

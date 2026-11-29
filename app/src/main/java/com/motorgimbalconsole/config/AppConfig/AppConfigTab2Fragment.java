@@ -16,14 +16,14 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
-import androidx.fragment.app.Fragment;
+import com.motorgimbalconsole.config.ConfigTabFragment;
 
 import com.motorgimbalconsole.ConsoleApplication;
 import com.motorgimbalconsole.R;
 
 import java.util.Locale;
 
-/**
+/*
  * AppConfigTab2Fragment.java
  *
  * @author boris.dureau@neuf.fr
@@ -32,7 +32,7 @@ import java.util.Locale;
  * events that are announced (lift-off, burnout, apogee, drogue, landing, altitude, warnings)
  * and the voice, with a button to test it.
  */
-public class AppConfigTab2Fragment extends Fragment {
+public class AppConfigTab2Fragment extends ConfigTabFragment {  // tracks the modifications of the user
     private CheckBox cbDrogueEvent, cbAltitudeEvent, cbLandingEvent;
     private CheckBox cbBurnoutEvent, cbWarningEvent, cbApogeeAltitude;
     private CheckBox cbLiftOffEvent;
@@ -109,11 +109,17 @@ public class AppConfigTab2Fragment extends Fragment {
     }
 
     public void setVoices(String itemsVoices[]) {
+        // The voice list arrives after the tab is displayed (text to speech initialisation):
+        // filling it is not a modification of the user
+        final boolean modifiedBefore = isModified();
         nbrVoices = itemsVoices.length;
         ArrayAdapter<String> adapterVoice = new ArrayAdapter<String>(this.getActivity(), android.R.layout.simple_spinner_dropdown_item, itemsVoices);
         spTelemetryVoice.setAdapter(adapterVoice);
         if (BT.getAppConf().getTelemetryVoice() < nbrVoices)
             spTelemetryVoice.setSelection(BT.getAppConf().getTelemetryVoice());
+        if (!modifiedBefore) {
+            resetBaseline();
+        }
     }
 
     public void setTelemetryVoice(int value) {

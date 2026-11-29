@@ -31,10 +31,10 @@ import java.util.concurrent.Executors;
 
 import static java.lang.Math.abs;
 
-/**
+/*
  *   @description: This retrieve the flight list
  *   @author: boris.dureau@neuf.fr
- **/
+ */
 public class FlightListActivity extends AppCompatActivity {
     public static String SELECTED_FLIGHT = "MyFlight";
 
@@ -262,4 +262,4 @@ public class FlightListActivity extends AppCompatActivity {
             }
         });
     }
-}
+}

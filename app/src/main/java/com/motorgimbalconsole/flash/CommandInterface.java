@@ -1,5 +1,5 @@
 package com.motorgimbalconsole.flash;
-/**
+/*
  *   @description: This is used to flash the STM32 altimeter firmware from the Android device using an OTG cable
  *   so that the store Android application is compatible with the altimeter.
  *   Not that this is an Android port of the stm32loader.py done by myself as I could not find anything on the internet!!!
@@ -7,7 +7,7 @@ package com.motorgimbalconsole.flash;
  *
  *   @author: boris.dureau@neuf.fr
  *
- **/
+ */
 import com.google.android.gms.common.util.IOUtils;
 import com.physicaloid.lib.Physicaloid;
 

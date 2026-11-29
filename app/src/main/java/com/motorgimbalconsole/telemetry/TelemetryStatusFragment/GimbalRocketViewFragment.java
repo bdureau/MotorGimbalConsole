@@ -15,7 +15,7 @@ import com.motorgimbalconsole.utils.Rocket;
 import processing.android.PFragment;
 import processing.core.PApplet;
 
-/**
+/*
  * GimbalRocketViewFragment.java
  *
  * @author boris.dureau@neuf.fr

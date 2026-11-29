@@ -38,10 +38,10 @@ import com.motorgimbalconsole.telemetry.TelemetryStatusFragment.GimbalRocketView
 import java.util.ArrayList;
 import java.util.List;
 
-/**
+/*
  * @description: Gimbal real time telemetry
  * @author: boris.dureau@neuf.fr
- **/
+ */
 public class GimbalTabStatusActivity extends AppCompatActivity {
     public String TAG = "GimbalTabStatusActivity";
     private ViewPager mViewPager;

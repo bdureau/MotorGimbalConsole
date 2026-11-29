@@ -424,4 +424,13 @@
     <string name="pause_button">PAUZE</string>
     <string name="firmware_list_title">De volgende firmwares zijn beschikbaar:</string>
     <string name="lora_e32_configure_title">Lora E32-module configureren</string>
+    <!-- Configuration screens: unsaved changes / restore defaults -->
+    <string name="unsaved_changes_title">Niet-opgeslagen wijzigingen</string>
+    <string name="unsaved_changes_msg">De configuratie is gewijzigd. Wilt u ze opslaan voordat u afsluit?</string>
+    <string name="unsaved_changes_save">Opslaan</string>
+    <string name="unsaved_changes_discard">Niet opslaan</string>
+    <string name="unsaved_changes_cancel">Annuleren</string>
+    <string name="restore_default_title">Standaardconfiguratie herstellen</string>
+    <string name="restore_default_msg">Alle instellingen van dit scherm worden vervangen door hun standaardwaarden. Er wordt niets opgeslagen totdat u de configuratie opslaat. Wilt u doorgaan?</string>
+    <string name="restore_default_confirm">Herstellen</string>
 </resources>

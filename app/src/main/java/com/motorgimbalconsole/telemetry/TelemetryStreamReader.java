@@ -5,7 +5,7 @@ import android.util.Log;
 import com.motorgimbalconsole.ConsoleApplication;
 import com.motorgimbalconsole.utils.BackgroundTask;
 
-/**
+/*
  * TelemetryStreamReader.java
  *
  * @author boris.dureau@neuf.fr

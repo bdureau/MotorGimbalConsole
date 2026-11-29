@@ -20,14 +20,14 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.UUID;
 
-/**
+/*
  *   @description: This class has all the methods to deal with your bluetooth connection
  *   (classic Bluetooth SPP / RFCOMM link to the HC-05 / HC-06 module of the board).
  *   All methods are null-safe: calling them before connect() or after Disconnect() does
  *   nothing instead of throwing a NullPointerException (only IOException was caught before,
  *   so a write after a lost connection crashed the application).
  *   @author: boris.dureau@neuf.fr
- **/
+ */
 public class BluetoothConnection {
     BluetoothDevice device;
     BluetoothAdapter myBluetooth = null;

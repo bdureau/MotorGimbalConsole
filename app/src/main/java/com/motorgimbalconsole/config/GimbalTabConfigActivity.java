@@ -32,6 +32,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.motorgimbalconsole.utils.UnsavedChanges;
 import com.motorgimbalconsole.ConsoleApplication;
 import com.motorgimbalconsole.R;
 import com.motorgimbalconsole.ShareHandler;
@@ -47,12 +48,12 @@ import com.motorgimbalconsole.help.HelpActivity;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
+/*
  * @description: Gimbal configuration. This is done with several tabs so that it can be manageable
  * on a small screen
  * @author: boris.dureau@neuf.fr
- **/
-public class GimbalTabConfigActivity extends AppCompatActivity {
+ */
+public class GimbalTabConfigActivity extends AppCompatActivity implements UnsavedChanges.Host {
     private ViewPager mViewPager;
     SectionsPageAdapter adapter;
     GimbalConfigTab1Fragment configPage1 = null;
@@ -91,8 +92,8 @@ public class GimbalTabConfigActivity extends AppCompatActivity {
         btnDismiss.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
-                finish();      //exit the  activity
+                // exit the activity, offering to upload the modifications
+                UnsavedChanges.requestClose(GimbalTabConfigActivity.this, GimbalTabConfigActivity.this);
             }
         });
         btnUpload = (Button) findViewById(R.id.butUpload);
@@ -104,6 +105,9 @@ public class GimbalTabConfigActivity extends AppCompatActivity {
                 sendConfig();
             }
         });
+
+        // Back button / back gesture: same as the close button
+        UnsavedChanges.install(this, this);
 
         if (savedInstanceState == null && myBT.getConnected()) {
             // First opening: re-read the board configuration in the background (it used to be
@@ -197,8 +201,29 @@ public class GimbalTabConfigActivity extends AppCompatActivity {
         linearDots=findViewById(R.id.idConsoleConfigLinearDots);
         agregaIndicateDots(0, adapter.getCount());
         viewPager.setAdapter(adapter);
+        // Keep every tab alive: the values typed in a tab must not be lost (nor ignored by
+        // sendConfig() and by the unsaved changes check) when the user swipes to another tab
+        viewPager.setOffscreenPageLimit(adapter.getCount());
 
         viewPager.addOnPageChangeListener(viewListener);
+    }
+
+    @Override
+    public boolean hasUnsavedChanges() {
+        if (adapter == null) {
+            return false; // configuration not loaded yet
+        }
+        return (configPage1 != null && configPage1.isModified())
+                || (configPage2 != null && configPage2.isModified())
+                || (configPage3 != null && configPage3.isModified())
+                || (configPage4 != null && configPage4.isModified());
+    }
+
+    @Override
+    public void saveThenClose() {
+        // Uploads to the board and closes the screen if it succeeds; invalid values are
+        // reported and the screen stays open
+        sendConfig();
     }
 
     public void agregaIndicateDots(int pos, int nbr){
@@ -674,4 +699,4 @@ public class GimbalTabConfigActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
-}
+}

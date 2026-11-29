@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
+/*
  * FlightData.java
  *
  * Manages collections of flight telemetry series and datasets for rocket avionics analysis.
@@ -181,4 +181,4 @@ public class FlightData {
 
         return dataset;
     }
-}
+}

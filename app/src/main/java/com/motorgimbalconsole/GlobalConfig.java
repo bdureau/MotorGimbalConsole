@@ -8,7 +8,7 @@ import android.graphics.Color;
 
 import com.motorgimbalconsole.config.AppConfigData;
 
-/**
+/*
  * GlobalConfig.java
  *
  * @author boris.dureau@neuf.fr
@@ -384,4 +384,4 @@ public class GlobalConfig {
         public static int AfreeChart =0;
         public static int MPChart =1;
     }
-}
+}

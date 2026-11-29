@@ -5,10 +5,10 @@ import android.content.Context;
 import com.motorgimbalconsole.ConsoleApplication;
 import com.motorgimbalconsole.R;
 
-/**
+/*
  *   @description: This class define all the values for the application conf drop down
  *   @author: boris.dureau@neuf.fr
- **/
+ */
 public class AppConfigData {
     private Context context;
     private String[] itemsLanguages = null;

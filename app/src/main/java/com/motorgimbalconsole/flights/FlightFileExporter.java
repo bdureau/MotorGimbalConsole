@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
-/**
+/*
  * FlightFileExporter.java
  *
  * @author boris.dureau@neuf.fr

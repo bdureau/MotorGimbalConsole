@@ -7,7 +7,7 @@ import android.util.Log;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/**
+/*
  * BackgroundTask.java
  *
  * @author boris.dureau@neuf.fr

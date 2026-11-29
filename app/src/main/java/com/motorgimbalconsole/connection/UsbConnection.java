@@ -13,7 +13,7 @@ import java.io.InputStream;
 //import java.util.HashMap;
 //import java.util.Map;
 import java.util.concurrent.ArrayBlockingQueue;
-/**
+/*
  *   @description: USB serial link to the gimbal board (CDC / FTDI / CH340... adapters through
  *   the felhr usbserial library). Exposes the received bytes as an InputStream so that the
  *   rest of the application reads Bluetooth and USB the same way.
@@ -21,7 +21,7 @@ import java.util.concurrent.ArrayBlockingQueue;
  *   instead of crashing (the screens call write() / clearInput() during their lifecycle even
  *   when the board has been unplugged).
  *   @author: boris.dureau@neuf.fr
- **/
+ */
 
 public class UsbConnection {
 

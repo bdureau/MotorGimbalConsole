@@ -426,4 +426,13 @@
     <string name="pause_button">PAUZA</string>
     <string name="firmware_list_title">Dostępne są następujące wersje firmware:</string>
     <string name="lora_e32_configure_title">Konfiguruj moduł LoRa E32</string>
+    <!-- Configuration screens: unsaved changes / restore defaults -->
+    <string name="unsaved_changes_title">Niezapisane zmiany</string>
+    <string name="unsaved_changes_msg">Konfiguracja została zmieniona. Czy chcesz ją zapisać przed wyjściem?</string>
+    <string name="unsaved_changes_save">Zapisz</string>
+    <string name="unsaved_changes_discard">Nie zapisuj</string>
+    <string name="unsaved_changes_cancel">Anuluj</string>
+    <string name="restore_default_title">Przywróć konfigurację domyślną</string>
+    <string name="restore_default_msg">Wszystkie ustawienia tego ekranu zostaną zastąpione wartościami domyślnymi. Nic nie zostanie zapisane, dopóki nie zapiszesz konfiguracji. Czy chcesz kontynuować?</string>
+    <string name="restore_default_confirm">Przywróć</string>
 </resources>

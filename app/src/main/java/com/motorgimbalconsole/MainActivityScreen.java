@@ -46,7 +46,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 
-/**
+/*
  * @description: Main screen (dashboard) of the Motor Gimbal Console application.
  *
  * Responsibilities:
@@ -67,7 +67,7 @@ import java.util.concurrent.Executors;
  * operations never overlap. The UI is updated only once each operation has completed.
  *
  * @author: boris.dureau@neuf.fr
- **/
+ */
 public class MainActivityScreen extends AppCompatActivity {
 
     private static final String TAG = "MainActivityScreen";
@@ -825,4 +825,4 @@ public class MainActivityScreen extends AppCompatActivity {
             return false;
         }
     }
-}
+}

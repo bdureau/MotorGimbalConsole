@@ -23,7 +23,7 @@ import org.afree.data.xy.XYSeriesCollection;
 
 import java.util.ArrayList;
 
-/**
+/*
  * FlightViewMpFragment.java
  *
  * @author boris.dureau@neuf.fr

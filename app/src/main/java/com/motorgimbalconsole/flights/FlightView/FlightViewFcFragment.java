@@ -25,7 +25,7 @@ import org.afree.data.xy.XYSeriesCollection;
 import org.afree.graphics.SolidColor;
 import org.afree.graphics.geom.Font;
 
-/**
+/*
  * FlightViewFcFragment.java
  *
  * @author boris.dureau@neuf.fr

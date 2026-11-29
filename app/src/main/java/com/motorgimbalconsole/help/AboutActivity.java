@@ -14,10 +14,10 @@ import com.motorgimbalconsole.ConsoleApplication;
 import com.motorgimbalconsole.R;
 
 
-/**
+/*
 *   @description: just an about screen
 *   @author: boris.dureau@neuf.fr
-**/
+*/
 public class AboutActivity extends AppCompatActivity {
 
     Button btnDismiss;

@@ -426,4 +426,13 @@
     <string name="pause_button">SZÜNET</string>
     <string name="firmware_list_title">A következő firmware-ek érhetők el:</string>
     <string name="lora_e32_configure_title">LoRa E32 modul beállítása</string>
+    <!-- Configuration screens: unsaved changes / restore defaults -->
+    <string name="unsaved_changes_title">Nem mentett módosítások</string>
+    <string name="unsaved_changes_msg">A konfiguráció módosult. Szeretné menteni kilépés előtt?</string>
+    <string name="unsaved_changes_save">Mentés</string>
+    <string name="unsaved_changes_discard">Nem mentem</string>
+    <string name="unsaved_changes_cancel">Mégse</string>
+    <string name="restore_default_title">Alapértelmezett konfiguráció visszaállítása</string>
+    <string name="restore_default_msg">A képernyő összes beállítása az alapértékére cserélődik. Semmi sem kerül mentésre, amíg nem menti a konfigurációt. Folytatja?</string>
+    <string name="restore_default_confirm">Visszaállítás</string>
 </resources>

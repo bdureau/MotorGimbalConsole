@@ -6,7 +6,7 @@ import androidx.fragment.app.FragmentManager;
 
 import java.util.function.Supplier;
 
-/**
+/*
  * PagerFragments.java
  *
  * @author boris.dureau@neuf.fr

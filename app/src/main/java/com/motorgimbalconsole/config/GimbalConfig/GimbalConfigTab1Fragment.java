@@ -16,13 +16,13 @@ import android.widget.Button;
 import android.widget.EditText;
 
 import androidx.annotation.Nullable;
-import androidx.fragment.app.Fragment;
+import com.motorgimbalconsole.config.ConfigTabFragment;
 
 import com.motorgimbalconsole.ConsoleApplication;
 import com.motorgimbalconsole.R;
 import com.motorgimbalconsole.config.GimbalConfigData;
 
-/**
+/*
  * GimbalConfigTab1Fragment.java
  *
  * @author boris.dureau@neuf.fr
@@ -31,7 +31,7 @@ import com.motorgimbalconsole.config.GimbalConfigData;
  * gyroscope offsets, and the calibration command ("c;") that measures them on the board and
  * reads them back. getInvalidFields() reports the empty or non numeric offsets.
  */
-public class GimbalConfigTab1Fragment extends Fragment {
+public class GimbalConfigTab1Fragment extends ConfigTabFragment {  // tracks the modifications of the user
     private static final String TAG = "Tab1Fragment";
     private boolean ViewCreated = false;
     private EditText txtViewAxOffset, txtViewAyOffset, txtViewAzOffset;
@@ -243,6 +243,9 @@ public class GimbalConfigTab1Fragment extends Fragment {
                 setGxOffsetValue(GimbalCfg.getGxOffset());
                 setGyOffsetValue(GimbalCfg.getGyOffset());
                 setGzOffsetValue(GimbalCfg.getGzOffset());
+                // The board measured and stored these offsets itself: they are not a
+                // modification waiting to be uploaded
+                resetBaseline();
                 alert.dismiss();
             }
         }

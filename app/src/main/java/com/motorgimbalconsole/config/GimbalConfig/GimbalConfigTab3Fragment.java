@@ -13,13 +13,13 @@ import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
-import androidx.fragment.app.Fragment;
+import com.motorgimbalconsole.config.ConfigTabFragment;
 
 import com.motorgimbalconsole.ConsoleApplication;
 import com.motorgimbalconsole.R;
 import com.motorgimbalconsole.config.GimbalConfigData;
 
-/**
+/*
  * GimbalConfigTab3Fragment.java
  *
  * @author boris.dureau@neuf.fr
@@ -29,7 +29,7 @@ import com.motorgimbalconsole.config.GimbalConfigData;
  * altitude, lift-off detection, gyroscope and accelerometer ranges, battery type, recording
  * timeout and telemetry type).
  */
-public class GimbalConfigTab3Fragment extends Fragment {
+public class GimbalConfigTab3Fragment extends ConfigTabFragment {  // tracks the modifications of the user
     private static final String TAG = "Tab3Fragment";
     private boolean ViewCreated = false;
     private String[] itemsBaudRate;

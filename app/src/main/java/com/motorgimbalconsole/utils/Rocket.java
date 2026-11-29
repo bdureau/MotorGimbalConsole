@@ -7,7 +7,7 @@ import processing.core.PApplet;
 import processing.core.PFont;
 import processing.core.PImage;
 
-/**
+/*
  * @description: Gimbal rocket 3D attitude renderer using Processing Android.
  * Renders the rocket with exact geometric alignment (nose cone and nozzle flush with fuselage),
  * roll-detection checkerboard texture, and original avionics rotation axes.

@@ -1,11 +1,11 @@
 package com.motorgimbalconsole.config;
 
-/**
+/*
  *
  *   @description: Gimbal configuration
  *   @author: boris.dureau@neuf.fr
  *
- **/
+ */
 public class GimbalConfigData {
 
     //Gimbal config variables

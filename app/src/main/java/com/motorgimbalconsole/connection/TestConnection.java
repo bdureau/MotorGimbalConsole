@@ -24,7 +24,7 @@ import com.motorgimbalconsole.help.AboutActivity;
 import com.motorgimbalconsole.help.HelpActivity;
 import com.motorgimbalconsole.R;
 
-/**
+/*
  * TestConnection.java
  *
  * @author boris.dureau@neuf.fr

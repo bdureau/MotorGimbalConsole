@@ -10,13 +10,13 @@ import android.view.ViewGroup;
 import android.widget.EditText;
 
 import androidx.annotation.Nullable;
-import androidx.fragment.app.Fragment;
+import com.motorgimbalconsole.config.ConfigTabFragment;
 
 import com.motorgimbalconsole.ConsoleApplication;
 import com.motorgimbalconsole.R;
 import com.motorgimbalconsole.config.GimbalConfigData;
 
-/**
+/*
  * GimbalConfigTab4Fragment.java
  *
  * @author boris.dureau@neuf.fr
@@ -25,7 +25,7 @@ import com.motorgimbalconsole.config.GimbalConfigData;
  * angle, in degrees) of the X and Y gimbal servos. The limits are checked by
  * GimbalConfigValidator before upload.
  */
-public class GimbalConfigTab4Fragment extends Fragment {
+public class GimbalConfigTab4Fragment extends ConfigTabFragment {  // tracks the modifications of the user
     private static final String TAG = "Tab4Fragment";
     private boolean ViewCreated = false;
 

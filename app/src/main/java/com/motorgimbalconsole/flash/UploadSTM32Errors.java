@@ -1,6 +1,6 @@
 package com.motorgimbalconsole.flash;
 
-/**
+/*
  * UploadSTM32Errors.java
  *
  * @author boris.dureau@neuf.fr

@@ -2,7 +2,7 @@ package com.motorgimbalconsole.flash;
 
 import com.physicaloid.lib.Physicaloid;
 
-/**
+/*
  * FirmwareInfo.java
  *
  * @author boris.dureau@neuf.fr

@@ -23,7 +23,7 @@ import com.motorgimbalconsole.R;
 
 import java.util.ArrayList;
 
-/**
+/*
  * GimbalMpFlightFragment.java
  *
  * @author boris.dureau@neuf.fr

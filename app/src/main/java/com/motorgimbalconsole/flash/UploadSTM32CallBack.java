@@ -1,6 +1,6 @@
 package com.motorgimbalconsole.flash;
 
-/**
+/*
  * UploadSTM32CallBack.java
  *
  * @author boris.dureau@neuf.fr

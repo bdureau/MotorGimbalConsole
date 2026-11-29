@@ -47,7 +47,7 @@ import java.util.List;
 
 //import static java.lang.Math.abs;
 
-/**
+/*
  * FlightViewTabActivity.java
  *
  * @author boris.dureau@neuf.fr
@@ -485,4 +485,4 @@ public class FlightViewTabActivity extends AppCompatActivity {
         }
         return super.onOptionsItemSelected(item);
     }
-}
+}

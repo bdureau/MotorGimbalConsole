@@ -10,13 +10,13 @@ import android.view.ViewGroup;
 import android.widget.EditText;
 
 import androidx.annotation.Nullable;
-import androidx.fragment.app.Fragment;
+import com.motorgimbalconsole.config.ConfigTabFragment;
 
 import com.motorgimbalconsole.ConsoleApplication;
 import com.motorgimbalconsole.R;
 import com.motorgimbalconsole.config.GimbalConfigData;
 
-/**
+/*
  * GimbalConfigTab2Fragment.java
  *
  * @author boris.dureau@neuf.fr
@@ -26,7 +26,7 @@ import com.motorgimbalconsole.config.GimbalConfigData;
  * hundredths. A decimal comma is accepted; getInvalidFields() reports the empty or non
  * numeric gains.
  */
-public class GimbalConfigTab2Fragment extends Fragment {
+public class GimbalConfigTab2Fragment extends ConfigTabFragment {  // tracks the modifications of the user
     private static final String TAG = "Tab2Fragment";
     private boolean ViewCreated = false;
     private EditText editTxtKpX, editTxtKiX, editTxtKdX;

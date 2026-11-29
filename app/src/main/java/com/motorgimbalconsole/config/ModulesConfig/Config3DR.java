@@ -1,5 +1,7 @@
 package com.motorgimbalconsole.config.ModulesConfig;
 
+import java.util.ArrayList;
+import com.motorgimbalconsole.utils.UnsavedChanges;
 import android.content.Context;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -31,7 +33,7 @@ import com.motorgimbalconsole.R;
 
 import com.physicaloid.lib.Physicaloid;
 
-/**
+/*
  * Config3DR.java
  *
  * @author boris.dureau@neuf.fr
@@ -40,7 +42,12 @@ import com.physicaloid.lib.Physicaloid;
  * serial adapter: reads the radio parameters with the ATI / ATS commands, lets the user edit
  * them (frequency range, power, air speed, net ID...) and writes them back to the radio.
  */
-public class Config3DR extends AppCompatActivity {
+public class Config3DR extends AppCompatActivity implements UnsavedChanges.Host {
+
+    // Fields as read from the module, to detect unsaved modifications on exit
+    private ArrayList<String> loadedConfig = null;
+    // The save was requested from the "unsaved changes" dialog: close once saved
+    private boolean closeAfterSave = false;
 
     Physicaloid mPhysicaloid;
 
@@ -74,6 +81,10 @@ public class Config3DR extends AppCompatActivity {
         myBT = (ConsoleApplication) getApplication();
 
         setContentView(R.layout.activity_config3_dr);
+
+        // Back button / back gesture (OnBackPressedDispatcher): offer to save the modifications
+
+        UnsavedChanges.install(this, this);
 
         txtVersion = (TextView) findViewById(R.id.textversionentry);
         txtRSSI = (TextView) findViewById(R.id.textRSSIentry);
@@ -298,9 +309,29 @@ public class Config3DR extends AppCompatActivity {
         Toast.makeText(getApplicationContext(), s, Toast.LENGTH_LONG).show();
     }
 
-    public void onClickDismiss(View v) {
+    @Override
+    public boolean hasUnsavedChanges() {
+        return btSaveConfig.isEnabled() && loadedConfig != null
+                && !loadedConfig.equals(UnsavedChanges.snapshot(findViewById(android.R.id.content)));
+    }
+
+    @Override
+    public void saveThenClose() {
+        closeAfterSave = true;
+        onClickSaveConfig(null);
+    }
+
+    @Override
+    protected void onDestroy() {
+        // Whatever the way the screen is left (close button, back gesture, after saving)
         close();
-        finish();
+        super.onDestroy();
+    }
+
+
+    public void onClickDismiss(View v) {
+        // close the screen, offering to save the modifications
+        UnsavedChanges.requestClose(this, this);
     }
 
     public void onClickRetrieveConfig(View v) {
@@ -744,6 +775,8 @@ public class Config3DR extends AppCompatActivity {
             if(!cancelled & error == 0) {
                 EnableUI();
                 btSaveConfig.setEnabled(true);
+                // Reference for the unsaved changes check, taken once the fields are filled
+                getWindow().getDecorView().post(() -> loadedConfig = UnsavedChanges.snapshot(findViewById(android.R.id.content)));
             }
         }
     }
@@ -1067,7 +1100,13 @@ public class Config3DR extends AppCompatActivity {
             if(!cancelled & error == 0) {
                 DisableUI();
                 btSaveConfig.setEnabled(false);
+                loadedConfig = null;
+                if (closeAfterSave) {
+                    finish();
+                    return;
+                }
             }
+            closeAfterSave = false; // failed or cancelled: stay on the screen
         }
     }
 
@@ -1216,6 +1255,7 @@ public class Config3DR extends AppCompatActivity {
                 //currentBaudRate = baud;
             }
             else {
+                closeAfterSave = false;
                 msg(getResources().getString(R.string.m3DR_failed_con));
             }
 

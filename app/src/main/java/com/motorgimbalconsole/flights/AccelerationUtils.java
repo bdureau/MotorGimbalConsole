@@ -1,6 +1,6 @@
 package com.motorgimbalconsole.flights;
 
-/**
+/*
  * AccelerationUtils.java
  *
  * @author boris.dureau@neuf.fr

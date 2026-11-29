@@ -22,6 +22,7 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import com.motorgimbalconsole.utils.UnsavedChanges;
 import com.motorgimbalconsole.ConsoleApplication;
 import com.motorgimbalconsole.R;
 import com.motorgimbalconsole.ShareHandler;
@@ -34,13 +35,13 @@ import com.motorgimbalconsole.help.HelpActivity;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
+/*
  *   @description: In this activity you should be able to choose the application languages and looks and feel.
  *   Still a lot to do but it is a good start
  *   @author: boris.dureau@neuf.fr
- **/
+ */
 
-public class AppTabConfigActivity extends AppCompatActivity {
+public class AppTabConfigActivity extends AppCompatActivity implements UnsavedChanges.Host {
     Button btnDismiss, btnSave, bdtDefault;
 
     private static AppConfigData appConfigData;
@@ -84,7 +85,8 @@ public class AppTabConfigActivity extends AppCompatActivity {
             @Override
             public void onClick(View v)
             {
-                finish();      //exit the application configuration activity
+                // exit the application configuration, offering to save the modifications
+                UnsavedChanges.requestClose(AppTabConfigActivity.this, AppTabConfigActivity.this);
             }
         });
 
@@ -105,10 +107,14 @@ public class AppTabConfigActivity extends AppCompatActivity {
             @Override
             public void onClick(View v)
             {
-                //restore the application default configuration
-               RestoreToDefault();
+                //restore the application default configuration, after a warning
+                UnsavedChanges.confirmRestoreDefaults(AppTabConfigActivity.this,
+                        AppTabConfigActivity.this::RestoreToDefault);
             }
         });
+
+        // Back button / back gesture: same as the close button
+        UnsavedChanges.install(this, this);
 
         mTTS = new TextToSpeech(this, new TextToSpeech.OnInitListener() {
             @Override
@@ -153,6 +159,23 @@ public class AppTabConfigActivity extends AppCompatActivity {
 
     }
 
+
+    @Override
+    public boolean hasUnsavedChanges() {
+        return (appConfigPage1 != null && appConfigPage1.isModified())
+                || (appConfigPage2 != null && appConfigPage2.isModified());
+    }
+
+    @Override
+    public void saveThenClose() {
+        SaveConfig();
+    }
+
+    @Override
+    public void discardChanges() {
+        // "Default config" changes the settings in memory: reload the saved ones
+        myBT.getAppConf().ReadConfig();
+    }
 
     void SaveConfig() {
 

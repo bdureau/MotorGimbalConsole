@@ -11,7 +11,7 @@ import androidx.fragment.app.Fragment;
 
 import com.motorgimbalconsole.R;
 
-/**
+/*
  * GimbalAxesInfoFragment.java
  *
  * @author boris.dureau@neuf.fr

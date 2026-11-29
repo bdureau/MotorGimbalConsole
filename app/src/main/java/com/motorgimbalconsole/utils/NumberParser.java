@@ -2,7 +2,7 @@ package com.motorgimbalconsole.utils;
 
 import java.util.regex.Pattern;
 
-/**
+/*
  * NumberParser.java
  *
  * @author boris.dureau@neuf.fr

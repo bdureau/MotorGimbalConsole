@@ -36,3 +36,7 @@ https://play.google.com/store/apps/details?id=com.motorgimbalconsole
 <p></p>
 <p></p>
 Caution: When downloading the application from the playstore make sure that you flash your board firmware so that the board is compatible with the application
+
+## Website
+
+Documentation and more information about my altimeters and my rocketry projects: [Bear Altimeters](https://bear.altimeter.bdureau.com/)
